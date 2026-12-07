@@ -1,0 +1,7 @@
+{
+  "repositorio_origen": "https://github.com/cicamargoba/VLSI",
+  "commit_base": "d9c065f82681db04c25e5e15a3b7f012a2134f36",
+  "rama_origen": "main",
+  "cpu_sha256": "d26adebf517b13cf06fc876c3e15a03a1bc31c926c654986f4b663a06f6b3fb9",
+  "incluye_cambios_locales": true
+}

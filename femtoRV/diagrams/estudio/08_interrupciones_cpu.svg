@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="3000" height="2300" preserveAspectRatio="xMinYMin meet" viewBox="0 0 3000 2300" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="3000" height="2300"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-2300)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="3000" height="2300" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="55" y="2245" style="font-family: Helvetica-Bold; font-size: 32px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,4490) scale(1,-1)">08 · Interrupciones dentro de FemtoRV32: captura, aceptación y cambio de PC</text>
+			<text x="55" y="2205" style="font-family: Helvetica; font-size: 21px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,4410) scale(1,-1)">Fuente: OpenLane/src/femtorv32_quark_un_irq.v | ADDR_WIDTH=24 | puertos y redes del código actual</text>
+			<text x="55" y="2140" style="font-family: Helvetica-Bold; font-size: 25px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,4280) scale(1,-1)">A. Captura de la petición y generación de interrupt / interrupt_accepted</text>
+			<path d="M 450 1850 L 515 1850 C 615 1850 615 1750 515 1750 L 450 1750 Z " style="stroke: rgb(66%,38%,14%); stroke-linecap: butt; stroke-width: 2; fill: rgb(100%,94%,85%); fill-rule: evenodd;"/>
+			<text x="514.058" y="1793" style="font-family: Helvetica-Bold; font-size: 22px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,3586) scale(1,-1)">&amp;</text>
+			<path d="M 740 2050 C 805 2050 855 2030 880 2000 C 855 1970 805 1950 740 1950 C 772 1985 772 2015 740 2050 Z " style="stroke: rgb(66%,38%,14%); stroke-linecap: butt; stroke-width: 2; fill: rgb(100%,94%,85%); fill-rule: evenodd;"/>
+			<text x="795.5" y="1993" style="font-family: Helvetica-Bold; font-size: 22px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,3986) scale(1,-1)">OR</text>
+			<rect x="1050" y="1920" width="400" height="160" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2; fill: rgb(91%,94%,98%); fill-rule: evenodd;"/>
+			<text x="1121.63" y="2045" style="font-family: Helvetica-Bold; font-size: 22px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,4090) scale(1,-1)">interrupt_request_sticky</text>
+			<text x="1135.6665" y="2015" style="font-family: Helvetica; font-size: 17px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,4030) scale(1,-1)">Registro de 1 bit · posedge clk</text>
+			<text x="1065" y="1990" style="font-family: Helvetica; font-size: 20px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,3980) scale(1,-1)">D</text>
+			<text x="1419.44" y="1990" style="font-family: Helvetica; font-size: 20px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,3980) scale(1,-1)">Q</text>
+			<path d="M 65,2025 L 758,2025 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="758 2025, 746 2030, 746 2020" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(17%,34%,49%); fill-rule: evenodd;"/>
+			<text x="256.46299999999997" y="2045" style="font-family: Helvetica; font-size: 18px;fill: rgb(17%,34%,49%); stroke:none;" transform="translate(0,4090) scale(1,-1)">interrupt_request (1 bit)</text>
+			<path d="M 590,1800 L 650,1800 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 650,1800 L 650,1975 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 650,1975 L 758,1975 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="758 1975, 746 1980, 746 1970" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(17%,34%,49%); fill-rule: evenodd;"/>
+			<text x="632.99" y="1850" style="font-family: Helvetica; font-size: 18px;fill: rgb(17%,34%,49%); stroke:none;" transform="translate(0,3700) scale(1,-1)">1 bit</text>
+			<path d="M 880,2000 L 1050,2000 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="1050 2000, 1038 2005, 1038 1995" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(17%,34%,49%); fill-rule: evenodd;"/>
+			<text x="947.99" y="2014" style="font-family: Helvetica; font-size: 18px;fill: rgb(17%,34%,49%); stroke:none;" transform="translate(0,4028) scale(1,-1)">1 bit</text>
+			<path d="M 1450,2000 L 1540,2000 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 1540,2000 L 1540,2100 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 1540,2100 L 1800,2100 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 1800,2100 L 1800,2025 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 1800,2025 L 1850,2025 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="1850 2025, 1838 2030, 1838 2020" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(17%,34%,49%); fill-rule: evenodd;"/>
+			<text x="1528.959" y="2120" style="font-family: Helvetica; font-size: 18px;fill: rgb(17%,34%,49%); stroke:none;" transform="translate(0,4240) scale(1,-1)">interrupt_request_sticky (1 bit)</text>
+			<circle cx="1540" cy="2000" r="5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(17%,34%,49%); fill-rule: evenodd;"/>
+			<path d="M 1540,2000 L 1540,1600 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 1540,1600 L 350,1600 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 350,1600 L 350,1775 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 350,1775 L 450,1775 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="450 1775, 438 1780, 438 1770" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(17%,34%,49%); fill-rule: evenodd;"/>
+			<text x="828.9590000000001" y="1620" style="font-family: Helvetica; font-size: 18px;fill: rgb(17%,34%,49%); stroke:none;" transform="translate(0,3240) scale(1,-1)">interrupt_request_sticky (1 bit)</text>
+			<text x="70" y="1825" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,3650) scale(1,-1)">interrupt_accepted (1 bit)</text>
+			<path d="M 70,1800 L 170,1800 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="170 1800, 158 1805, 158 1795" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(17%,34%,49%); fill-rule: evenodd;"/>
+			<polygon points="170 1828, 170 1772, 218 1800" style="stroke: rgb(66%,38%,14%); stroke-linecap: butt; stroke-width: 2; fill: rgb(100%,94%,85%); fill-rule: evenodd;"/>
+			<circle cx="224" cy="1800" r="6" style="stroke: rgb(66%,38%,14%); stroke-linecap: butt; stroke-width: 2; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<path d="M 230,1800 L 340,1800 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 340,1800 L 340,1825 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 340,1825 L 450,1825 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="450 1825, 438 1830, 438 1820" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(17%,34%,49%); fill-rule: evenodd;"/>
+			<text x="252.95999999999998" y="1850" style="font-family: Helvetica; font-size: 18px;fill: rgb(17%,34%,49%); stroke:none;" transform="translate(0,3700) scale(1,-1)">!interrupt_accepted</text>
+			<text x="65" y="1530" style="font-family: Helvetica-Bold; font-size: 21px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,3060) scale(1,-1)">D = interrupt_request | (interrupt_request_sticky &amp; ~interrupt_accepted)</text>
+			<text x="65" y="1490" style="font-family: Helvetica; font-size: 19px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,2980) scale(1,-1)">La petición pendiente se conserva hasta aceptarla; si request sigue en 1, permanece pendiente.</text>
+			<rect x="1100" y="1760" width="350" height="120" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2; fill: rgb(91%,94%,98%); fill-rule: evenodd;"/>
+			<text x="1232.826" y="1845" style="font-family: Helvetica-Bold; font-size: 22px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,3690) scale(1,-1)">mstatus</text>
+			<text x="1210.7485" y="1815" style="font-family: Helvetica; font-size: 17px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,3630) scale(1,-1)">1 bit interno: MIE</text>
+			<path d="M 1050,1700 L 1250,1700 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 1250,1700 L 1250,1760 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="1250 1760, 1245 1748, 1255 1748" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(17%,34%,49%); fill-rule: evenodd;"/>
+			<text x="1111.484" y="1675" style="font-family: Helvetica; font-size: 18px;fill: rgb(17%,34%,49%); stroke:none;" transform="translate(0,3350) scale(1,-1)">CSR_write[3] (1 bit)</text>
+			<text x="1050" y="1640" style="font-family: Helvetica; font-size: 17px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,3280) scale(1,-1)">EN: EXECUTE &amp; isCSRwrite &amp; sel_mstatus</text>
+			<path d="M 1450,1820 L 1630,1820 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 1630,1820 L 1630,2000 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 1630,2000 L 1850,2000 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="1850 2000, 1838 2005, 1838 1995" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(17%,34%,49%); fill-rule: evenodd;"/>
+			<text x="1577.985" y="1840" style="font-family: Helvetica; font-size: 18px;fill: rgb(17%,34%,49%); stroke:none;" transform="translate(0,3680) scale(1,-1)">mstatus (1 bit)</text>
+			<rect x="1100" y="1310" width="350" height="120" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2; fill: rgb(91%,94%,98%); fill-rule: evenodd;"/>
+			<text x="1234.036" y="1395" style="font-family: Helvetica-Bold; font-size: 22px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,2790) scale(1,-1)">mcause</text>
+			<text x="1163.497" y="1365" style="font-family: Helvetica; font-size: 17px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,2730) scale(1,-1)">1 bit: interrupción en atención</text>
+			<path d="M 1450,1370 L 1610,1370 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 1610,1370 L 1610,1710 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 1610,1710 L 1700,1710 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="1700 1710, 1688 1715, 1688 1705" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(17%,34%,49%); fill-rule: evenodd;"/>
+			<text x="1552.985" y="1405" style="font-family: Helvetica; font-size: 18px;fill: rgb(17%,34%,49%); stroke:none;" transform="translate(0,2810) scale(1,-1)">mcause (1 bit)</text>
+			<polygon points="1700 1738, 1700 1682, 1748 1710" style="stroke: rgb(66%,38%,14%); stroke-linecap: butt; stroke-width: 2; fill: rgb(100%,94%,85%); fill-rule: evenodd;"/>
+			<circle cx="1754" cy="1710" r="6" style="stroke: rgb(66%,38%,14%); stroke-linecap: butt; stroke-width: 2; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<path d="M 1760,1710 L 1810,1710 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 1810,1710 L 1810,1975 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 1810,1975 L 1850,1975 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="1850 1975, 1838 1980, 1838 1970" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(17%,34%,49%); fill-rule: evenodd;"/>
+			<text x="1722.729" y="1740" style="font-family: Helvetica; font-size: 18px;fill: rgb(17%,34%,49%); stroke:none;" transform="translate(0,3480) scale(1,-1)">~mcause (1 bit)</text>
+			<path d="M 1850 2050 L 1915 2050 C 2015 2050 2015 1950 1915 1950 L 1850 1950 Z " style="stroke: rgb(66%,38%,14%); stroke-linecap: butt; stroke-width: 2; fill: rgb(100%,94%,85%); fill-rule: evenodd;"/>
+			<text x="1914.058" y="1993" style="font-family: Helvetica-Bold; font-size: 22px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,3986) scale(1,-1)">&amp;</text>
+			<path d="M 1990,2000 L 2280,2000 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="2280 2000, 2268 2005, 2268 1995" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(17%,34%,49%); fill-rule: evenodd;"/>
+			<text x="2071.482" y="2022" style="font-family: Helvetica; font-size: 18px;fill: rgb(17%,34%,49%); stroke:none;" transform="translate(0,4044) scale(1,-1)">interrupt (1 bit)</text>
+			<path d="M 2280 2025 L 2345 2025 C 2445 2025 2445 1925 2345 1925 L 2280 1925 Z " style="stroke: rgb(66%,38%,14%); stroke-linecap: butt; stroke-width: 2; fill: rgb(100%,94%,85%); fill-rule: evenodd;"/>
+			<text x="2344.058" y="1968" style="font-family: Helvetica-Bold; font-size: 22px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,3936) scale(1,-1)">&amp;</text>
+			<rect x="1910" y="1480" width="430" height="140" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2; fill: rgb(90%,96%,93%); fill-rule: evenodd;"/>
+			<text x="1979.525" y="1585" style="font-family: Helvetica-Bold; font-size: 22px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,3170) scale(1,-1)">Comparador combinacional</text>
+			<text x="1997.228" y="1555" style="font-family: Helvetica; font-size: 17px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,3110) scale(1,-1)">state[3:0] == EXECUTE (4'b0100)</text>
+			<path d="M 1940,1680 L 1940,1620 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="1940 1620, 1945 1632, 1935 1632" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(17%,34%,49%); fill-rule: evenodd;"/>
+			<text x="1957.968" y="1700" style="font-family: Helvetica; font-size: 18px;fill: rgb(17%,34%,49%); stroke:none;" transform="translate(0,3400) scale(1,-1)">state[3:0] (4 bits)</text>
+			<path d="M 2340,1550 L 2480,1550 Z" style="stroke: rgb(15%,50%,40%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 2480,1550 L 2480,1760 Z" style="stroke: rgb(15%,50%,40%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 2480,1760 L 2180,1760 Z" style="stroke: rgb(15%,50%,40%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 2180,1760 L 2180,1950 Z" style="stroke: rgb(15%,50%,40%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 2180,1950 L 2280,1950 Z" style="stroke: rgb(15%,50%,40%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="2280 1950, 2268 1955, 2268 1945" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,50%,40%); fill-rule: evenodd;"/>
+			<text x="2266.959" y="1780" style="font-family: Helvetica; font-size: 18px;fill: rgb(15%,50%,40%); stroke:none;" transform="translate(0,3560) scale(1,-1)">state == EXECUTE (1 bit)</text>
+			<path d="M 2420,1975 L 2840,1975 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="2840 1975, 2828 1980, 2828 1970" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(17%,34%,49%); fill-rule: evenodd;"/>
+			<text x="2529.956" y="1997" style="font-family: Helvetica; font-size: 18px;fill: rgb(17%,34%,49%); stroke:none;" transform="translate(0,3994) scale(1,-1)">interrupt_accepted (1 bit)</text>
+			<text x="2440" y="1935" style="font-family: Helvetica; font-size: 17px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,3870) scale(1,-1)">Misma red que el inversor de la izquierda</text>
+			<text x="1840" y="1410" style="font-family: Helvetica-Bold; font-size: 22px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,2820) scale(1,-1)">interrupt = sticky &amp; mstatus &amp; ~mcause</text>
+			<text x="1840" y="1365" style="font-family: Helvetica; font-size: 20px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,2730) scale(1,-1)">interrupt_accepted = interrupt &amp; (state == EXECUTE)</text>
+			<text x="1840" y="1325" style="font-family: Helvetica; font-size: 19px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,2650) scale(1,-1)">accepted no sale de la CPU: realimenta la captura.</text>
+			<path d="M 55,1260 L 2945,1260 Z" style="stroke: rgb(77%,82%,87%); stroke-linecap: butt; stroke-width: 2;"/>
+			<text x="55" y="1210" style="font-family: Helvetica-Bold; font-size: 25px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,2420) scale(1,-1)">B. Entrada a la rutina y retorno: registros y multiplexores de dirección</text>
+			<rect x="90" y="950" width="500" height="160" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2; fill: rgb(91%,94%,98%); fill-rule: evenodd;"/>
+			<text x="278.873" y="1075" style="font-family: Helvetica-Bold; font-size: 22px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,2150) scale(1,-1)">mtvec[23:0]</text>
+			<text x="209.61849999999998" y="1045" style="font-family: Helvetica; font-size: 17px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,2090) scale(1,-1)">Dirección de la rutina · CSR 0x305</text>
+			<text x="65" y="1150" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,2300) scale(1,-1)">CSR_write[23:0] -&gt; D; escritura cuando EXECUTE &amp; isCSRwrite &amp; sel_mtvec</text>
+			<rect x="90" y="660" width="500" height="160" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2; fill: rgb(91%,94%,98%); fill-rule: evenodd;"/>
+			<text x="281.931" y="785" style="font-family: Helvetica-Bold; font-size: 22px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,1570) scale(1,-1)">mepc[23:0]</text>
+			<text x="185.0365" y="755" style="font-family: Helvetica; font-size: 17px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,1510) scale(1,-1)">Retorno guardado al aceptar interrupción</text>
+			<text x="70" y="620" style="font-family: Helvetica; font-size: 19px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,1240) scale(1,-1)">D = PC_new[23:0]; habilitación = interrupt_accepted</text>
+			<polygon points="1100 910, 1230 870, 1230 650, 1100 610" style="stroke: rgb(66%,38%,14%); stroke-linecap: butt; stroke-width: 2; fill: rgb(100%,94%,85%); fill-rule: evenodd;"/>
+			<text x="1137.558" y="760.0" style="font-family: Helvetica-Bold; font-size: 22px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,1520) scale(1,-1)">MUX</text>
+			<path d="M 590,740 L 1100,740 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 3;"/>
+			<polygon points="1100 740, 1088 745, 1088 735" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(17%,34%,49%); fill-rule: evenodd;"/>
+			<text x="750.467" y="760" style="font-family: Helvetica; font-size: 18px;fill: rgb(17%,34%,49%); stroke:none;" transform="translate(0,1520) scale(1,-1)">mepc[23:0] (24 bits)</text>
+			<text x="1115" y="735" style="font-family: Helvetica; font-size: 15px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,1470) scale(1,-1)">RET</text>
+			<path d="M 700,670 L 1100,670 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 3;"/>
+			<polygon points="1100 670, 1088 675, 1088 665" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(17%,34%,49%); fill-rule: evenodd;"/>
+			<text x="778.461" y="690" style="font-family: Helvetica; font-size: 18px;fill: rgb(17%,34%,49%); stroke:none;" transform="translate(0,1380) scale(1,-1)">PCplus4[23:0] (24 bits)</text>
+			<text x="1115" y="665" style="font-family: Helvetica; font-size: 15px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,1330) scale(1,-1)">SEQ</text>
+			<path d="M 700,855 L 1100,855 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 3;"/>
+			<polygon points="1100 855, 1088 860, 1088 850" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(17%,34%,49%); fill-rule: evenodd;"/>
+			<text x="755.2139999999999" y="875" style="font-family: Helvetica; font-size: 18px;fill: rgb(17%,34%,49%); stroke:none;" transform="translate(0,1750) scale(1,-1)">{aluPlus[23:1], 1'b0} (24 bits)</text>
+			<path d="M 700,800 L 1100,800 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 3;"/>
+			<polygon points="1100 800, 1088 805, 1088 795" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(17%,34%,49%); fill-rule: evenodd;"/>
+			<text x="765.969" y="820" style="font-family: Helvetica; font-size: 18px;fill: rgb(17%,34%,49%); stroke:none;" transform="translate(0,1640) scale(1,-1)">PCplusImm[23:0] (24 bits)</text>
+			<text x="1245" y="840" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,1680) scale(1,-1)">Prioridad: isJALR &gt; jumpToPCplusImm</text>
+			<text x="1245" y="810" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,1620) scale(1,-1)">&gt; interrupt_return &gt; PCplus4</text>
+			<path d="M 1230,760 L 1780,760 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 3;"/>
+			<polygon points="1780 760, 1768 765, 1768 755" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(17%,34%,49%); fill-rule: evenodd;"/>
+			<text x="1398.461" y="780" style="font-family: Helvetica; font-size: 18px;fill: rgb(17%,34%,49%); stroke:none;" transform="translate(0,1560) scale(1,-1)">PC_new[23:0] (24 bits)</text>
+			<circle cx="1660" cy="760" r="5" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(17%,34%,49%); fill-rule: evenodd;"/>
+			<path d="M 1660,760 L 1660,520 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 3;"/>
+			<path d="M 1660,520 L 340,520 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 3;"/>
+			<path d="M 340,520 L 340,660 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 3;"/>
+			<polygon points="340 660, 335 648, 345 648" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(17%,34%,49%); fill-rule: evenodd;"/>
+			<text x="958.461" y="540" style="font-family: Helvetica; font-size: 18px;fill: rgb(17%,34%,49%); stroke:none;" transform="translate(0,1080) scale(1,-1)">PC_new[23:0] (24 bits)</text>
+			<polygon points="1780 1060, 1910 1020, 1910 740, 1780 700" style="stroke: rgb(66%,38%,14%); stroke-linecap: butt; stroke-width: 2; fill: rgb(100%,94%,85%); fill-rule: evenodd;"/>
+			<text x="1817.558" y="880.0" style="font-family: Helvetica-Bold; font-size: 22px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,1760) scale(1,-1)">MUX</text>
+			<path d="M 590,1030 L 1780,1030 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 3;"/>
+			<polygon points="1780 1030, 1768 1035, 1768 1025" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(17%,34%,49%); fill-rule: evenodd;"/>
+			<text x="1068.469" y="1050" style="font-family: Helvetica; font-size: 18px;fill: rgb(17%,34%,49%); stroke:none;" transform="translate(0,2100) scale(1,-1)">mtvec[23:0] (24 bits)</text>
+			<text x="1795" y="1020" style="font-family: Helvetica; font-size: 17px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,2040) scale(1,-1)">1</text>
+			<text x="1795" y="750" style="font-family: Helvetica; font-size: 17px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,1500) scale(1,-1)">0</text>
+			<path d="M 1845,1140 L 1845,1040 Z" style="stroke: rgb(15%,50%,40%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="1845 1040, 1850 1052, 1840 1052" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,50%,40%); fill-rule: evenodd;"/>
+			<text x="1891.482" y="1125" style="font-family: Helvetica; font-size: 18px;fill: rgb(15%,50%,40%); stroke:none;" transform="translate(0,2250) scale(1,-1)">interrupt (1 bit)</text>
+			<path d="M 1910,880 L 2260,880 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 3;"/>
+			<polygon points="2260 880, 2248 885, 2248 875" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(17%,34%,49%); fill-rule: evenodd;"/>
+			<text x="2053.486" y="900" style="font-family: Helvetica; font-size: 18px;fill: rgb(17%,34%,49%); stroke:none;" transform="translate(0,1800) scale(1,-1)">24 bits</text>
+			<rect x="2260" y="750" width="550" height="230" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2; fill: rgb(91%,94%,98%); fill-rule: evenodd;"/>
+			<text x="2490.384" y="945" style="font-family: Helvetica-Bold; font-size: 22px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,1890) scale(1,-1)">PC[23:0]</text>
+			<text x="2450.9095" y="915" style="font-family: Helvetica; font-size: 17px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,1830) scale(1,-1)">Registro · posedge clk</text>
+			<text x="2280" y="850" style="font-family: Helvetica; font-size: 20px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,1700) scale(1,-1)">D</text>
+			<text x="2774.44" y="850" style="font-family: Helvetica; font-size: 20px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,1700) scale(1,-1)">Q</text>
+			<text x="2280" y="800" style="font-family: Helvetica; font-size: 20px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,1600) scale(1,-1)">Actualiza únicamente en EXECUTE</text>
+			<path d="M 2810,880 L 2940,880 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 3;"/>
+			<polygon points="2940 880, 2928 885, 2928 875" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(17%,34%,49%); fill-rule: evenodd;"/>
+			<text x="2834.981" y="900" style="font-family: Helvetica; font-size: 18px;fill: rgb(17%,34%,49%); stroke:none;" transform="translate(0,1800) scale(1,-1)">PC[23:0]</text>
+			<rect x="1940" y="330" width="870" height="180" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2; fill: rgb(100%,94%,85%); fill-rule: evenodd;"/>
+			<text x="2244.177" y="475" style="font-family: Helvetica-Bold; font-size: 22px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,950) scale(1,-1)">Actualización de mcause</text>
+			<text x="2276.264" y="445" style="font-family: Helvetica; font-size: 17px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,890) scale(1,-1)">En el flanco de EXECUTE</text>
+			<text x="1965" y="400" style="font-family: Helvetica; font-size: 21px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,800) scale(1,-1)">interrupt = 1: mcause &lt;- 1</text>
+			<text x="1965" y="360" style="font-family: Helvetica; font-size: 21px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,720) scale(1,-1)">si no, interrupt_return = 1: mcause &lt;- 0</text>
+			<path d="M 800 430 L 865 430 C 965 430 965 330 865 330 L 800 330 Z " style="stroke: rgb(66%,38%,14%); stroke-linecap: butt; stroke-width: 2; fill: rgb(100%,94%,85%); fill-rule: evenodd;"/>
+			<text x="864.058" y="373" style="font-family: Helvetica-Bold; font-size: 22px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,746) scale(1,-1)">&amp;</text>
+			<path d="M 90,405 L 800,405 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="800 405, 788 410, 788 400" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(17%,34%,49%); fill-rule: evenodd;"/>
+			<text x="330.988" y="425" style="font-family: Helvetica; font-size: 18px;fill: rgb(17%,34%,49%); stroke:none;" transform="translate(0,850) scale(1,-1)">isSYSTEM (1 bit)</text>
+			<path d="M 90,355 L 800,355 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="800 355, 788 360, 788 350" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(17%,34%,49%); fill-rule: evenodd;"/>
+			<text x="332.96799999999996" y="375" style="font-family: Helvetica; font-size: 18px;fill: rgb(17%,34%,49%); stroke:none;" transform="translate(0,750) scale(1,-1)">funct3Is[0] (1 bit)</text>
+			<path d="M 940,380 L 1520,380 Z" style="stroke: rgb(17%,34%,49%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="1520 380, 1508 385, 1508 375" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(17%,34%,49%); fill-rule: evenodd;"/>
+			<text x="1152.97" y="400" style="font-family: Helvetica; font-size: 18px;fill: rgb(17%,34%,49%); stroke:none;" transform="translate(0,800) scale(1,-1)">interrupt_return (1 bit)</text>
+			<path d="M 1520,380 L 1730,380 Z" style="stroke: rgb(15%,50%,40%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 1730,380 L 1730,490 Z" style="stroke: rgb(15%,50%,40%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 1730,490 L 1165,490 Z" style="stroke: rgb(15%,50%,40%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 1165,490 L 1165,630 Z" style="stroke: rgb(15%,50%,40%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="1165 630, 1160 618, 1170 618" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,50%,40%); fill-rule: evenodd;"/>
+			<text x="1000" y="330" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,660) scale(1,-1)">Esta red selecciona mepc en PC_new y puede limpiar mcause.</text>
+			<text x="65" y="230" style="font-family: Helvetica-Bold; font-size: 21px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,460) scale(1,-1)">RELOJ Y RESET: registros en flanco positivo de clk; reset es síncrono y activo en 0.</text>
+			<text x="65" y="190" style="font-family: Helvetica; font-size: 21px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,380) scale(1,-1)">reset=0: sticky=0, mstatus=0, mtvec=0, mepc=0, mcause=0 y PC=RESET_ADDR[23:0].</text>
+			<text x="65" y="150" style="font-family: Helvetica; font-size: 19px;fill: rgb(10%,18%,25%); stroke:none;" transform="translate(0,300) scale(1,-1)">Etiquetas iguales = misma red. No se duplican físicamente registros ni señales. Bloques MUX = lógica del RTL.</text>
+			<text x="65" y="110" style="font-family: Helvetica; font-size: 19px;fill: rgb(66%,38%,14%); stroke:none;" transform="translate(0,220) scale(1,-1)">El código detecta interrupt_return con isSYSTEM &amp; funct3Is[0]; no comprueba el opcode completo de MRET.</text>
+			<text x="65" y="70" style="font-family: Helvetica; font-size: 19px;fill: rgb(66%,38%,14%); stroke:none;" transform="translate(0,140) scale(1,-1)">En femto.v la entrada interrupt_request está sin conectar. Este plano muestra la lógica disponible DENTRO de la CPU.</text>
+		</g>
+	</g>
+</svg>

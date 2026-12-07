@@ -1,0 +1,41 @@
+digraph lectura {
+  graph [rankdir=LR, bgcolor="white", pad=0.4, nodesep=0.65, ranksep=1.5,
+    fontname="DejaVu Sans", fontsize=22, labelloc=t,
+    label="FemtoRV · retorno de datos y señales de espera hacia la CPU\nDetalle de la lógica real en OpenLane/src/femto.v"];
+  node [shape=box, style="rounded,filled", fillcolor="#e8f1ff", color="#31577b", fontname="DejaVu Sans", fontsize=14, margin=0.2];
+  edge [fontname="DejaVu Sans", fontsize=12, color="#31577b", arrowsize=0.9];
+
+  flash [label="mapped_spi_flash\nMappedSPIFlash\n\nSALIDAS\nrdata [31:0]\nrbusy [1 bit]"];
+  ram [label="mapped_spi_ram\nMappedSPIRAM\n\nSALIDAS\nrdata [31:0]\nrbusy [1 bit]\nwbusy [1 bit]"];
+  uart [label="per_uart\nperipheral_uart\n\nSALIDA\nd_out [31:0]"];
+  dec [fillcolor="#e2f4eb", label="Decodificador de direcciones\nENTRADA: mem_address [31:16]\nSALIDA: cs [6:0]\n\n0000 → 0000001 (Flash)\n0001 → 1000000 (RAM SPI)\n0040 → 0100000 (UART)\ndefault → 0000001 (Flash)"];
+  zero [shape=plaintext, style="", label="32'h00000000\n32 bits constantes"];
+
+  mux [shape=polygon, sides=4, distortion=-0.45, orientation=0,
+    fillcolor="#fff0d5", label="MUX\n32 bits\n\ncs = 0000001 → Flash\ncs = 1000000 → RAM\ncs = 0100000 → UART\notro valor → 0"];
+  busy_or [shape=ellipse, fillcolor="#fff0d5", label="OR\n1 bit\nA | B"];
+
+  cpu [shape=plain, label=<
+    <TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="12" COLOR="#31577b">
+      <TR><TD BGCOLOR="#e8f1ff"><B>CPU · FemtoRV32</B></TD></TR>
+      <TR><TD ALIGN="LEFT">ENTRADAS DE RESPUESTA</TD></TR>
+      <TR><TD PORT="data" ALIGN="LEFT">mem_rdata [31:0]</TD></TR>
+      <TR><TD PORT="rbusy" ALIGN="LEFT">mem_rbusy [1 bit]</TD></TR>
+      <TR><TD PORT="wbusy" ALIGN="LEFT">mem_wbusy [1 bit]</TD></TR>
+    </TABLE>>];
+
+  flash -> mux [label="RAM_rdata [31:0]\n32 bits", penwidth=2.8];
+  ram -> mux [label="dpram_dout [31:0]\n32 bits", penwidth=2.8];
+  uart -> mux [label="uart_dout [31:0]\n32 bits", penwidth=2.8];
+  zero -> mux [label="32 bits", penwidth=2.8];
+  dec -> mux [label="cs [6:0]\nSELECCIÓN · 7 bits", color="#23815a", penwidth=1.8];
+  mux -> cpu:data:w [label="mem_rdata [31:0]\n32 bits", penwidth=2.8];
+
+  flash -> busy_or [label="mapped_spi_flash_rbusy\n1 bit", color="#a55d20"];
+  ram -> busy_or [label="spi_ram_rbusy\n1 bit", color="#a55d20"];
+  busy_or -> cpu:rbusy:w [label="mem_rbusy [1 bit]", color="#a55d20"];
+  ram -> cpu:wbusy:w [label="spi_ram_wbusy → mem_wbusy\n1 bit · conexión directa", color="#a55d20"];
+
+  note [shape=note, fillcolor="#fff8dd", fontsize=12,
+    label="Este dibujo amplía el bloque antes llamado RESPUESTA.\nEl MUX y la OR son lógica combinacional, sin reloj ni registros propios.\nLas flechas muestran solo el retorno; se omiten las solicitudes CPU → dispositivos.\nLa UART no aporta rbusy/wbusy. Su tx_busy es un bit de estado para el software.\n[31:0] = 32 bits; [6:0] = 7 bits; [1 bit] indica una señal escalar."];
+}

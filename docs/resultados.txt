@@ -1,0 +1,2 @@
+PASS: 30 bytes correctos en TXD, inicio/parada válidos y lecturas de x0 correctas.
+TXD: b'Hello World\nOp\nR=\nHello World\n'

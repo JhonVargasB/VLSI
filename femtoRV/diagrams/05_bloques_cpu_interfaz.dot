@@ -1,0 +1,28 @@
+digraph G {
+    graph [rankdir=LR, splines=polyline, nodesep=0.7, ranksep=1.1, bgcolor="white", pad=0.4, fontname="DejaVu Sans", fontsize=22, labelloc=t];
+    node [shape=plain, fontname="DejaVu Sans", fontsize=12];
+    edge [color="#315e9b", penwidth=1.6, arrowsize=0.8];
+    label="CPU FemtoRV32 · interfaz externa completa\nFuente: OpenLane/src/femtorv32_quark_un_irq.v · flecha = dirección de la señal.\nEn femto.v, interrupt_request está sin conectar; aquí se muestra el puerto disponible de la CPU.";
+control [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#325272">
+    <TR><TD COLSPAN="2" BGCOLOR="#fff0d5"><B>CONTROL EXTERNO</B></TD></TR>
+    <TR><TD ALIGN="LEFT"><FONT COLOR="#777777">ENTRADAS</FONT></TD><TD ALIGN="RIGHT"><FONT COLOR="#777777">SALIDAS</FONT></TD></TR>
+    <TR><TD> </TD><TD PORT="clk" ALIGN="RIGHT">clk [1]</TD></TR><TR><TD> </TD><TD PORT="reset" ALIGN="RIGHT">reset [1] · activo en 0</TD></TR><TR><TD> </TD><TD PORT="irq" ALIGN="RIGHT">interrupt_request [1]</TD></TR></TABLE>>];
+cpu [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#325272">
+    <TR><TD COLSPAN="2" BGCOLOR="#e5efff"><B>CPU · FemtoRV32</B></TD></TR>
+    <TR><TD ALIGN="LEFT"><FONT COLOR="#777777">ENTRADAS</FONT></TD><TD ALIGN="RIGHT"><FONT COLOR="#777777">SALIDAS</FONT></TD></TR>
+    <TR><TD PORT="clk" ALIGN="LEFT">clk [1]</TD><TD PORT="addr" ALIGN="RIGHT">mem_addr [31:0]</TD></TR><TR><TD PORT="reset" ALIGN="LEFT">reset [1]</TD><TD PORT="wdata" ALIGN="RIGHT">mem_wdata [31:0]</TD></TR><TR><TD PORT="irq" ALIGN="LEFT">interrupt_request [1]</TD><TD PORT="wm" ALIGN="RIGHT">mem_wmask [3:0]</TD></TR><TR><TD PORT="rdata" ALIGN="LEFT">mem_rdata [31:0]</TD><TD PORT="rd" ALIGN="RIGHT">mem_rstrb [1]</TD></TR><TR><TD PORT="rb" ALIGN="LEFT">mem_rbusy [1]</TD><TD> </TD></TR><TR><TD PORT="wb" ALIGN="LEFT">mem_wbusy [1]</TD><TD> </TD></TR></TABLE>>];
+system [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#325272">
+    <TR><TD COLSPAN="2" BGCOLOR="#e2f4eb"><B>MEMORIAS / PERIFÉRICOS / INTERCONEXIÓN</B></TD></TR>
+    <TR><TD ALIGN="LEFT"><FONT COLOR="#777777">ENTRADAS</FONT></TD><TD ALIGN="RIGHT"><FONT COLOR="#777777">SALIDAS</FONT></TD></TR>
+    <TR><TD PORT="addr" ALIGN="LEFT">Dirección [31:0]</TD><TD PORT="rdata" ALIGN="RIGHT">Datos de lectura [31:0]</TD></TR><TR><TD PORT="wdata" ALIGN="LEFT">Datos de escritura [31:0]</TD><TD PORT="rb" ALIGN="RIGHT">Lectura ocupada [1]</TD></TR><TR><TD PORT="wm" ALIGN="LEFT">Máscara de escritura [3:0]</TD><TD PORT="wb" ALIGN="RIGHT">Escritura ocupada [1]</TD></TR><TR><TD PORT="rd" ALIGN="LEFT">Solicitud de lectura [1]</TD><TD> </TD></TR></TABLE>>];
+control:clk:e -> cpu:clk:w;
+control:reset:e -> cpu:reset:w;
+control:irq:e -> cpu:irq:w;
+cpu:addr:e -> system:addr:w;
+cpu:wdata:e -> system:wdata:w;
+cpu:wm:e -> system:wm:w;
+cpu:rd:e -> system:rd:w;
+system:rdata:e -> cpu:rdata:w;
+system:rb:e -> cpu:rb:w;
+system:wb:e -> cpu:wb:w;
+}

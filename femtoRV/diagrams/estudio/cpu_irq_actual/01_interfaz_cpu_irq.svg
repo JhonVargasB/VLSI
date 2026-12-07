@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="2100" height="1550" preserveAspectRatio="xMinYMin meet" viewBox="0 0 2100 1550" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="2100" height="1550"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-1550)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="2100" height="1550" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="55" y="1490" style="font-family: Helvetica-Bold; font-size: 31px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,2980) scale(1,-1)">01 · CPU IRQ: interfaz y conexiones actuales</text>
+			<text x="55" y="1449" style="font-family: Helvetica; font-size: 18px;fill: rgb(32%,39%,45%); stroke:none;" transform="translate(0,2898) scale(1,-1)">Fuente local: OpenLane/src/femtorv32_quark_un_irq.v | Integración: OpenLane/src/femto.v | ADDR_WIDTH = 24</text>
+			<rect x="650" y="410" width="790" height="920" style="stroke: rgb(14%,34%,50%); stroke-linecap: butt; stroke-width: 2; fill: rgb(96%,98%,100%); fill-rule: evenodd;"/>
+			<text x="668" y="1296" style="font-family: Helvetica-Bold; font-size: 22px;fill: rgb(14%,34%,50%); stroke:none;" transform="translate(0,2592) scale(1,-1)">FemtoRV32 · instancia CPU</text>
+			<rect x="835" y="1035" width="420" height="160" style="stroke: rgb(14%,34%,50%); stroke-linecap: butt; stroke-width: 2; fill: rgb(92%,95%,98%); fill-rule: evenodd;"/>
+			<text x="853" y="1161" style="font-family: Helvetica-Bold; font-size: 22px;fill: rgb(14%,34%,50%); stroke:none;" transform="translate(0,2322) scale(1,-1)">Ruta de datos existente</text>
+			<text x="853" y="1122" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,2244) scale(1,-1)">registerFile: 32 x 32 bits</text>
+			<text x="853" y="1093" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,2186) scale(1,-1)">ALU, LOAD/STORE y PC[23:0]</text>
+			<rect x="835" y="800" width="420" height="175" style="stroke: rgb(14%,34%,50%); stroke-linecap: butt; stroke-width: 2; fill: rgb(92%,95%,98%); fill-rule: evenodd;"/>
+			<text x="853" y="941" style="font-family: Helvetica-Bold; font-size: 22px;fill: rgb(14%,34%,50%); stroke:none;" transform="translate(0,1882) scale(1,-1)">Control de ejecución</text>
+			<text x="853" y="902" style="font-family: Helvetica; font-size: 17px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,1804) scale(1,-1)">state[3:0] = 1, 2, 4, 8</text>
+			<text x="853" y="873" style="font-family: Helvetica; font-size: 17px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,1746) scale(1,-1)">FETCH / WAIT / EXECUTE / ESPERA</text>
+			<text x="853" y="844" style="font-family: Helvetica; font-size: 17px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,1688) scale(1,-1)">Decodificación de instr[31:2]</text>
+			<rect x="835" y="505" width="420" height="235" style="stroke: rgb(9%,47%,37%); stroke-linecap: butt; stroke-width: 2; fill: rgb(90%,95%,92%); fill-rule: evenodd;"/>
+			<text x="853" y="706" style="font-family: Helvetica-Bold; font-size: 22px;fill: rgb(9%,47%,37%); stroke:none;" transform="translate(0,1412) scale(1,-1)">Interrupciones y CSR</text>
+			<text x="853" y="667" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,1334) scale(1,-1)">interrupt_request_sticky [1]</text>
+			<text x="853" y="638" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,1276) scale(1,-1)">mstatus [1], mcause [1]</text>
+			<text x="853" y="609" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,1218) scale(1,-1)">mtvec[23:0], mepc[23:0]</text>
+			<text x="853" y="580" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,1160) scale(1,-1)">cycles[63:0]</text>
+			<path d="M 45,1210 L 650,1210 Z" style="stroke: rgb(14%,34%,50%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="650 1210, 638 1215, 638 1205" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,34%,50%); fill-rule: evenodd;"/>
+			<text x="322.798" y="1226" style="font-family: Helvetica; font-size: 17px;fill: rgb(14%,34%,50%); stroke:none;" transform="translate(0,2452) scale(1,-1)">clk [1]</text>
+			<text x="55" y="1181" style="font-family: Helvetica; font-size: 16px;fill: rgb(32%,39%,45%); stroke:none;" transform="translate(0,2362) scale(1,-1)">Reloj del sistema; registros en posedge</text>
+			<text x="666" y="1204" style="font-family: Helvetica; font-size: 16px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,2408) scale(1,-1)">clk</text>
+			<path d="M 45,1090 L 650,1090 Z" style="stroke: rgb(14%,34%,50%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="650 1090, 638 1095, 638 1085" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,34%,50%); fill-rule: evenodd;"/>
+			<text x="309.5635" y="1106" style="font-family: Helvetica; font-size: 17px;fill: rgb(14%,34%,50%); stroke:none;" transform="translate(0,2212) scale(1,-1)">resetn [1]</text>
+			<text x="55" y="1061" style="font-family: Helvetica; font-size: 16px;fill: rgb(32%,39%,45%); stroke:none;" transform="translate(0,2122) scale(1,-1)">Reset síncrono activo en 0 dentro del CPU</text>
+			<text x="666" y="1084" style="font-family: Helvetica; font-size: 16px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,2168) scale(1,-1)">reset</text>
+			<path d="M 45,940 L 650,940 Z" style="stroke: rgb(14%,34%,50%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="650 940, 638 945, 638 935" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,34%,50%); fill-rule: evenodd;"/>
+			<text x="280.7485" y="956" style="font-family: Helvetica; font-size: 17px;fill: rgb(14%,34%,50%); stroke:none;" transform="translate(0,1912) scale(1,-1)">mem_rdata[31:0]</text>
+			<text x="55" y="911" style="font-family: Helvetica; font-size: 16px;fill: rgb(32%,39%,45%); stroke:none;" transform="translate(0,1822) scale(1,-1)">Desde el MUX de Flash / RAM / UART</text>
+			<text x="666" y="934" style="font-family: Helvetica; font-size: 16px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,1868) scale(1,-1)">mem_rdata</text>
+			<path d="M 45,820 L 650,820 Z" style="stroke: rgb(14%,34%,50%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="650 820, 638 825, 638 815" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,34%,50%); fill-rule: evenodd;"/>
+			<text x="176.02849999999998" y="836" style="font-family: Helvetica; font-size: 17px;fill: rgb(14%,34%,50%); stroke:none;" transform="translate(0,1672) scale(1,-1)">mapped_spi_flash_rbusy | spi_ram_rbusy [1]</text>
+			<text x="55" y="791" style="font-family: Helvetica; font-size: 16px;fill: rgb(32%,39%,45%); stroke:none;" transform="translate(0,1582) scale(1,-1)">OR combinacional de las dos memorias</text>
+			<text x="666" y="814" style="font-family: Helvetica; font-size: 16px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,1628) scale(1,-1)">mem_rbusy</text>
+			<path d="M 45,700 L 650,700 Z" style="stroke: rgb(14%,34%,50%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="650 700, 638 705, 638 695" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,34%,50%); fill-rule: evenodd;"/>
+			<text x="274.144" y="716" style="font-family: Helvetica; font-size: 17px;fill: rgb(14%,34%,50%); stroke:none;" transform="translate(0,1432) scale(1,-1)">spi_ram_wbusy [1]</text>
+			<text x="55" y="671" style="font-family: Helvetica; font-size: 16px;fill: rgb(32%,39%,45%); stroke:none;" transform="translate(0,1342) scale(1,-1)">Desde mapped_spi_ram.wbusy</text>
+			<text x="666" y="694" style="font-family: Helvetica; font-size: 16px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,1388) scale(1,-1)">mem_wbusy</text>
+			<text x="1346.536" y="1204" style="font-family: Helvetica; font-size: 16px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,2408) scale(1,-1)">mem_addr</text>
+			<path d="M 1440,1210 L 2050,1210 Z" style="stroke: rgb(14%,34%,50%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="2050 1210, 2038 1215, 2038 1205" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,34%,50%); fill-rule: evenodd;"/>
+			<text x="1664.8855" y="1226" style="font-family: Helvetica; font-size: 17px;fill: rgb(14%,34%,50%); stroke:none;" transform="translate(0,2452) scale(1,-1)">mem_address[31:0]</text>
+			<text x="1460" y="1181" style="font-family: Helvetica; font-size: 16px;fill: rgb(32%,39%,45%); stroke:none;" transform="translate(0,2362) scale(1,-1)">A decodificador y direcciones de periféricos</text>
+			<text x="1346.552" y="1054" style="font-family: Helvetica; font-size: 16px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,2108) scale(1,-1)">mem_rstrb</text>
+			<path d="M 1440,1060 L 2050,1060 Z" style="stroke: rgb(14%,34%,50%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="2050 1060, 2038 1065, 2038 1055" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,34%,50%); fill-rule: evenodd;"/>
+			<text x="1687.572" y="1076" style="font-family: Helvetica; font-size: 17px;fill: rgb(14%,34%,50%); stroke:none;" transform="translate(0,2152) scale(1,-1)">mem_rstrb [1]</text>
+			<text x="1460" y="1031" style="font-family: Helvetica; font-size: 16px;fill: rgb(32%,39%,45%); stroke:none;" transform="translate(0,2062) scale(1,-1)">rd = mem_rstrb; solicitudes Flash y RAM</text>
+			<text x="1335.864" y="904" style="font-family: Helvetica; font-size: 16px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,1808) scale(1,-1)">mem_wdata</text>
+			<path d="M 1440,910 L 2050,910 Z" style="stroke: rgb(14%,34%,50%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="2050 910, 2038 915, 2038 905" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,34%,50%); fill-rule: evenodd;"/>
+			<text x="1672.442" y="926" style="font-family: Helvetica; font-size: 17px;fill: rgb(14%,34%,50%); stroke:none;" transform="translate(0,1852) scale(1,-1)">mem_wdata[31:0]</text>
+			<text x="1460" y="881" style="font-family: Helvetica; font-size: 16px;fill: rgb(32%,39%,45%); stroke:none;" transform="translate(0,1762) scale(1,-1)">32 bits a RAM; [7:0] a UART</text>
+			<text x="1328.776" y="754" style="font-family: Helvetica; font-size: 16px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,1508) scale(1,-1)">mem_wmask</text>
+			<path d="M 1440,760 L 2050,760 Z" style="stroke: rgb(14%,34%,50%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="2050 760, 2038 765, 2038 755" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,34%,50%); fill-rule: evenodd;"/>
+			<text x="1673.4025" y="776" style="font-family: Helvetica; font-size: 17px;fill: rgb(14%,34%,50%); stroke:none;" transform="translate(0,1552) scale(1,-1)">mem_wmask[3:0]</text>
+			<text x="1460" y="731" style="font-family: Helvetica; font-size: 16px;fill: rgb(32%,39%,45%); stroke:none;" transform="translate(0,1462) scale(1,-1)">wr = |mem_wmask; habilitación de escritura</text>
+			<rect x="45" y="435" width="490" height="145" style="stroke: rgb(70%,23%,19%); stroke-linecap: butt; stroke-width: 2; fill: rgb(100%,94%,93%); fill-rule: evenodd;"/>
+			<text x="63" y="546" style="font-family: Helvetica-Bold; font-size: 22px;fill: rgb(70%,23%,19%); stroke:none;" transform="translate(0,1092) scale(1,-1)">Entrada IRQ sin fuente conectada</text>
+			<text x="63" y="507" style="font-family: Helvetica; font-size: 17px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,1014) scale(1,-1)">femto.v omite interrupt_request.</text>
+			<text x="63" y="478" style="font-family: Helvetica; font-size: 17px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,956) scale(1,-1)">La UART no tiene puerto de salida IRQ.</text>
+			<path d="M 570,520 L 650,520 Z" style="stroke: rgb(70%,23%,19%); stroke-linecap: butt; stroke-width: 2; stroke-dasharray: 7, 5;"/>
+			<polygon points="650 520, 638 525, 638 515" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(70%,23%,19%); fill-rule: evenodd;"/>
+			<text x="666" y="514" style="font-family: Helvetica; font-size: 16px;fill: rgb(70%,23%,19%); stroke:none;" transform="translate(0,1028) scale(1,-1)">interrupt_request</text>
+			<text x="45" y="393" style="font-family: Helvetica; font-size: 20px;fill: rgb(70%,23%,19%); stroke:none;" transform="translate(0,786) scale(1,-1)">interrupt_request [1]: petición activa en 1. El trazo discontinuo marca el puerto pendiente.</text>
+			<text x="55" y="310" style="font-family: Helvetica-Bold; font-size: 25px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,620) scale(1,-1)">Qué cambia respecto al CPU sin IRQ</text>
+			<text x="65" y="267" style="font-family: Helvetica; font-size: 21px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,534) scale(1,-1)">La nueva interfaz añade interrupt_request [1]. El bus de memoria conserva sus puertos y anchos.</text>
+			<text x="65" y="224" style="font-family: Helvetica; font-size: 21px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,448) scale(1,-1)">mtvec, mepc, mstatus, mcause y la selección del PC son conexiones DENTRO del CPU.</text>
+			<text x="65" y="181" style="font-family: Helvetica; font-size: 21px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,362) scale(1,-1)">interrupt_accepted es interno: no hay puerto ACK hacia el periférico ni controlador PLIC.</text>
+			<text x="65" y="122" style="font-family: Helvetica; font-size: 20px;fill: rgb(9%,47%,37%); stroke:none;" transform="translate(0,244) scale(1,-1)">Este dibujo describe lo que existe; no propone aún una conexión UART-CPU ni cambia el RTL.</text>
+		</g>
+	</g>
+</svg>

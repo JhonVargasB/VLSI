@@ -1,0 +1,70 @@
+digraph G {
+    graph [rankdir=LR, splines=polyline, nodesep=0.7, ranksep=1.1, bgcolor="white", pad=0.4, fontname="DejaVu Sans", fontsize=22, labelloc=t];
+    node [shape=plain, fontname="DejaVu Sans", fontsize=12];
+    edge [color="#315e9b", penwidth=1.6, arrowsize=0.8];
+    label="FemtoRV · diagrama de bloques del sistema actual\nPuertos reales y anchos explícitos · clk/reset y pines UART se indican en el bloque para evitar cables repetidos.\nVerde: lógica agrupada, no submódulo. Naranja: memorias esperadas por FemtoRV; no es la adaptación a Cyclone IV.";
+cpu [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#325272">
+    <TR><TD COLSPAN="2" BGCOLOR="#e5efff"><B>CPU · FemtoRV32</B></TD></TR>
+    <TR><TD ALIGN="LEFT"><FONT COLOR="#777777">ENTRADAS</FONT></TD><TD ALIGN="RIGHT"><FONT COLOR="#777777">SALIDAS</FONT></TD></TR>
+    <TR><TD PORT="clk" ALIGN="LEFT">clk [1]</TD><TD PORT="addr" ALIGN="RIGHT">mem_addr [31:0]</TD></TR><TR><TD PORT="reset" ALIGN="LEFT">reset [1] ← resetn</TD><TD PORT="rd" ALIGN="RIGHT">mem_rstrb [1]</TD></TR><TR><TD PORT="rdata" ALIGN="LEFT">mem_rdata [31:0]</TD><TD PORT="wd" ALIGN="RIGHT">mem_wdata [31:0]</TD></TR><TR><TD PORT="rb" ALIGN="LEFT">mem_rbusy [1]</TD><TD PORT="wm" ALIGN="RIGHT">mem_wmask [3:0]</TD></TR><TR><TD PORT="wb" ALIGN="LEFT">mem_wbusy [1]</TD><TD> </TD></TR><TR><TD PORT="irq" ALIGN="LEFT">interrupt_request [1] · sin conectar</TD><TD> </TD></TR></TABLE>>];
+decode [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#325272">
+    <TR><TD COLSPAN="2" BGCOLOR="#e2f4eb"><B>DIRECCIONES Y SOLICITUDES · lógica de femto.v</B></TD></TR>
+    <TR><TD ALIGN="LEFT"><FONT COLOR="#777777">ENTRADAS</FONT></TD><TD ALIGN="RIGHT"><FONT COLOR="#777777">SALIDAS</FONT></TD></TR>
+    <TR><TD PORT="addr" ALIGN="LEFT">mem_address [31:0]</TD><TD PORT="fa" ALIGN="RIGHT">mem_address [21:2] · 20 bits</TD></TR><TR><TD PORT="rd" ALIGN="LEFT">rd = mem_rstrb [1]</TD><TD PORT="fr" ALIGN="RIGHT">cs[0] &amp; rd [1]</TD></TR><TR><TD PORT="wd" ALIGN="LEFT">mem_wdata [31:0]</TD><TD PORT="ra" ALIGN="RIGHT">mem_address [21:2] · 20 bits</TD></TR><TR><TD PORT="wm" ALIGN="LEFT">mem_wmask [3:0]</TD><TD PORT="rr" ALIGN="RIGHT">cs[6] &amp; rd [1]</TD></TR><TR><TD> </TD><TD PORT="rw" ALIGN="RIGHT">cs[6] &amp; wr [1]</TD></TR><TR><TD> </TD><TD PORT="rwd" ALIGN="RIGHT">mem_wdata [31:0]</TD></TR><TR><TD> </TD><TD PORT="ua" ALIGN="RIGHT">mem_address [4:0] · 5 bits</TD></TR><TR><TD> </TD><TD PORT="uc" ALIGN="RIGHT">cs[5] [1]</TD></TR><TR><TD> </TD><TD PORT="uw" ALIGN="RIGHT">wr = |mem_wmask [1]</TD></TR><TR><TD> </TD><TD PORT="uwd" ALIGN="RIGHT">mem_wdata [7:0] · 8 bits</TD></TR><TR><TD> </TD><TD PORT="cs" ALIGN="RIGHT">cs [6:0]</TD></TR></TABLE>>];
+flash [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#325272">
+    <TR><TD COLSPAN="2" BGCOLOR="#e5efff"><B>FLASH · MappedSPIFlash</B></TD></TR>
+    <TR><TD ALIGN="LEFT"><FONT COLOR="#777777">ENTRADAS</FONT></TD><TD ALIGN="RIGHT"><FONT COLOR="#777777">SALIDAS</FONT></TD></TR>
+    <TR><TD PORT="a" ALIGN="LEFT">word_address [19:0]</TD><TD PORT="d" ALIGN="RIGHT">rdata [31:0] → RAM_rdata</TD></TR><TR><TD PORT="r" ALIGN="LEFT">rstrb [1]</TD><TD PORT="b" ALIGN="RIGHT">rbusy [1]</TD></TR><TR><TD PORT="mi" ALIGN="LEFT">MISO [1]</TD><TD PORT="ck" ALIGN="RIGHT">CLK [1] → spi_clk</TD></TR><TR><TD PORT="clk" ALIGN="LEFT">clk [1]</TD><TD PORT="cs" ALIGN="RIGHT">CS_N [1] → spi_cs_n</TD></TR><TR><TD PORT="rst" ALIGN="LEFT">reset [1] ← resetn</TD><TD PORT="mo" ALIGN="RIGHT">MOSI [1] → spi_mosi</TD></TR></TABLE>>];
+ram [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#325272">
+    <TR><TD COLSPAN="2" BGCOLOR="#e5efff"><B>RAM · MappedSPIRAM</B></TD></TR>
+    <TR><TD ALIGN="LEFT"><FONT COLOR="#777777">ENTRADAS</FONT></TD><TD ALIGN="RIGHT"><FONT COLOR="#777777">SALIDAS</FONT></TD></TR>
+    <TR><TD PORT="a" ALIGN="LEFT">word_address [19:0]</TD><TD PORT="d" ALIGN="RIGHT">rdata [31:0] → dpram_dout</TD></TR><TR><TD PORT="r" ALIGN="LEFT">rd [1]</TD><TD PORT="rb" ALIGN="RIGHT">rbusy [1]</TD></TR><TR><TD PORT="w" ALIGN="LEFT">wr [1]</TD><TD PORT="wb" ALIGN="RIGHT">wbusy [1]</TD></TR><TR><TD PORT="wd" ALIGN="LEFT">wdata [31:0]</TD><TD PORT="ck" ALIGN="RIGHT">CLK [1] → spi_clk_ram</TD></TR><TR><TD PORT="mi" ALIGN="LEFT">MISO [1]</TD><TD PORT="cs" ALIGN="RIGHT">CS_N [1] → spi_cs_n_ram</TD></TR><TR><TD PORT="clk" ALIGN="LEFT">clk [1]</TD><TD PORT="mo" ALIGN="RIGHT">MOSI [1] → spi_mosi_ram</TD></TR><TR><TD PORT="rst" ALIGN="LEFT">reset [1] ← resetn</TD><TD> </TD></TR></TABLE>>];
+uart [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#325272">
+    <TR><TD COLSPAN="2" BGCOLOR="#e5efff"><B>UART · peripheral_uart</B></TD></TR>
+    <TR><TD ALIGN="LEFT"><FONT COLOR="#777777">ENTRADAS</FONT></TD><TD ALIGN="RIGHT"><FONT COLOR="#777777">SALIDAS</FONT></TD></TR>
+    <TR><TD PORT="a" ALIGN="LEFT">addr [4:0]</TD><TD PORT="rd" ALIGN="RIGHT">d_out [31:0] → uart_dout</TD></TR><TR><TD PORT="c" ALIGN="LEFT">cs [1]</TD><TD PORT="tx" ALIGN="RIGHT">uart_tx [1] → TXD</TD></TR><TR><TD PORT="w" ALIGN="LEFT">wr [1]</TD><TD PORT="led" ALIGN="RIGHT">ledout [1] → LEDS</TD></TR><TR><TD PORT="d" ALIGN="LEFT">d_in [7:0]</TD><TD> </TD></TR><TR><TD PORT="rx" ALIGN="LEFT">uart_rx [1] ← RXD</TD><TD> </TD></TR><TR><TD PORT="clk" ALIGN="LEFT">clk [1]</TD><TD> </TD></TR><TR><TD PORT="rst" ALIGN="LEFT">rst [1] ← !resetn</TD><TD> </TD></TR></TABLE>>];
+mux [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#325272">
+    <TR><TD COLSPAN="2" BGCOLOR="#e2f4eb"><B>RESPUESTA · lógica de femto.v</B></TD></TR>
+    <TR><TD ALIGN="LEFT"><FONT COLOR="#777777">ENTRADAS</FONT></TD><TD ALIGN="RIGHT"><FONT COLOR="#777777">SALIDAS</FONT></TD></TR>
+    <TR><TD PORT="f" ALIGN="LEFT">RAM_rdata [31:0]</TD><TD PORT="d" ALIGN="RIGHT">mem_rdata [31:0] · MUX</TD></TR><TR><TD PORT="r" ALIGN="LEFT">dpram_dout [31:0]</TD><TD PORT="rbout" ALIGN="RIGHT">mem_rbusy [1] · OR</TD></TR><TR><TD PORT="u" ALIGN="LEFT">uart_dout [31:0]</TD><TD PORT="wbout" ALIGN="RIGHT">mem_wbusy [1] · conexión directa</TD></TR><TR><TD PORT="cs" ALIGN="LEFT">cs [6:0]</TD><TD> </TD></TR><TR><TD PORT="fb" ALIGN="LEFT">mapped_spi_flash_rbusy [1]</TD><TD> </TD></TR><TR><TD PORT="rb" ALIGN="LEFT">spi_ram_rbusy [1]</TD><TD> </TD></TR><TR><TD PORT="wb" ALIGN="LEFT">spi_ram_wbusy [1]</TD><TD> </TD></TR></TABLE>>];
+fchip [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#325272">
+    <TR><TD COLSPAN="2" BGCOLOR="#fff0d5"><B>FLASH SPI EXTERNA</B></TD></TR>
+    <TR><TD ALIGN="LEFT"><FONT COLOR="#777777">ENTRADAS</FONT></TD><TD ALIGN="RIGHT"><FONT COLOR="#777777">SALIDAS</FONT></TD></TR>
+    <TR><TD PORT="ck" ALIGN="LEFT">SCK [1]</TD><TD PORT="do" ALIGN="RIGHT">Salida serie [1]</TD></TR><TR><TD PORT="cs" ALIGN="LEFT">CS_N [1]</TD><TD> </TD></TR><TR><TD PORT="di" ALIGN="LEFT">Entrada serie [1]</TD><TD> </TD></TR></TABLE>>];
+rchip [label=<<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="8" COLOR="#325272">
+    <TR><TD COLSPAN="2" BGCOLOR="#fff0d5"><B>RAM SPI EXTERNA</B></TD></TR>
+    <TR><TD ALIGN="LEFT"><FONT COLOR="#777777">ENTRADAS</FONT></TD><TD ALIGN="RIGHT"><FONT COLOR="#777777">SALIDAS</FONT></TD></TR>
+    <TR><TD PORT="ck" ALIGN="LEFT">SCK [1]</TD><TD PORT="do" ALIGN="RIGHT">Salida serie [1]</TD></TR><TR><TD PORT="cs" ALIGN="LEFT">CS_N [1]</TD><TD> </TD></TR><TR><TD PORT="di" ALIGN="LEFT">Entrada serie [1]</TD><TD> </TD></TR></TABLE>>];
+cpu:addr:e -> decode:addr:w;
+cpu:rd:e -> decode:rd:w;
+cpu:wd:e -> decode:wd:w;
+cpu:wm:e -> decode:wm:w;
+decode:fa:e -> flash:a:w;
+decode:fr:e -> flash:r:w;
+decode:ra:e -> ram:a:w;
+decode:rr:e -> ram:r:w;
+decode:rw:e -> ram:w:w;
+decode:rwd:e -> ram:wd:w;
+decode:ua:e -> uart:a:w;
+decode:uc:e -> uart:c:w;
+decode:uw:e -> uart:w:w;
+decode:uwd:e -> uart:d:w;
+flash:d:e -> mux:f:w;
+ram:d:e -> mux:r:w;
+uart:rd:e -> mux:u:w;
+decode:cs:e -> mux:cs:w;
+flash:b:e -> mux:fb:w;
+ram:rb:e -> mux:rb:w;
+ram:wb:e -> mux:wb:w;
+mux:d:e -> cpu:rdata:w;
+mux:rbout:e -> cpu:rb:w;
+mux:wbout:e -> cpu:wb:w;
+flash:ck:e -> fchip:ck:w;
+flash:cs:e -> fchip:cs:w;
+flash:mo:e -> fchip:di:w;
+fchip:do:e -> flash:mi:w;
+ram:ck:e -> rchip:ck:w;
+ram:cs:e -> rchip:cs:w;
+ram:mo:e -> rchip:di:w;
+rchip:do:e -> ram:mi:w;
+}

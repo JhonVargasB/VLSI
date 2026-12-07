@@ -1,0 +1,313 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="3200" height="2380" preserveAspectRatio="xMinYMin meet" viewBox="0 0 3200 2380" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="3200" height="2380"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-2380)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="3200" height="2380" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="65" y="2325" style="font-family: Helvetica-Bold; font-size: 34px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,4650) scale(1,-1)">FemtoRV · conexiones de TODO el sistema actual</text>
+			<text x="65" y="2285" style="font-family: Helvetica; font-size: 21px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,4570) scale(1,-1)">Puertos dentro de los bloques · nombres de red y anchos sobre las flechas · fuente: OpenLane/src/femto.v</text>
+			<text x="65" y="2250" style="font-family: Helvetica; font-size: 20px;fill: rgb(14%,45%,33%); stroke:none;" transform="translate(0,4500) scale(1,-1)">Los extremos con el MISMO nombre de red están unidos eléctricamente; se usan etiquetas de red para evitar cruces.</text>
+			<text x="65" y="2215" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,4430) scale(1,-1)">Los dos recuadros CPU muestran lados de UNA MISMA instancia. Los bloques SPI representan los dispositivos esperados por el RTL.</text>
+			<rect x="60" y="1620" width="450" height="460" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2; fill: rgb(92%,95%,98%); fill-rule: evenodd;"/>
+			<text x="187.871" y="2045" style="font-family: Helvetica-Bold; font-size: 23px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,4090) scale(1,-1)">CPU · FemtoRV32</text>
+			<text x="172.0945" y="2015" style="font-family: Helvetica; font-size: 17px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,4030) scale(1,-1)">SALIDAS de la instancia CPU</text>
+			<path d="M 60,1995 L 510,1995 Z" style="stroke: rgb(73%,79%,85%); stroke-linecap: butt; stroke-width: 2;"/>
+			<text x="399.42" y="1949" style="font-family: Helvetica; font-size: 20px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,3898) scale(1,-1)">mem_addr</text>
+			<path d="M 510,1955 L 870,1955 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="870 1955, 858 1960, 858 1950" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="581.8205" y="1967" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,3934) scale(1,-1)">mem_address[31:0] (32 bits)</text>
+			<text x="386.08000000000004" y="1864" style="font-family: Helvetica; font-size: 20px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,3728) scale(1,-1)">mem_wdata</text>
+			<path d="M 510,1870 L 870,1870 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="870 1870, 858 1875, 858 1865" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="589.377" y="1882" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,3764) scale(1,-1)">mem_wdata[31:0] (32 bits)</text>
+			<text x="399.44" y="1779" style="font-family: Helvetica; font-size: 20px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,3558) scale(1,-1)">mem_rstrb</text>
+			<path d="M 510,1785 L 870,1785 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="870 1785, 858 1790, 858 1780" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="608.0515" y="1797" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,3594) scale(1,-1)">mem_rstrb = rd (1 bit)</text>
+			<text x="377.22" y="1694" style="font-family: Helvetica; font-size: 20px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,3388) scale(1,-1)">mem_wmask</text>
+			<path d="M 510,1700 L 870,1700 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="870 1700, 858 1705, 858 1695" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="595.0635" y="1712" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,3424) scale(1,-1)">mem_wmask[3:0] (4 bits)</text>
+			<rect x="60" y="1200" width="650" height="360" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2; fill: rgb(90%,96%,93%); fill-rule: evenodd;"/>
+			<text x="287.894" y="1525" style="font-family: Helvetica-Bold; font-size: 23px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,3050) scale(1,-1)">DECODIFICADOR</text>
+			<text x="234.7625" y="1495" style="font-family: Helvetica; font-size: 17px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,2990) scale(1,-1)">Lógica combinacional dentro de femto.v</text>
+			<path d="M 60,1475 L 710,1475 Z" style="stroke: rgb(73%,79%,85%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 75,1415 L 370,1415 Z" style="stroke: rgb(14%,45%,33%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="370 1415, 358 1420, 358 1410" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,45%,33%); fill-rule: evenodd;"/>
+			<text x="109.59450000000001" y="1427" style="font-family: Helvetica; font-size: 17px;fill: rgb(14%,45%,33%); stroke:none;" transform="translate(0,2854) scale(1,-1)">mem_address[31:16] (16 bits)</text>
+			<text x="80" y="1360" style="font-family: Helvetica; font-size: 21px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,2720) scale(1,-1)">16'h0000 / default  -&gt;  cs = 7'b0000001</text>
+			<text x="80" y="1310" style="font-family: Helvetica; font-size: 21px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,2620) scale(1,-1)">16'h0001  -&gt;  cs = 7'b1000000</text>
+			<text x="80" y="1260" style="font-family: Helvetica; font-size: 21px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,2520) scale(1,-1)">16'h0040  -&gt;  cs = 7'b0100000</text>
+			<path d="M 710,1460 L 865,1460 Z" style="stroke: rgb(14%,45%,33%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="865 1460, 853 1465, 853 1455" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,45%,33%); fill-rule: evenodd;"/>
+			<text x="736.62" y="1480" style="font-family: Helvetica; font-size: 17px;fill: rgb(14%,45%,33%); stroke:none;" transform="translate(0,2960) scale(1,-1)">cs[6:0] (7 bits)</text>
+			<rect x="60" y="875" width="650" height="265" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2; fill: rgb(100%,94%,86%); fill-rule: evenodd;"/>
+			<text x="302.591" y="1105" style="font-family: Helvetica-Bold; font-size: 23px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,2210) scale(1,-1)">HABILITACIÓN</text>
+			<text x="248.949" y="1075" style="font-family: Helvetica; font-size: 17px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,2150) scale(1,-1)">Operadores combinacionales reales</text>
+			<path d="M 60,1055 L 710,1055 Z" style="stroke: rgb(73%,79%,85%); stroke-linecap: butt; stroke-width: 2;"/>
+			<text x="85" y="1025" style="font-family: Helvetica; font-size: 22px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,2050) scale(1,-1)">rd = mem_rstrb                 wr = |mem_wmask</text>
+			<text x="85" y="975" style="font-family: Helvetica; font-size: 21px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,1950) scale(1,-1)">Flash: rstrb = cs[0] &amp; rd</text>
+			<text x="85" y="935" style="font-family: Helvetica; font-size: 21px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,1870) scale(1,-1)">RAM: rd = cs[6] &amp; rd; wr = cs[6] &amp; wr</text>
+			<rect x="60" y="470" width="650" height="330" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2; fill: rgb(90%,96%,93%); fill-rule: evenodd;"/>
+			<text x="201.6095" y="765" style="font-family: Helvetica-Bold; font-size: 23px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,1530) scale(1,-1)">RELOJ / RESET / INTERRUPCIÓN</text>
+			<text x="283.425" y="735" style="font-family: Helvetica; font-size: 17px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,1470) scale(1,-1)">Entradas del módulo femto</text>
+			<path d="M 60,715 L 710,715 Z" style="stroke: rgb(73%,79%,85%); stroke-linecap: butt; stroke-width: 2;"/>
+			<text x="85" y="680" style="font-family: Helvetica; font-size: 22px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,1360) scale(1,-1)">clk (1 bit) -&gt; CPU y los tres controladores</text>
+			<text x="85" y="630" style="font-family: Helvetica; font-size: 22px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,1260) scale(1,-1)">resetn (1 bit) -&gt; CPU.reset y reset de SPI</text>
+			<text x="85" y="580" style="font-family: Helvetica; font-size: 22px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,1160) scale(1,-1)">!resetn (1 bit) -&gt; per_uart.rst</text>
+			<text x="85" y="520" style="font-family: Helvetica; font-size: 21px;fill: rgb(67%,37%,11%); stroke:none;" transform="translate(0,1040) scale(1,-1)">CPU.interrupt_request: SIN CONECTAR</text>
+			<rect x="1300" y="1580" width="500" height="580" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2; fill: rgb(92%,95%,98%); fill-rule: evenodd;"/>
+			<text x="1457.977" y="2125" style="font-family: Helvetica-Bold; font-size: 23px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,4250) scale(1,-1)">MappedSPIFlash</text>
+			<text x="1481.0225" y="2095" style="font-family: Helvetica; font-size: 17px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,4190) scale(1,-1)">mapped_spi_flash</text>
+			<path d="M 1300,2075 L 1800,2075 Z" style="stroke: rgb(73%,79%,85%); stroke-linecap: butt; stroke-width: 2;"/>
+			<text x="1315" y="2024" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,4048) scale(1,-1)">word_address</text>
+			<path d="M 900,2030 L 1300,2030 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="1300 2030, 1288 2035, 1288 2025" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="991.8205" y="2042" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,4084) scale(1,-1)">mem_address[21:2] (20 bits)</text>
+			<text x="1315" y="1949" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,3898) scale(1,-1)">rstrb</text>
+			<path d="M 900,1955 L 1300,1955 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="1300 1955, 1288 1960, 1288 1950" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="1040.007" y="1967" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,3934) scale(1,-1)">cs[0] &amp; rd (1 bit)</text>
+			<text x="1315" y="1874" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,3748) scale(1,-1)">clk</text>
+			<path d="M 900,1880 L 1300,1880 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="1300 1880, 1288 1885, 1288 1875" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="1065.524" y="1892" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,3784) scale(1,-1)">clk (1 bit)</text>
+			<text x="1315" y="1799" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,3598) scale(1,-1)">reset</text>
+			<path d="M 900,1805 L 1300,1805 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="1300 1805, 1288 1810, 1288 1800" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="1052.2895" y="1817" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,3634) scale(1,-1)">resetn (1 bit)</text>
+			<text x="1748.045" y="2024" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,4048) scale(1,-1)">CLK</text>
+			<path d="M 1800,2030 L 2200,2030 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="2200 2030, 2188 2035, 2188 2025" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="1949.935" y="2042" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,4084) scale(1,-1)">spi_clk (1 bit)</text>
+			<text x="1734.327" y="1949" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,3898) scale(1,-1)">CS_N</text>
+			<path d="M 1800,1955 L 2200,1955 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="2200 1955, 2188 1960, 2188 1950" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="1942.37" y="1967" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,3934) scale(1,-1)">spi_cs_n (1 bit)</text>
+			<text x="1736.436" y="1874" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,3748) scale(1,-1)">MOSI</text>
+			<path d="M 1800,1880 L 2200,1880 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="2200 1880, 2188 1885, 2188 1875" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="1942.3785" y="1892" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,3784) scale(1,-1)">spi_mosi (1 bit)</text>
+			<text x="1741.699" y="1699" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,3398) scale(1,-1)">rdata</text>
+			<path d="M 1800,1705 L 2200,1705 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="2200 1705, 2188 1710, 2188 1700" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="1902.6835" y="1717" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,3434) scale(1,-1)">RAM_rdata[31:0] (32 bits)</text>
+			<text x="1738.545" y="1624" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,3248) scale(1,-1)">rbusy</text>
+			<path d="M 1800,1630 L 2200,1630 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="2200 1630, 2188 1635, 2188 1625" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="1881.425" y="1642" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,3284) scale(1,-1)">mapped_spi_flash_rbusy (1 bit)</text>
+			<text x="1736.436" y="1799" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,3598) scale(1,-1)">MISO</text>
+			<rect x="1300" y="770" width="500" height="740" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2; fill: rgb(92%,95%,98%); fill-rule: evenodd;"/>
+			<text x="1461.8295" y="1475" style="font-family: Helvetica-Bold; font-size: 23px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,2950) scale(1,-1)">MappedSPIRAM</text>
+			<text x="1484.3375" y="1445" style="font-family: Helvetica; font-size: 17px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,2890) scale(1,-1)">mapped_spi_ram</text>
+			<path d="M 1300,1425 L 1800,1425 Z" style="stroke: rgb(73%,79%,85%); stroke-linecap: butt; stroke-width: 2;"/>
+			<text x="1315" y="1374" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,2748) scale(1,-1)">word_address</text>
+			<path d="M 900,1380 L 1300,1380 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="1300 1380, 1288 1385, 1288 1375" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="991.8205" y="1392" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,2784) scale(1,-1)">mem_address[21:2] (20 bits)</text>
+			<text x="1315" y="1299" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,2598) scale(1,-1)">wdata</text>
+			<path d="M 900,1305 L 1300,1305 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="1300 1305, 1288 1310, 1288 1300" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="999.377" y="1317" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,2634) scale(1,-1)">mem_wdata[31:0] (32 bits)</text>
+			<text x="1315" y="1224" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,2448) scale(1,-1)">rd</text>
+			<path d="M 900,1230 L 1300,1230 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="1300 1230, 1288 1235, 1288 1225" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="1040.007" y="1242" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,2484) scale(1,-1)">cs[6] &amp; rd (1 bit)</text>
+			<text x="1315" y="1149" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,2298) scale(1,-1)">wr</text>
+			<path d="M 900,1155 L 1300,1155 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="1300 1155, 1288 1160, 1288 1150" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="1038.596" y="1167" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,2334) scale(1,-1)">cs[6] &amp; wr (1 bit)</text>
+			<text x="1315" y="1074" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,2148) scale(1,-1)">clk</text>
+			<path d="M 900,1080 L 1300,1080 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="1300 1080, 1288 1085, 1288 1075" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="1065.524" y="1092" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,2184) scale(1,-1)">clk (1 bit)</text>
+			<text x="1315" y="999" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,1998) scale(1,-1)">reset</text>
+			<path d="M 900,1005 L 1300,1005 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="1300 1005, 1288 1010, 1288 1000" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="1052.2895" y="1017" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,2034) scale(1,-1)">resetn (1 bit)</text>
+			<text x="1748.045" y="1374" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,2748) scale(1,-1)">CLK</text>
+			<path d="M 1800,1380 L 2200,1380 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="2200 1380, 2188 1385, 2188 1375" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="1930.572" y="1392" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,2784) scale(1,-1)">spi_clk_ram (1 bit)</text>
+			<text x="1734.327" y="1299" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,2598) scale(1,-1)">CS_N</text>
+			<path d="M 1800,1305 L 2200,1305 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="2200 1305, 2188 1310, 2188 1300" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="1923.007" y="1317" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,2634) scale(1,-1)">spi_cs_n_ram (1 bit)</text>
+			<text x="1736.436" y="1224" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,2448) scale(1,-1)">MOSI</text>
+			<path d="M 1800,1230 L 2200,1230 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="2200 1230, 2188 1235, 2188 1225" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="1923.0155" y="1242" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,2484) scale(1,-1)">spi_mosi_ram (1 bit)</text>
+			<text x="1741.699" y="924" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,1848) scale(1,-1)">rdata</text>
+			<path d="M 1800,930 L 2200,930 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="2200 930, 2188 935, 2188 925" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="1900.312" y="942" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,1884) scale(1,-1)">dpram_dout[31:0] (32 bits)</text>
+			<text x="1738.545" y="849" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,1698) scale(1,-1)">rbusy</text>
+			<path d="M 1800,855 L 2200,855 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="2200 855, 2188 860, 2188 850" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="1920.1765" y="867" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,1734) scale(1,-1)">spi_ram_rbusy (1 bit)</text>
+			<text x="1731.154" y="794" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,1588) scale(1,-1)">wbusy</text>
+			<path d="M 1800,800 L 2200,800 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="2200 800, 2188 805, 2188 795" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="1916.87" y="812" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,1624) scale(1,-1)">spi_ram_wbusy (1 bit)</text>
+			<text x="1736.436" y="1149" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,2298) scale(1,-1)">MISO</text>
+			<rect x="1300" y="40" width="500" height="660" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2; fill: rgb(92%,95%,98%); fill-rule: evenodd;"/>
+			<text x="1466.28" y="665" style="font-family: Helvetica-Bold; font-size: 23px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,1330) scale(1,-1)">peripheral_uart</text>
+			<text x="1435.658" y="635" style="font-family: Helvetica; font-size: 17px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,1270) scale(1,-1)">per_uart · contiene uart0 : uart</text>
+			<path d="M 1300,615 L 1800,615 Z" style="stroke: rgb(73%,79%,85%); stroke-linecap: butt; stroke-width: 2;"/>
+			<text x="1315" y="564" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,1128) scale(1,-1)">addr</text>
+			<path d="M 900,570 L 1300,570 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="1300 570, 1288 575, 1288 565" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="1001.2725" y="582" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,1164) scale(1,-1)">mem_address[4:0] (5 bits)</text>
+			<text x="1315" y="489" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,978) scale(1,-1)">d_in</text>
+			<path d="M 900,495 L 1300,495 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="1300 495, 1288 500, 1288 490" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="1008.829" y="507" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,1014) scale(1,-1)">mem_wdata[7:0] (8 bits)</text>
+			<text x="1315" y="414" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,828) scale(1,-1)">cs</text>
+			<path d="M 900,420 L 1300,420 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="1300 420, 1288 425, 1288 415" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="1057.959" y="432" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,864) scale(1,-1)">cs[5] (1 bit)</text>
+			<text x="1315" y="339" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,678) scale(1,-1)">wr</text>
+			<path d="M 900,345 L 1300,345 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="1300 345, 1288 350, 1288 340" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="1066.9435" y="357" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,714) scale(1,-1)">wr (1 bit)</text>
+			<text x="1315" y="264" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,528) scale(1,-1)">clk</text>
+			<path d="M 900,270 L 1300,270 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="1300 270, 1288 275, 1288 265" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="1065.524" y="282" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,564) scale(1,-1)">clk (1 bit)</text>
+			<text x="1315" y="189" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,378) scale(1,-1)">rst</text>
+			<path d="M 900,195 L 1300,195 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="1300 195, 1288 200, 1288 190" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="1049.9265" y="207" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,414) scale(1,-1)">!resetn (1 bit)</text>
+			<text x="1737.462" y="564" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,1128) scale(1,-1)">d_out</text>
+			<path d="M 1800,570 L 2200,570 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="2200 570, 2188 575, 2188 565" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="1909.7555" y="582" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,1164) scale(1,-1)">uart_dout[31:0] (32 bits)</text>
+			<text x="1726.917" y="489" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,978) scale(1,-1)">uart_tx</text>
+			<path d="M 1800,495 L 2200,495 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="2200 495, 2188 500, 2188 490" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="1958.911" y="507" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,1014) scale(1,-1)">TXD (1 bit)</text>
+			<text x="1733.244" y="339" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,678) scale(1,-1)">ledout</text>
+			<path d="M 1800,345 L 2200,345 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="2200 345, 2188 350, 2188 340" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="1953.709" y="357" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,714) scale(1,-1)">LEDS (1 bit)</text>
+			<text x="1725.872" y="414" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,828) scale(1,-1)">uart_rx</text>
+			<rect x="2500" y="1750" width="600" height="410" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2; fill: rgb(100%,94%,86%); fill-rule: evenodd;"/>
+			<text x="2681.7915" y="2125" style="font-family: Helvetica-Bold; font-size: 23px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,4250) scale(1,-1)">FLASH SPI EXTERNA</text>
+			<text x="2662.521" y="2095" style="font-family: Helvetica; font-size: 17px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,4190) scale(1,-1)">Chip esperado por MappedSPIFlash</text>
+			<path d="M 2500,2075 L 3100,2075 Z" style="stroke: rgb(73%,79%,85%); stroke-linecap: butt; stroke-width: 2;"/>
+			<rect x="2500" y="1100" width="600" height="410" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2; fill: rgb(100%,94%,86%); fill-rule: evenodd;"/>
+			<text x="2693.9355" y="1475" style="font-family: Helvetica-Bold; font-size: 23px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,2950) scale(1,-1)">RAM SPI EXTERNA</text>
+			<text x="2664.4165" y="1445" style="font-family: Helvetica; font-size: 17px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,2890) scale(1,-1)">Chip esperado por MappedSPIRAM</text>
+			<path d="M 2500,1425 L 3100,1425 Z" style="stroke: rgb(73%,79%,85%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 2200,2030 L 2500,2030 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="2500 2030, 2488 2035, 2488 2025" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="2515" y="2024" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,4048) scale(1,-1)">SCK</text>
+			<path d="M 2200,1955 L 2500,1955 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="2500 1955, 2488 1960, 2488 1950" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="2515" y="1949" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,3898) scale(1,-1)">CS_N</text>
+			<path d="M 2200,1880 L 2500,1880 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="2500 1880, 2488 1885, 2488 1875" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="2515" y="1874" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,3748) scale(1,-1)">Entrada de datos serie</text>
+			<text x="2515" y="1799" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,3598) scale(1,-1)">Salida de datos serie</text>
+			<path d="M 2500,1805 L 1800,1805 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="1800 1805, 1812 1800, 1812 1810" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="2142.3785" y="1818" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,3636) scale(1,-1)">spi_miso (1 bit)</text>
+			<path d="M 2200,1380 L 2500,1380 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="2500 1380, 2488 1385, 2488 1375" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="2515" y="1374" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,2748) scale(1,-1)">SCK</text>
+			<path d="M 2200,1305 L 2500,1305 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="2500 1305, 2488 1310, 2488 1300" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="2515" y="1299" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,2598) scale(1,-1)">CS_N</text>
+			<path d="M 2200,1230 L 2500,1230 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="2500 1230, 2488 1235, 2488 1225" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="2515" y="1224" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,2448) scale(1,-1)">Entrada de datos serie</text>
+			<text x="2515" y="1149" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,2298) scale(1,-1)">Salida de datos serie</text>
+			<path d="M 2500,1155 L 1800,1155 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="1800 1155, 1812 1150, 1812 1160" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="2123.0155" y="1168" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,2336) scale(1,-1)">spi_miso_ram (1 bit)</text>
+			<polygon points="2500 1030, 2630 970, 2630 670, 2500 610" style="stroke: rgb(67%,37%,11%); stroke-linecap: butt; stroke-width: 2; fill: rgb(100%,94%,86%); fill-rule: evenodd;"/>
+			<text x="2533.336" y="830" style="font-family: Helvetica-Bold; font-size: 24px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,1660) scale(1,-1)">MUX</text>
+			<text x="2533.486" y="795" style="font-family: Helvetica; font-size: 18px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,1590) scale(1,-1)">32 bits</text>
+			<path d="M 2100,970 L 2500,970 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 3;"/>
+			<polygon points="2500 970, 2488 975, 2488 965" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="2202.6835" y="982" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,1964) scale(1,-1)">RAM_rdata[31:0] (32 bits)</text>
+			<path d="M 2100,880 L 2500,880 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 3;"/>
+			<polygon points="2500 880, 2488 885, 2488 875" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="2200.312" y="892" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,1784) scale(1,-1)">dpram_dout[31:0] (32 bits)</text>
+			<path d="M 2100,790 L 2500,790 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 3;"/>
+			<polygon points="2500 790, 2488 795, 2488 785" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="2209.7555" y="802" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,1604) scale(1,-1)">uart_dout[31:0] (32 bits)</text>
+			<path d="M 2200,700 L 2500,700 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 3;"/>
+			<polygon points="2500 700, 2488 705, 2488 695" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="2263.3255" y="712" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,1424) scale(1,-1)">32'h00000000 (32 bits)</text>
+			<path d="M 2560,565 L 2560,635 Z" style="stroke: rgb(14%,45%,33%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="2560 635, 2555 623, 2565 623" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,45%,33%); fill-rule: evenodd;"/>
+			<text x="2651.62" y="580" style="font-family: Helvetica; font-size: 17px;fill: rgb(14%,45%,33%); stroke:none;" transform="translate(0,1160) scale(1,-1)">cs[6:0] (7 bits)</text>
+			<rect x="2790" y="580" width="350" height="450" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2; fill: rgb(92%,95%,98%); fill-rule: evenodd;"/>
+			<text x="2867.871" y="995" style="font-family: Helvetica-Bold; font-size: 23px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,1990) scale(1,-1)">CPU · FemtoRV32</text>
+			<text x="2850.233" y="965" style="font-family: Helvetica; font-size: 17px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,1930) scale(1,-1)">ENTRADAS de la misma CPU</text>
+			<path d="M 2790,945 L 3140,945 Z" style="stroke: rgb(73%,79%,85%); stroke-linecap: butt; stroke-width: 2;"/>
+			<text x="2805" y="839" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,1678) scale(1,-1)">mem_rdata</text>
+			<text x="2805" y="714" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,1428) scale(1,-1)">mem_rbusy</text>
+			<text x="2805" y="629" style="font-family: Helvetica; font-size: 19px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,1258) scale(1,-1)">mem_wbusy</text>
+			<path d="M 2630,845 L 2790,845 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 3;"/>
+			<polygon points="2790 845, 2778 850, 2778 840" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="2645.7485" y="860" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,1720) scale(1,-1)">mem_rdata[31:0]</text>
+			<text x="2687.905" y="810" style="font-family: Helvetica; font-size: 15px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,1620) scale(1,-1)">32 bits</text>
+			<path d="M 2460 260 C 2510 260 2570 240 2600 210 C 2570 180 2510 160 2460 160 C 2485 190 2485 230 2460 260 Z " style="stroke: rgb(67%,37%,11%); stroke-linecap: butt; stroke-width: 2; fill: rgb(100%,94%,86%); fill-rule: evenodd;"/>
+			<text x="2509.25" y="203" style="font-family: Helvetica-Bold; font-size: 21px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,406) scale(1,-1)">OR</text>
+			<path d="M 2080,240 L 2473,240 Z" style="stroke: rgb(67%,37%,11%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="2473 240, 2461 245, 2461 235" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(67%,37%,11%); fill-rule: evenodd;"/>
+			<text x="2157.925" y="252" style="font-family: Helvetica; font-size: 17px;fill: rgb(67%,37%,11%); stroke:none;" transform="translate(0,504) scale(1,-1)">mapped_spi_flash_rbusy (1 bit)</text>
+			<path d="M 2080,180 L 2473,180 Z" style="stroke: rgb(67%,37%,11%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="2473 180, 2461 185, 2461 175" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(67%,37%,11%); fill-rule: evenodd;"/>
+			<text x="2196.6765" y="192" style="font-family: Helvetica; font-size: 17px;fill: rgb(67%,37%,11%); stroke:none;" transform="translate(0,384) scale(1,-1)">spi_ram_rbusy (1 bit)</text>
+			<path d="M 2600,210 L 2740,210 Z" style="stroke: rgb(67%,37%,11%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 2740,210 L 2740,720 Z" style="stroke: rgb(67%,37%,11%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 2740,720 L 2790,720 Z" style="stroke: rgb(67%,37%,11%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="2790 720, 2778 725, 2778 715" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(67%,37%,11%); fill-rule: evenodd;"/>
+			<text x="2770" y="340" style="font-family: Helvetica; font-size: 17px;fill: rgb(67%,37%,11%); stroke:none;" transform="translate(0,680) scale(1,-1)">OR de 1 bit</text>
+			<path d="M 2080,90 L 2770,90 Z" style="stroke: rgb(67%,37%,11%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 2770,90 L 2770,635 Z" style="stroke: rgb(67%,37%,11%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 2770,635 L 2790,635 Z" style="stroke: rgb(67%,37%,11%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="2790 635, 2778 640, 2778 630" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(67%,37%,11%); fill-rule: evenodd;"/>
+			<text x="2306.87" y="105" style="font-family: Helvetica; font-size: 17px;fill: rgb(67%,37%,11%); stroke:none;" transform="translate(0,210) scale(1,-1)">spi_ram_wbusy (1 bit)</text>
+			<rect x="2410" y="330" width="730" height="190" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2; fill: rgb(92%,95%,98%); fill-rule: evenodd;"/>
+			<text x="2620.3595" y="485" style="font-family: Helvetica-Bold; font-size: 23px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,970) scale(1,-1)">PINES EXTERNOS DE femto</text>
+			<text x="2726.3545" y="455" style="font-family: Helvetica; font-size: 17px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,910) scale(1,-1)">UART y LED</text>
+			<path d="M 2410,435 L 3140,435 Z" style="stroke: rgb(73%,79%,85%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 2200,495 L 2410,410 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="2410 410, 2400.753 419.137, 2397.001 409.8676" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="2425" y="404" style="font-family: Helvetica; font-size: 18px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,808) scale(1,-1)">TXD (1 bit): salida serie</text>
+			<path d="M 2410,375 L 1800,420 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="1800 420, 1811.6 414.1307, 1812.335 424.1036" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="2067.9675" y="400" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,800) scale(1,-1)">RXD (1 bit)</text>
+			<text x="2425" y="369" style="font-family: Helvetica; font-size: 18px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,738) scale(1,-1)">RXD (1 bit): entrada serie</text>
+			<path d="M 2200,345 L 2370,345 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 2370,345 L 2370,305 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 2370,305 L 3030,305 Z" style="stroke: rgb(15%,34%,52%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="3030 305, 3018 310, 3018 300" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(15%,34%,52%); fill-rule: evenodd;"/>
+			<text x="2623.709" y="318" style="font-family: Helvetica; font-size: 17px;fill: rgb(15%,34%,52%); stroke:none;" transform="translate(0,636) scale(1,-1)">LEDS (1 bit)</text>
+			<text x="2960" y="270" style="font-family: Helvetica; font-size: 17px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,540) scale(1,-1)">Salida LED</text>
+			<text x="65" y="390" style="font-family: Helvetica-Bold; font-size: 23px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,780) scale(1,-1)">LECTURA DEL PLANO</text>
+			<text x="65" y="350" style="font-family: Helvetica; font-size: 18px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,700) scale(1,-1)">1. Sigue CPU -&gt; dirección/datos/solicitud -&gt; controlador.</text>
+			<text x="65" y="321" style="font-family: Helvetica; font-size: 18px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,642) scale(1,-1)">2. Una etiqueta repetida identifica el mismo cable, no otra señal.</text>
+			<text x="65" y="292" style="font-family: Helvetica; font-size: 18px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,584) scale(1,-1)">3. MUX: cs=0000001 Flash; 1000000 RAM; 0100000 UART.</text>
+			<text x="65" y="263" style="font-family: Helvetica; font-size: 18px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,526) scale(1,-1)">4. rbusy vuelve por OR; wbusy es una conexión directa.</text>
+			<text x="65" y="234" style="font-family: Helvetica; font-size: 18px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,468) scale(1,-1)">5. Señales verdes: selección; naranjas: espera; azules: datos/E/S.</text>
+			<text x="65" y="205" style="font-family: Helvetica; font-size: 18px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,410) scale(1,-1)">6. clk/reset se repiten con su nombre para evitar cables cruzados.</text>
+			<text x="65" y="176" style="font-family: Helvetica; font-size: 18px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,352) scale(1,-1)">7. Las láminas 01-07 amplían cada parte de este mismo sistema.</text>
+			<text x="65" y="147" style="font-family: Helvetica; font-size: 18px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,294) scale(1,-1)">8. BRAM y multiplicador están comentados: no están instanciados.</text>
+			<text x="65" y="118" style="font-family: Helvetica; font-size: 18px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,236) scale(1,-1)">9. MAX3232 en la placa: adaptación TXD/RXD, fuera del RTL actual.</text>
+			<text x="65" y="89" style="font-family: Helvetica; font-size: 18px;fill: rgb(9%,17%,23%); stroke:none;" transform="translate(0,178) scale(1,-1)">10. La RAM SPI dibujada NO es la SDRAM paralela de tu placa.</text>
+			<text x="65" y="30" style="font-family: Helvetica; font-size: 17px;fill: rgb(32%,38%,45%); stroke:none;" transform="translate(0,60) scale(1,-1)">Fuente contrastada con las instancias y expresiones reales de femto.v. Sin modificaciones del Verilog.</text>
+		</g>
+	</g>
+</svg>

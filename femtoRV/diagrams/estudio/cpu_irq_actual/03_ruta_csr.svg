@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE svg
+  PUBLIC '-//W3C//DTD SVG 1.0//EN'
+  'http://www.w3.org/TR/2001/REC-SVG-20010904/DTD/svg10.dtd'>
+<svg width="2100" height="1550" preserveAspectRatio="xMinYMin meet" viewBox="0 0 2100 1550" xmlns="http://www.w3.org/2000/svg" version="1.0" fill-rule="evenodd" xmlns:xlink="http://www.w3.org/1999/xlink">
+	<title>...</title>
+	<desc>...</desc>
+	<clipPath id="clip">
+		<rect x="0" y="0" width="2100" height="1550"/>
+	</clipPath>
+	<g id="group" transform="scale(1,-1) translate(0,-1550)" style="clip-path: url(#clip)">
+		<g transform="">
+			<rect x="0" y="0" width="2100" height="1550" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(100%,100%,100%); fill-rule: evenodd;"/>
+			<text x="55" y="1490" style="font-family: Helvetica-Bold; font-size: 31px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,2980) scale(1,-1)">03 · Dentro del CPU: conexiones de los CSR</text>
+			<text x="55" y="1449" style="font-family: Helvetica; font-size: 18px;fill: rgb(32%,39%,45%); stroke:none;" transform="translate(0,2898) scale(1,-1)">CSR es una ruta interna de instrucciones SYSTEM; no usa direcciones de periféricos ni el bus SPI.</text>
+			<rect x="65" y="1080" width="540" height="245" style="stroke: rgb(14%,34%,50%); stroke-linecap: butt; stroke-width: 2; fill: rgb(92%,95%,98%); fill-rule: evenodd;"/>
+			<text x="83" y="1291" style="font-family: Helvetica-Bold; font-size: 22px;fill: rgb(14%,34%,50%); stroke:none;" transform="translate(0,2582) scale(1,-1)">Decodificación combinacional</text>
+			<text x="83" y="1252" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,2504) scale(1,-1)">instr[31:20] (12 bits): dirección CSR.</text>
+			<text x="83" y="1223" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,2446) scale(1,-1)">instr[19:15] (5 bits): índice / inmediato.</text>
+			<text x="83" y="1194" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,2388) scale(1,-1)">instr[14:12] (3 bits): operación.</text>
+			<text x="83" y="1165" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,2330) scale(1,-1)">isSYSTEM [1], isCSRwrite [1]</text>
+			<text x="83" y="1136" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,2272) scale(1,-1)">sel_mstatus / sel_mtvec / sel_* [1]</text>
+			<rect x="850" y="1080" width="550" height="245" style="stroke: rgb(14%,34%,50%); stroke-linecap: butt; stroke-width: 2; fill: rgb(100%,94%,86%); fill-rule: evenodd;"/>
+			<text x="868" y="1291" style="font-family: Helvetica-Bold; font-size: 22px;fill: rgb(14%,34%,50%); stroke:none;" transform="translate(0,2582) scale(1,-1)">Cálculo de CSR_write[31:0]</text>
+			<text x="868" y="1252" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,2504) scale(1,-1)">CSR_modifier = inmediato u rs1.</text>
+			<text x="868" y="1223" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,2446) scale(1,-1)">CSRRW: CSR_modifier</text>
+			<text x="868" y="1194" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,2388) scale(1,-1)">CSRRS: CSR_read | CSR_modifier</text>
+			<text x="868" y="1165" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,2330) scale(1,-1)">CSRRC: CSR_read &amp; ~CSR_modifier</text>
+			<path d="M 605,1215 L 850,1215 Z" style="stroke: rgb(14%,34%,50%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="850 1215, 838 1220, 838 1210" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,34%,50%); fill-rule: evenodd;"/>
+			<text x="652.2315" y="1235" style="font-family: Helvetica; font-size: 17px;fill: rgb(14%,34%,50%); stroke:none;" transform="translate(0,2470) scale(1,-1)">instr[14:12], [19:15]</text>
+			<path d="M 1510,1215 L 1400,1215 Z" style="stroke: rgb(14%,34%,50%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="1400 1215, 1412 1210, 1412 1220" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,34%,50%); fill-rule: evenodd;"/>
+			<text x="1535" y="1209" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,2418) scale(1,-1)">rs1[31:0] desde operando del banco general</text>
+			<rect x="850" y="560" width="550" height="320" style="stroke: rgb(9%,47%,37%); stroke-linecap: butt; stroke-width: 2; fill: rgb(90%,95%,92%); fill-rule: evenodd;"/>
+			<text x="868" y="846" style="font-family: Helvetica-Bold; font-size: 22px;fill: rgb(9%,47%,37%); stroke:none;" transform="translate(0,1692) scale(1,-1)">CSR implementados</text>
+			<text x="868" y="807" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,1614) scale(1,-1)">mstatus: 1 bit, escritura CSR_write[3].</text>
+			<text x="868" y="778" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,1556) scale(1,-1)">mtvec: 24 bits, escritura CSR_write[23:0].</text>
+			<text x="868" y="749" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,1498) scale(1,-1)">mepc: 24 bits, escrito por la IRQ.</text>
+			<text x="868" y="720" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,1440) scale(1,-1)">mcause: 1 bit, escrito por IRQ / retorno.</text>
+			<text x="868" y="691" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,1382) scale(1,-1)">cycles[63:0]: contador, cada posedge.</text>
+			<text x="868" y="662" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,1324) scale(1,-1)">Solo mstatus y mtvec se escriben por CSR.</text>
+			<path d="M 1125,1080 L 1125,880 Z" style="stroke: rgb(14%,34%,50%); stroke-linecap: butt; stroke-width: 3;"/>
+			<polygon points="1125 880, 1130 892, 1120 892" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,34%,50%); fill-rule: evenodd;"/>
+			<text x="1253.12" y="980" style="font-family: Helvetica; font-size: 17px;fill: rgb(14%,34%,50%); stroke:none;" transform="translate(0,1960) scale(1,-1)">CSR_write[31:0]</text>
+			<path d="M 350,1080 L 350,795 Z" style="stroke: rgb(9%,47%,37%); stroke-linecap: butt; stroke-width: 2;"/>
+			<path d="M 350,795 L 850,795 Z" style="stroke: rgb(9%,47%,37%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="850 795, 838 800, 838 790" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,47%,37%); fill-rule: evenodd;"/>
+			<text x="196.34449999999998" y="825" style="font-family: Helvetica; font-size: 17px;fill: rgb(9%,47%,37%); stroke:none;" transform="translate(0,1650) scale(1,-1)">EXECUTE &amp; isCSRwrite &amp; sel_mstatus / sel_mtvec</text>
+			<path d="M 570,1080 L 570,515 Z" style="stroke: rgb(9%,47%,37%); stroke-linecap: butt; stroke-width: 2;"/>
+			<polygon points="570 515, 575 527, 565 527" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(9%,47%,37%); fill-rule: evenodd;"/>
+			<text x="391.9575" y="545" style="font-family: Helvetica; font-size: 17px;fill: rgb(9%,47%,37%); stroke:none;" transform="translate(0,1090) scale(1,-1)">sel_* [1 cada una]</text>
+			<rect x="65" y="235" width="540" height="280" style="stroke: rgb(14%,34%,50%); stroke-linecap: butt; stroke-width: 2; fill: rgb(92%,95%,98%); fill-rule: evenodd;"/>
+			<text x="83" y="481" style="font-family: Helvetica-Bold; font-size: 22px;fill: rgb(14%,34%,50%); stroke:none;" transform="translate(0,962) scale(1,-1)">Lectura: CSR_read[31:0]</text>
+			<text x="83" y="442" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,884) scale(1,-1)">mstatus: {28'b0, mstatus, 3'b0}</text>
+			<text x="83" y="413" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,826) scale(1,-1)">mcause: {mcause, 31'b0}</text>
+			<text x="83" y="384" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,768) scale(1,-1)">mtvec y mepc: extensión de 24 a 32.</text>
+			<text x="83" y="355" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,710) scale(1,-1)">sel_cycles: cycles[31:0]</text>
+			<text x="83" y="326" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,652) scale(1,-1)">sel_cyclesh: cycles[63:32]</text>
+			<path d="M 850,660 L 710,660 Z" style="stroke: rgb(14%,34%,50%); stroke-linecap: butt; stroke-width: 3;"/>
+			<path d="M 710,660 L 710,440 Z" style="stroke: rgb(14%,34%,50%); stroke-linecap: butt; stroke-width: 3;"/>
+			<path d="M 710,440 L 605,440 Z" style="stroke: rgb(14%,34%,50%); stroke-linecap: butt; stroke-width: 3;"/>
+			<polygon points="605 440, 617 435, 617 445" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,34%,50%); fill-rule: evenodd;"/>
+			<text x="665.8785" y="680" style="font-family: Helvetica; font-size: 17px;fill: rgb(14%,34%,50%); stroke:none;" transform="translate(0,1360) scale(1,-1)">Valores CSR</text>
+			<path d="M 65,385 L 25,385 Z" style="stroke: rgb(14%,34%,50%); stroke-linecap: butt; stroke-width: 3;"/>
+			<path d="M 25,385 L 25,1000 Z" style="stroke: rgb(14%,34%,50%); stroke-linecap: butt; stroke-width: 3;"/>
+			<path d="M 25,1000 L 900,1000 Z" style="stroke: rgb(14%,34%,50%); stroke-linecap: butt; stroke-width: 3;"/>
+			<path d="M 900,1000 L 900,1080 Z" style="stroke: rgb(14%,34%,50%); stroke-linecap: butt; stroke-width: 3;"/>
+			<polygon points="900 1080, 895 1068, 905 1068" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,34%,50%); fill-rule: evenodd;"/>
+			<text x="372.6905" y="1020" style="font-family: Helvetica; font-size: 17px;fill: rgb(14%,34%,50%); stroke:none;" transform="translate(0,2040) scale(1,-1)">CSR_read[31:0] realimenta SET / CLEAR</text>
+			<rect x="1515" y="235" width="520" height="280" style="stroke: rgb(14%,34%,50%); stroke-linecap: butt; stroke-width: 2; fill: rgb(92%,95%,98%); fill-rule: evenodd;"/>
+			<text x="1533" y="481" style="font-family: Helvetica-Bold; font-size: 22px;fill: rgb(14%,34%,50%); stroke:none;" transform="translate(0,962) scale(1,-1)">Ruta al banco general</text>
+			<text x="1533" y="442" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,884) scale(1,-1)">isSYSTEM selecciona CSR_read</text>
+			<text x="1533" y="413" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,826) scale(1,-1)">dentro de writeBackData[31:0].</text>
+			<text x="1533" y="384" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,768) scale(1,-1)">Destino: registerFile[rdId[4:0]].</text>
+			<text x="1533" y="355" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,710) scale(1,-1)">EN: writeBack &amp; (rdId != 0).</text>
+			<text x="1533" y="326" style="font-family: Helvetica; font-size: 18px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,652) scale(1,-1)">Escritura en posedge clk.</text>
+			<path d="M 605,315 L 1515,315 Z" style="stroke: rgb(14%,34%,50%); stroke-linecap: butt; stroke-width: 3;"/>
+			<polygon points="1515 315, 1503 320, 1503 310" style="stroke: none; stroke-linecap: butt; stroke-width: 1; fill: rgb(14%,34%,50%); fill-rule: evenodd;"/>
+			<text x="965.99" y="335" style="font-family: Helvetica; font-size: 17px;fill: rgb(14%,34%,50%); stroke:none;" transform="translate(0,670) scale(1,-1)">CSR_read[31:0] (32 bits)</text>
+			<text x="65" y="140" style="font-family: Helvetica; font-size: 21px;fill: rgb(10%,16%,20%); stroke:none;" transform="translate(0,280) scale(1,-1)">Ejemplo: csrw mtvec,t0 carga la dirección de la ISR; csrsi mstatus,8 activa MIE.</text>
+			<text x="65" y="97" style="font-family: Helvetica; font-size: 20px;fill: rgb(32%,39%,45%); stroke:none;" transform="translate(0,194) scale(1,-1)">Los nombres de bloques son agrupaciones de lógica del mismo archivo, no instancias nuevas.</text>
+			<text x="65" y="54" style="font-family: Helvetica; font-size: 20px;fill: rgb(32%,39%,45%); stroke:none;" transform="translate(0,108) scale(1,-1)">Implementación simplificada de CSR / IRQ. Cruces sin punto: redes distintas.</text>
+		</g>
+	</g>
+</svg>

@@ -1,0 +1,9 @@
+{
+  "fecha_revision": "2026-12-07",
+  "ADDR_WIDTH": 24,
+  "archivos": {
+    "OpenLane/src/femtorv32_quark_un_irq.v": "d26adebf517b13cf06fc876c3e15a03a1bc31c926c654986f4b663a06f6b3fb9",
+    "OpenLane/src/femto.v": "0190870053fb780bc3ed954c9a04a7d42762264b532c927d98ae4d3108879a84",
+    "OpenLane/src/perip_uart.v": "ef166e255422d38331082d1e6fba7aaf39ee8d4ca1b217f3a993a2c66f6e856f"
+  }
+}
