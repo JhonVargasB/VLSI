@@ -7,7 +7,7 @@ Base fija: `../original/`, repositorio `cicamargoba/femto_UN`, commit `f15fccd61
 Desde una terminal:
 
 ```sh
-cd /home/jhon/Projects/ASIC/reference/VLSI/femtoRV/chip_original_femto_UN/pruebas_externas
+cd femtoRV/chip_original_femto_UN/pruebas_externas
 make sim
 ```
 
