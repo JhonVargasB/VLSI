@@ -77,6 +77,19 @@ make lint       # jerarquía RTL y procesos con Yosys
 
 Los comandos funcionan desde la raíz o desde `femtoRV/`. El firmware de esta prueba es `uart_irq_demo.S`: configura pila y CSR, transmite H, transmite I al atender la primera IRQ y permanece en un bucle. Las siguientes IRQ incrementan `s2`. No lee continuamente el estado UART. El banco inyecta dos solicitudes externas y comprueba el retorno y el valor final de la pila. El único contador compartido no permite identificar una fuente arbitraria: es una demostración con secuencia conocida.
 
-`uart_full_demo.S` se conserva; sus comandos anteriores están en `desarrollo/cpu-irq`. El banco de integración está diseñado específicamente para `uart_irq_demo.S` y no debe usarse como verificador de otro firmware sin ajustar sus expectativas.
+`uart_full_demo.S` se conserva; sus comandos anteriores están en `desarrollo/cpu-irq`. El banco de integración verifica `uart_irq_demo.S` y la variante `uart_irq_work_demo.S`; otros programas requieren ajustar sus expectativas.
 
 El diagrama original conservado muestra la arquitectura de referencia con controladores separados. No representa el nuevo bus compartido ni la OR de esta integración.
+
+## Prueba de cálculo durante la transmisión
+
+`uart_irq_work_demo.S` conserva la prueba anterior y sustituye la espera inicial por una suma finita de 1 a 32. `s0/x8` lleva la iteración, `s1/x9` acumula el resultado y `s4/x20` indica el fin. Se usa además `t0=0x1357` para comprobar que la ISR lo restaura y `t2=t0+s1` como resultado auxiliar. No cambia el RTL del sistema.
+
+```bash
+make test_work  # verifica resultados y concurrencia con TX
+make sim_work   # ejecuta la prueba y abre sus ondas
+```
+
+Se verificaron 32 actualizaciones correctas de la suma, resultado 528 y auxiliar `0x1567`. Una actualización de la suma ocurrió con TX ocupado durante H; 30 ocurrieron después de un retorno de interrupción. La transmisión HI y las cuatro atenciones de IRQ conservaron sus comprobaciones. Estas cifras corresponden al divisor UART y al acceso a instrucciones SPI de esta simulación; no son una medición de aceleración frente a polling. La ISR con pila SPI puede ocupar toda la transmisión de I, por lo que no se exige cálculo fuera de la ISR durante ese segundo carácter.
+
+GTKWave incluye `s0_x8`, `s1_x9`, `s4_x20`, `t0_x5`, `t2_x7` y las señales de interrupción. Al terminar el cálculo el programa vuelve a un bucle de espera, pues esta variante sólo demuestra trabajo finito intercalado.
