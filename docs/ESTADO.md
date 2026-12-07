@@ -1,19 +1,21 @@
-# Estado y versiones
+# Estado de implementación
 
-Preparación de publicación: 7 de diciembre de 2026.
+Revisión: 7 de diciembre de 2026.
 
-Las variantes se exportaron desde tres carpetas de trabajo independientes, conservando sus cambios locales. Los hashes del CPU y los commits de origen figuran en `ORIGEN_VARIANTE.json` de cada rama. No se conserva aquí todo el historial ni los archivos ajenos del repositorio VLSI original: los commits históricos se referencian para trazabilidad.
+Los commits de origen y los hashes del CPU de cada variante se registran en `ORIGEN_VARIANTE.json`. Las ramas conservan las diferencias de RTL, integración y firmware entre versiones.
 
 ## Interrupciones
 
-El CPU IRQ contiene `interrupt_request`, retención sticky, mstatus/mtvec/mepc/mcause y retorno simplificado. La integración actual no conecta IRQ a una fuente. Se propone un pulso de fin de transmisión UART y una ISR. Todavía no se ha implementado esa conexión.
+El CPU IRQ implementa `interrupt_request`, retención sticky, CSR simplificados y retorno de interrupción. La integración actual no conecta IRQ a una fuente. La generación de una petición al finalizar la transmisión UART y su ISR están pendientes de implementación.
 
-## SPI original
+## SPI del chip original
 
-La referencia Femto UN f15fccd conserva sus archivos. En simulación se reprodujeron comandos mal recibidos y datos desplazados de Flash, y recepción de 31 bits de RAM. El script Python compensa el desplazamiento de datos en las fases con READ correcto; no basta para certificar arranque o funcionamiento completo. No se afirma que un ensayo RTL sea una medición del chip físico.
+La referencia Femto UN f15fccd conserva sus archivos originales. Se reprodujeron en simulación comandos SPI incorrectos y datos desplazados de Flash, además de la recepción de 31 bits de RAM. El script Python compensa el desplazamiento de datos cuando llega correctamente READ; no corrige el comando ni certifica el arranque completo. Estos resultados corresponden a RTL, no a mediciones del chip físico.
 
-## FPGA y Pico
+## FPGA y Raspberry Pi Pico
 
-Placa RZ301 / EP4CE10E22C8, entrada de 50 MHz. Los diseños de memoria interna y reloj lento tienen bancos de simulación. La placa pudo programarse en las sesiones previas; el enlace UART-Pico no llegó a validarse físicamente. La Pico superó su loopback local. Se dispone de analizador lógico para continuar el diagnóstico.
+Placa RZ301 con EP4CE10E22C8 y reloj de entrada de 50 MHz. Se verificaron en simulación memorias internas, integración del CPU, displays y variantes de reloj. La programación JTAG de la placa se comprobó; el enlace físico UART-Pico sigue pendiente. La Pico superó la prueba local de loopback UART.
 
-La documentación histórica `README_ORIGEN.md` puede contener afirmaciones del proyecto de origen que no representan las validaciones propias de esta publicación. El estado propio es el de este documento y los registros de validación.
+El proyecto `cpt_test_clkdiv` utiliza CPU y memorias internas con observación en displays, sin UART física. El top `fpga_top` incluye UART y utiliza otro flujo de compilación.
+
+Los documentos `README_ORIGEN.md` se conservan como referencia histórica del proyecto de origen. Los resultados de esta implementación figuran en `docs/VALIDACION.md`.

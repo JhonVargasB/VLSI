@@ -1,20 +1,12 @@
 # Guía de instrucciones y pseudoinstrucciones de FemtoRV
 
-Esta guía acompaña la rama `prueba/cpu-nueva`. Sirve para estudiar el ensamblador RV32 usado por el proyecto; no es una declaración de que todas las operaciones hayan sido verificadas en hardware.
+Referencia del ensamblador RV32 utilizado en el proyecto. El soporte y la validación de instrucciones dependen de la variante del CPU.
 
 ## Diagrama del sistema
 
-![Diagrama del sistema creado por Jhon](sistema_completo_jhon.drawio.png)
+![Diagrama del sistema](../../../docs/imagenes/sistema_completo.drawio.png)
 
 La imagen se conserva tal como fue creada. Representa el sistema con controladores SPI separados. La CPU nueva conserva su interfaz, pero cambia internamente la lectura de registros y la generación del cero de `x0`. La imagen no representa el controlador SPI unificado ni una implementación de FemtoRV ya cargada en la FPGA.
-
-## Registros: imagen de referencia
-
-![Cuadro 2.1 de registros RISC-V, del libro de Carlos Camargo](FemtoRV_registros.png)
-
-Imagen extraída del cuadro 2.1, página 68 de [book.pdf](../../../Docs/book.pdf), correspondiente a la tabla compartida en la conversación.
-
-**La parte `x0–x31` corresponde a los registros enteros de nuestra CPU.** La parte `f0–f31` corresponde a registros de coma flotante de otras extensiones: no están implementados en este FemtoRV. Aunque el pie de la imagen dice RV32I, esa parte de coma flotante no pertenece a RV32I básico.
 
 ## Cuadro de los 32 registros enteros
 
@@ -312,10 +304,10 @@ Esto es polling: consultar repetidamente el estado. Conectar una interrupción e
 
 Una etiqueta como `isr:` nombra una posición; no ejecuta una operación. `.rodata` no decide por sí sola qué chip guarda los datos: eso lo establecen el script de enlazado y el mapa de memoria.
 
-## Cómo ver las instrucciones reales de tu programa
+## Inspección del código máquina
 
 ```bash
-# Con el ELF generado por tus herramientas:
+# Con el archivo ELF generado:
 riscv64-unknown-elf-objdump -d -M no-aliases ruta/al/programa.elf
 ```
 
