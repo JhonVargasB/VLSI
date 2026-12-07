@@ -29,6 +29,14 @@ git switch fpga/cyclone-iv
 
 Consultar `LEEME_VARIANTE.md` para los requisitos y comandos de cada diseño. Los archivos de simulación y compilación se generan localmente.
 
+## Pruebas FPGA y Raspberry Pi Pico
+
+- [Top FPGA, memorias, displays y restricciones Quartus](https://github.com/JhonVargasB/VLSI/tree/fpga/cyclone-iv/femtoRV/fpga).
+- [CPU con reloj dividido y observación en siete segmentos](https://github.com/JhonVargasB/VLSI/tree/fpga/cyclone-iv/femtoRV/cpt_test_clkdiv).
+- [Programas MicroPython y guía de conexión de la Pico](https://github.com/JhonVargasB/VLSI/tree/fpga/cyclone-iv/pico/Prueba01).
+
+Los bancos de simulación FPGA están incluidos. El loopback local de la Pico fue comprobado; la recepción del enlace físico FPGA-Pico continúa pendiente de validación.
+
 ## Documentación
 
 - [Estado de implementación](docs/ESTADO.md).
