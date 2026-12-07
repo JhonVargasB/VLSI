@@ -6,7 +6,7 @@ Fecha: 7 de diciembre de 2026. Las pruebas se ejecutaron con Icarus Verilog 11 y
 |---|---|
 | main: SPI unificado | PASS: divisores 1, 2 y 3; cada uno con 64 lecturas Flash y 64 escrituras/lecturas RAM de palabra, comandos, longitud de trama, orden de bytes y busy inmediato. Modelo SPI independiente de modo 0, dirección de 24 bits. No valida máscaras parciales ni componentes físicos. |
 | main: CPU e IRQ | PASS: transmisión HI, dos pulsos IRQ UART, dos externas, ausencia de repetición con entrada sostenida, pila en RAM y mret; firmware sin polling. |
-| main: trabajo durante UART | PASS: suma 1..32 = 528, 32 resultados parciales correctos, cálculo durante TX y continuación tras ISR, t0/t2 preservados; se mantienen las comprobaciones de HI y las cuatro IRQ. No es un benchmark de velocidad. |
+| main: trabajo durante UART | PASS: suma 1..32 = 528, 32 resultados parciales correctos, cálculo durante TX y continuación tras ISR, t0/t2 preservados; mensaje Hola mundo con salto de línea (11 bytes y 11 IRQ TX) y dos IRQ externas verificadas. Las señales del perfil GTKWave existen en el VCD. No es un benchmark de velocidad. |
 | main: jerarquía RTL | PASS: Yosys hierarchy/proc/check sobre tt_um_femto, 0 problemas. No equivale a cierre de tiempos o compilación de placa. |
 | CPU IRQ local | PASS: 30 bytes UART, inicio/parada y lecturas de x0, con modelo SPI histórico y cadencia efectiva. No valida IRQ funcional ni baud nominal. |
 | Primera integración del CPU | PASS: misma regresión UART, conservando sus ediciones locales. |

@@ -18,6 +18,7 @@ _start:
     li t0, 8
     sw t0, 16(t1)
     sw zero, 16(t1)
+    addi t3, t3, 1        # next character; ISR owns this pointer
     li t0, 0x1357          # ISR changes t0, so it must restore this value
 work:
     addi s0, s0, 1
@@ -32,10 +33,10 @@ isr:
     sw t0, 0(sp)
     sw t1, 4(sp)
     addi s2, s2, 1
-    li t0, 1
-    bne s2, t0, restore
+    lbu t0, 0(t3)         # next byte from Flash
+    beqz t0, restore       # null terminator: transmission complete
+    addi t3, t3, 1
     lui t1, 0x400
-    lbu t0, 1(t3)
     sw t0, 8(t1)
     li t0, 8
     sw t0, 16(t1)
@@ -47,4 +48,4 @@ restore:
     mret
 .section .rodata
 message:
-    .asciz "HI"
+    .asciz "Hola mundo\n"

@@ -1,6 +1,8 @@
 `timescale 1ns/1ps
 module integration_tb;
   parameter WORK_TEST=0;
+  localparam CHAR_COUNT = WORK_TEST ? 11 : 2;
+  localparam [8*CHAR_COUNT-1:0] MESSAGE = WORK_TEST ? "Hola mundo\n" : "HI";
   reg clk=0, resetn=0, external_irq=0;
   always #5 clk=~clk;
   wire mosi,sck,flash_cs,ram_cs,tx,led,busy,debug_ram;
@@ -58,10 +60,11 @@ module integration_tb;
     end
     repeat(BIT_CYCLES) @(posedge clk);
     if(tx!==1) $fatal(1,"UART stop bit");
-    if(received !== (chars==0 ? 8'h48 : 8'h49))
+    if(chars>=CHAR_COUNT) $fatal(1,"Unexpected extra UART transmission");
+    if(received !== MESSAGE[8*(CHAR_COUNT-chars)-1 -: 8])
       $fatal(1,"Wrong UART byte %h at %0d",received,chars);
     chars=chars+1;
-    if(chars>2) $fatal(1,"Unexpected extra UART transmission");
+    if(chars>CHAR_COUNT) $fatal(1,"Unexpected extra UART transmission");
   end
   initial begin
     $readmemh("programa.hex",flash.memory);
@@ -70,22 +73,22 @@ module integration_tb;
     $dumpvars(0,ra_x1,sp_x2,t0_x5,t1_x6,t2_x7,a0_x10,s2_x18,s0_x8,s1_x9,s4_x20);
     repeat(5) @(negedge clk);
     resetn=1;
-    wait(irq_count==2);
-    wait(dut.CPU.registerFile[18]===32'd2);
+    wait(irq_count==CHAR_COUNT);
+    wait(dut.CPU.registerFile[18]===CHAR_COUNT);
     wait(dut.CPU.mcause==0);
     // A held external request must produce one pulse, not an interrupt storm.
     @(negedge clk); external_irq=1;
-    wait(dut.CPU.registerFile[18]===32'd3);
+    wait(dut.CPU.registerFile[18]===(CHAR_COUNT+1));
     repeat(3000) @(negedge clk);
-    if(external_count!=1 || accepted!=3 || irq_count!=2 || chars!=2)
+    if(external_count!=1 || accepted!=(CHAR_COUNT+1) || irq_count!=CHAR_COUNT || chars!=CHAR_COUNT)
       $fatal(1,"IRQ totals ext=%0d accepted=%0d uart=%0d chars=%0d",external_count,accepted,irq_count,chars);
     external_irq=0;
     repeat(8) @(negedge clk);
     external_irq=1;
-    wait(dut.CPU.registerFile[18]===32'd4);
+    wait(dut.CPU.registerFile[18]===(CHAR_COUNT+2));
     wait(dut.CPU.mcause==0);
     repeat(20) @(negedge clk);
-    if(accepted!=4 || external_count!=2) $fatal(1,"External IRQ did not rearm");
+    if(accepted!=(CHAR_COUNT+2) || external_count!=2) $fatal(1,"External IRQ did not rearm");
     if(dut.CPU.registerFile[2]!==32'h20000) $fatal(1,"Stack pointer not restored");
     if(WORK_TEST) begin
       wait(s4_x20===32'd1);
@@ -95,7 +98,7 @@ module integration_tb;
         $fatal(1,"Work did not overlap TX and resume after IRQ: H=%0d resumed=%0d updates=%0d",work_h,work_after_irq,sum_updates);
       $display("PASS: sum(1..32)=528; %0d sums during H, %0d after IRQ return; 32 updates and scratch register preserved",work_h,work_after_irq);
     end
-    $display("PASS: shared SPI Flash/RAM, UART HI, 2 TX IRQs, 2 external IRQs, ISR stack and mret");
+    $display("PASS: shared SPI Flash/RAM, UART message [%0s], %0d TX IRQs, 2 external IRQs, ISR stack and mret",MESSAGE,CHAR_COUNT);
     $finish;
   end
   initial begin #10000000; $fatal(1,"Integration timeout"); end

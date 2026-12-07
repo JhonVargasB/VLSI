@@ -2,12 +2,11 @@
 [*] GTKWave Analyzer v4.0.0-prealpha (132a086) (w)1999-2022 BSI
 [*] Wed Nov  4 04:32:02 2026
 [*]
-[timestart] 97690000
+[timestart] 0
 [size] 1799 858
 [pos] -1 -1
-*-20.996918 103280000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
-[treeopen] femto_TB.
-[treeopen] femto_TB.uut.
+[treeopen] integration_tb.
+[treeopen] integration_tb.dut.
 [sst_width] 297
 [signals_width] 238
 [sst_expanded] 1
@@ -15,73 +14,96 @@
 @200
 -CPU
 @28
-femto_TB.uut.clk
-femto_TB.uut.resetn
+integration_tb.dut.clk
+integration_tb.dut.resetn
 @22
-femto_TB.uut.CPU.PC[23:0]
+integration_tb.dut.CPU.PC[23:0]
 @28
-femto_TB.uut.CPU.isALUreg
+integration_tb.dut.CPU.isALUreg
 @22
-femto_TB.uut.CPU.aluIn1[31:0]
-femto_TB.uut.CPU.aluIn2[31:0]
-femto_TB.uut.CPU.aluOut[31:0]
+integration_tb.dut.CPU.aluIn1[31:0]
+integration_tb.dut.CPU.aluIn2[31:0]
+integration_tb.dut.CPU.aluOut[31:0]
 @28
-femto_TB.uut.CPU.writeBack
+integration_tb.dut.CPU.writeBack
 @22
-femto_TB.uut.CPU.writeBackData[31:0]
-+{t0 / x5} femto_TB.uut.CPU.\registerFile[5][31:0]
-+{t1 / x6} femto_TB.uut.CPU.\registerFile[6][31:0]
-+{t2 / x7} femto_TB.uut.CPU.\registerFile[7][31:0]
-+{a0 / x10} femto_TB.uut.CPU.\registerFile[10][31:0]
-+{ra / x1} femto_TB.uut.CPU.\registerFile[1][31:0]
-+{sp / x2} femto_TB.uut.CPU.\registerFile[2][31:0]
-femto_TB.uut.CPU.state[3:0]
+integration_tb.dut.CPU.writeBackData[31:0]
++{t0 / x5} integration_tb.t0_x5[31:0]
++{t1 / x6} integration_tb.t1_x6[31:0]
++{t2 / x7} integration_tb.t2_x7[31:0]
++{a0 / x10} integration_tb.a0_x10[31:0]
++{ra / x1} integration_tb.ra_x1[31:0]
++{sp / x2} integration_tb.sp_x2[31:0]
+integration_tb.dut.CPU.state[3:0]
 @28
-femto_TB.uut.CPU.mem_rbusy
-femto_TB.uut.CPU.mem_wbusy
-femto_TB.uut.CPU.mem_rstrb
+integration_tb.dut.CPU.mem_rbusy
+integration_tb.dut.CPU.mem_wbusy
+integration_tb.dut.CPU.mem_rstrb
 @22
-femto_TB.uut.CPU.mem_addr[31:0]
-femto_TB.uut.CPU.mtvec[23:0]
+integration_tb.dut.CPU.mem_addr[31:0]
+integration_tb.dut.CPU.mtvec[23:0]
 @29
-femto_TB.uut.CPU.mstatus
+integration_tb.dut.CPU.mstatus
 @200
 -
 -MAPPED/FLASH
 @28
-femto_TB.uut.mapped_spi_flash.clk_div
+integration_tb.dut.spi_ctrl.clk_cnt[3:0]
 [color] 2
-femto_TB.uut.spi_clk
+integration_tb.dut.spi_sck
 [color] 2
-femto_TB.uut.spi_cs_n
+integration_tb.dut.spi_cs_flash_n
 [color] 2
-femto_TB.uut.spi_miso
+integration_tb.dut.spi_miso
 [color] 2
-femto_TB.uut.spi_mosi
-femto_TB.uut.mapped_spi_flash.rstrb
-femto_TB.uut.mapped_spi_flash.state[2:0]
+integration_tb.dut.spi_mosi
+integration_tb.dut.spi_ctrl.rd
+integration_tb.dut.spi_ctrl.state[2:0]
 @22
-femto_TB.uut.mapped_spi_flash.rcv_bitcount[5:0]
+integration_tb.dut.spi_ctrl.bit_cnt[5:0]
 @28
-femto_TB.uut.mapped_spi_flash.rbusy
+integration_tb.dut.spi_mem_busy
 @22
-femto_TB.uut.mapped_spi_flash.rdata[31:0]
-femto_TB.uut.mapped_spi_flash.word_address[19:0]
+integration_tb.dut.spi_rdata[31:0]
+integration_tb.dut.spi_ctrl.addr_reg[23:0]
 @200
 -MAPPED/RAM
 @28
 [color] 3
-femto_TB.uut.spi_clk_ram
+integration_tb.dut.spi_sck
 [color] 3
-femto_TB.uut.spi_cs_n_ram
+integration_tb.dut.spi_cs_ram_n
 [color] 3
-femto_TB.uut.spi_miso_ram
+integration_tb.dut.spi_miso
 [color] 3
-femto_TB.uut.spi_mosi_ram
+integration_tb.dut.spi_mosi
 @200
 -MAPPED/UART
 @28
-femto_TB.uut.RXD
-femto_TB.uut.TXD
+integration_tb.dut.RXD
+integration_tb.dut.TXD
+@28
+integration_tb.dut.per_uart.tx_busy
+integration_tb.dut.uart_irq
+@22
+integration_tb.dut.per_uart.d_in_uart[7:0]
+@200
+-INTERRUPCIONES
+@28
+integration_tb.dut.interrupt_request
+integration_tb.dut.external_irq_pulse
+integration_tb.dut.cpu_irq
+integration_tb.dut.CPU.interrupt_request_sticky
+integration_tb.dut.CPU.interrupt_accepted
+integration_tb.dut.CPU.mcause
+@22
+integration_tb.dut.CPU.mepc[23:0]
+@200
+-CALCULO EN PARALELO
+@22
++{s0 / iteracion} integration_tb.s0_x8[31:0]
++{s1 / suma} integration_tb.s1_x9[31:0]
++{s2 / interrupciones} integration_tb.s2_x18[31:0]
++{s4 / terminado} integration_tb.s4_x20[31:0]
 [pattern_trace] 1
 [pattern_trace] 0

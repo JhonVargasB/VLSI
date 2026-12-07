@@ -27,7 +27,7 @@ sim_only: firmware
 sim: sim_only
 	$(MAKE) wave
 wave:
-	$(GTKWAVE) $(BUILD)/integration.vcd sim/integration.gtkw
+	$(GTKWAVE) $(BUILD)/integration.vcd test_femto2.gtkw
 test: test_spi sim_only test_work
 test_work:
 	$(MAKE) sim_only PROGRAMA=uart_irq_work_demo WORK_TEST=1
