@@ -2,32 +2,34 @@
 
 Sistema RISC-V basado en FemtoRV: RTL del procesador, periféricos, firmware ensamblador, simulación y pruebas en FPGA Cyclone IV.
 
-## Diagrama de bloques
+## Diagrama de referencia
 
 ![Diagrama de bloques del sistema FemtoRV](docs/imagenes/sistema_completo.drawio.png)
 
-Vista del sistema con CPU, decodificador de direcciones, controladores SPI, memorias y UART. La conexión de interrupciones UART está pendiente de implementación.
+Vista de referencia con controladores SPI separados. La integración principal usa ahora SPI compartido e IRQ de UART y externa; sus conexiones se describen en [INTEGRACION.md](docs/INTEGRACION.md).
 
 ## Ramas
 
 | Rama | Contenido | Estado |
 |---|---|---|
+| `main` | CPU IRQ, periférico UART con IRQ de fin de transmisión, OR con entrada externa y SPI unificado. | Simulación de integración y jerarquía RTL verificadas; límites detallados en la documentación. |
 | [referencia/chip-original](https://github.com/JhonVargasB/VLSI/tree/referencia/chip-original) | RTL Femto UN f15fccd y pruebas externas del protocolo SPI. | Defectos reproducidos; la compensación de datos no resuelve todos los fallos. |
 | [desarrollo/cpu-irq](https://github.com/JhonVargasB/VLSI/tree/desarrollo/cpu-irq) | CPU con CSR e interrupciones, firmware y simulación. | Entrada IRQ sin conectar a una fuente. |
 | [fpga/cyclone-iv](https://github.com/JhonVargasB/VLSI/tree/fpga/cyclone-iv) | Memorias internas, reloj, displays, UART y receptor Raspberry Pi Pico. | Simulaciones verificadas; enlace físico UART-Pico pendiente. |
 | [historial/cpu-nueva](https://github.com/JhonVargasB/VLSI/tree/historial/cpu-nueva) | Primera integración del CPU y documentación de ensamblador. | Referencia histórica. |
 
-La rama `main` contiene el índice del proyecto. Las fuentes de cada variante se encuentran en `femtoRV/` dentro de la rama correspondiente.
+La rama `main` contiene las fuentes integradas en `femtoRV/`. Las otras ramas conservan sus variantes de referencia y FPGA.
 
 ## Uso
 
 ```bash
 git clone https://github.com/JhonVargasB/VLSI.git
 cd VLSI
-git switch fpga/cyclone-iv
+make test
+make sim  # abre GTKWave
 ```
 
-Consultar `LEEME_VARIANTE.md` para los requisitos y comandos de cada diseño. Los archivos de simulación y compilación se generan localmente.
+Consultar [INTEGRACION.md](docs/INTEGRACION.md) para los requisitos, las conexiones y las limitaciones de esta integración; cada variante conserva su `LEEME_VARIANTE.md`. Los archivos de simulación y compilación se generan localmente.
 
 ## Pruebas FPGA y Raspberry Pi Pico
 

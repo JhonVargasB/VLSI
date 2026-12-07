@@ -1,0 +1,24 @@
+digraph G {
+graph [rankdir=LR, bgcolor="white", pad=0.4, nodesep=0.5, ranksep=1.2, fontname="DejaVu Sans", fontsize=20, labelloc=t, label="UART · registros mapeados y motor serie"];
+node [shape=box, style="rounded,filled", fillcolor="#eaf2ff", color="#3b6087", fontname="DejaVu Sans", fontsize=12, margin="0.18,0.13"];
+edge [fontname="DejaVu Sans", fontsize=10, color="#35536c", arrowsize=0.8];
+soc [label="Conexiones de femto.v\ncs[5], wr, mem_address[4:0]\nmem_wdata[7:0]\nclk; rst = !resetn"];
+sel [label="per_uart : peripheral_uart\nDecodificador de registro\naddr[4:0] + cs [1] → s[1:0]\n0x08: s=01; 0x10: s=10"];
+regs [label="Registros del periférico\nd_in_uart[7:0]\nuart_ctrl[7:0]\nescritura en posedge clk"];
+engine [label="uart0 : uart\nMotor TX/RX serie\nfreq_hz = clk_freq = 27000000\nbaud = 115200"];
+read [label="MUX combinacional d_out[31:0]\n0x08: {24 bits cero, rx_data[7:0]}\n0x10: bit 9 tx_busy, 8 rx_avail, 7 rx_error\nresto de bits = 0"];
+out [label="Salida hacia MUX del SoC\nuart_dout[31:0]"];
+pins [label="Exterior\nTXD [1], RXD [1], LEDS [1]"];
+soc -> sel [label="addr[4:0] (5 bits); cs [1]"];
+soc -> regs [label="d_in[7:0] (8 bits); wr [1]; clk/rst [1]"];
+sel -> regs [label="s[1:0] (2 bits)\ns[0]&wr: d_in_uart ← d_in\ns[1]&wr: uart_ctrl ← d_in"];
+regs -> engine [label="d_in_uart[7:0] → tx_data[7:0]\nuart_ctrl[3] → tx_wr [1]\nuart_ctrl[0] → rx_ack [1]"];
+soc -> engine [label="clk → clk [1]; rst → reset [1]"];
+engine -> read [label="rx_data[7:0] (8 bits)\ntx_busy, rx_avail, rx_error [1 cada una]"];
+sel -> read [label="s[1:0] (2 bits)"];
+read -> out [label="d_out[31:0] → uart_dout[31:0]"];
+engine -> pins [label="uart_txd → uart_tx → TXD [1]"];
+pins -> engine [label="RXD → uart_rx → uart_rxd [1]"];
+regs -> pins [label="uart_ctrl[2] → ledout → LEDS [1]\nledout es registrado"];
+note [shape=note, fillcolor="#fff3ce", label="Fuentes: OpenLane/src/perip_uart.v y uart.v.\nDirecciones CPU: datos 0x00400008; control/estado 0x00400010.\nEl periférico no tiene puertos rbusy/wbusy ni salida de interrupción.\ntx_busy es un bit de estado leído por software, NO mem_wbusy.\nEl bloque ledout recibe uart_ctrl[2] en el siguiente flanco positivo."];
+}

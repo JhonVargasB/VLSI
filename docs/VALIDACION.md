@@ -1,9 +1,12 @@
-# Validación de la exportación
+# Validación
 
 Fecha: 7 de diciembre de 2026. Las pruebas se ejecutaron con Icarus Verilog 11 y binutils RISC-V. Los resultados de esta sección corresponden a simulación.
 
 | Variante | Resultado y alcance |
 |---|---|
+| main: SPI unificado | PASS: divisores 1, 2 y 3; cada uno con 64 lecturas Flash y 64 escrituras/lecturas RAM de palabra, comandos, longitud de trama, orden de bytes y busy inmediato. Modelo SPI independiente de modo 0, dirección de 24 bits. No valida máscaras parciales ni componentes físicos. |
+| main: CPU e IRQ | PASS: transmisión HI, dos pulsos IRQ UART, dos externas, ausencia de repetición con entrada sostenida, pila en RAM y mret; firmware sin polling. |
+| main: jerarquía RTL | PASS: Yosys hierarchy/proc/check sobre tt_um_femto, 0 problemas. No equivale a cierre de tiempos o compilación de placa. |
 | CPU IRQ local | PASS: 30 bytes UART, inicio/parada y lecturas de x0, con modelo SPI histórico y cadencia efectiva. No valida IRQ funcional ni baud nominal. |
 | Primera integración del CPU | PASS: misma regresión UART, conservando sus ediciones locales. |
 | FPGA: memorias | PASS: ROM/RAM, 16 máscaras, límites, selección/reset, SW/LW, SB/LB/LBU, SH/LH/LHU y ejemplo UART. |
@@ -11,4 +14,4 @@ Fecha: 7 de diciembre de 2026. Las pruebas se ejecutaron con Icarus Verilog 11 y
 | cpt_test_clkdiv | PASS: reloj normal DIV=1, 4–7 ciclos/instrucción, 36 caracteres observados por el banco, pila/CSR, vistas y reset. No contiene transmisor UART físico. |
 | Chip original: Python | PASS de la comparación: en dos fases 26/26 palabras correctas con desplazamiento; sin él, 0/26. En la tercera fase persisten comandos/direcciones incorrectos. No es PASS de arranque completo. |
 
-Se excluyen de Git los binarios y VCD generados. Cada rama permite regenerar sus resultados. No se han probado aún IRQ de UART ni entradas externas de interrupción porque todavía no están implementadas/conectadas en esa integración.
+Se excluyen de Git los binarios y VCD generados. Cada rama permite regenerar sus resultados. En main las IRQ se probaron en simulación. La UART conserva el divisor histórico: estas pruebas no certifican el baud nominal, RX ni el enlace físico. El controlador SPI recibido conserva la limitación de escrituras parciales documentada en INTEGRACION.md.

@@ -19,3 +19,5 @@
 *.sr
 a.out
 .respaldo_local/
+
+**/build-lint.log

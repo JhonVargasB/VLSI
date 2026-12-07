@@ -2,11 +2,11 @@
 
 Revisión: 7 de diciembre de 2026.
 
-Los commits de origen y los hashes del CPU de cada variante se registran en `ORIGEN_VARIANTE.json`. Las ramas conservan las diferencias de RTL, integración y firmware entre versiones.
+Los commits de origen y los hashes se registran en `docs/ORIGENES.json`, `docs/INTEGRACION_ORIGEN.json` y en los manifiestos de cada variante. Las ramas conservan las diferencias de RTL, integración y firmware entre versiones.
 
 ## Interrupciones
 
-El CPU IRQ implementa `interrupt_request`, retención sticky, CSR simplificados y retorno de interrupción. La integración actual no conecta IRQ a una fuente. La generación de una petición al finalizar la transmisión UART y su ISR están pendientes de implementación.
+El CPU IRQ implementa `interrupt_request`, retención sticky, CSR simplificados y retorno de interrupción. En `main`, la IRQ de fin de transmisión UART y la entrada externa sincronizada se combinan por OR y están conectadas al CPU. Se verificaron la ISR, la pila y el retorno en simulación. `desarrollo/cpu-irq` conserva la integración previa sin fuentes conectadas. Ver [INTEGRACION.md](INTEGRACION.md).
 
 ## SPI del chip original
 

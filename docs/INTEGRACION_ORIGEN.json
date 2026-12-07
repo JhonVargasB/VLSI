@@ -1,0 +1,16 @@
+{
+  "base_branch": "desarrollo/cpu-irq",
+  "base_commit": "8ddae58e00a46b1287cbc38c118e9711f8cfa1d7",
+  "cpu_sha256": "d26adebf517b13cf06fc876c3e15a03a1bc31c926c654986f4b663a06f6b3fb9",
+  "spi_source": "Unified_SPI_Controller(2).v, entrega local del usuario",
+  "spi_sha256": "163bbbed9d8d30862aaa0c72638a871b15605304d01c69067d2d50eabbcb97f9",
+  "spi_modified": false,
+  "top_basis": "femto(2).v, entrega local del usuario",
+  "top_basis_sha256": "5b5a3a14ca2a6e45db6198c7c8e0f90cabe06f1b1dcc7f0b0b48991e0a44d03c",
+  "changes": [
+    "Top: OR UART IRQ y petición externa sincronizada con detección de flanco",
+    "Nuevo peripheral_uart_irq con pulso al bajar tx_busy",
+    "Firmware y bancos verificables para bus SPI compartido e IRQ"
+  ],
+  "validation_date": "2026-12-07"
+}

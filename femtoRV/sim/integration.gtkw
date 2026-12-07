@@ -1,0 +1,54 @@
+[*] GTKWave Analyzer save file
+[dumpfile] "build/uart_irq_demo/integration.vcd"
+[timestart] 0
+@28
+-integration
+integration_tb.dut.clk
+integration_tb.dut.resetn
+@200
+-CPU
+@22
+integration_tb.dut.CPU.PC[23:0]
+integration_tb.dut.CPU.state[3:0]
+@200
+-REGISTROS
+@22
+integration_tb.ra_x1[31:0]
+integration_tb.sp_x2[31:0]
+integration_tb.t0_x5[31:0]
+integration_tb.t1_x6[31:0]
+integration_tb.t2_x7[31:0]
+integration_tb.a0_x10[31:0]
+integration_tb.s2_x18[31:0]
+@200
+-INTERRUPCIONES
+@28
+integration_tb.dut.interrupt_request
+integration_tb.dut.external_irq_pulse
+integration_tb.dut.uart_irq
+integration_tb.dut.cpu_irq
+integration_tb.dut.CPU.interrupt_request_sticky
+integration_tb.dut.CPU.interrupt_accepted
+integration_tb.dut.CPU.mstatus
+integration_tb.dut.CPU.mcause
+@22
+integration_tb.dut.CPU.mtvec[23:0]
+integration_tb.dut.CPU.mepc[23:0]
+@200
+-SPI COMPARTIDO
+@28
+integration_tb.dut.spi_sck
+integration_tb.dut.spi_cs_flash_n
+integration_tb.dut.spi_cs_ram_n
+integration_tb.dut.spi_mosi
+integration_tb.dut.spi_miso
+integration_tb.dut.spi_mem_busy
+@22
+integration_tb.dut.spi_ctrl.state[2:0]
+integration_tb.dut.mem_address[31:0]
+integration_tb.dut.spi_rdata[31:0]
+@200
+-UART
+@28
+integration_tb.dut.TXD
+integration_tb.dut.per_uart.tx_busy
