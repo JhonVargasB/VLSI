@@ -1,0 +1,280 @@
+{
+  "repositorio": "https://github.com/cicamargoba/femto_UN",
+  "commit": "f15fccd61c0d7f772b568227f1c214a571f5258e",
+  "tree": "f15fccd61c0d7f772b568227f1c214a571f5258e",
+  "archivos": [
+    {
+      "ruta": ".devcontainer/Dockerfile",
+      "bytes": 1022,
+      "git_blob_sha1": "8de365c4ae39b7608d31a81f2b659900265be760",
+      "sha256": "fe02621d76de2cf9523dafde276896ab1f51be528f355aef18de600e05fb2a8b",
+      "modo_git_original": "100644"
+    },
+    {
+      "ruta": ".devcontainer/copy_tt_support_tools.sh",
+      "bytes": 106,
+      "git_blob_sha1": "7064826d0b1b9dcdc957600a102aefdb00c09bb0",
+      "sha256": "1955f567349cca921a961947ac0bee27942077b4cdbd0d72f99a49a4c0ec3435",
+      "modo_git_original": "100755"
+    },
+    {
+      "ruta": ".devcontainer/devcontainer.json",
+      "bytes": 813,
+      "git_blob_sha1": "74128fb2ef5ee04d593307ccd696dfeafce81f2b",
+      "sha256": "4646bf19594c99e3db4b0fca6a86faa1e6b2e56c7d6e2cea3be44811d8531826",
+      "modo_git_original": "100644"
+    },
+    {
+      "ruta": ".github/workflows/docs.yaml",
+      "bytes": 285,
+      "git_blob_sha1": "8e34280d257dd0f5cb5e4046bcdb70b862cb4042",
+      "sha256": "b961cf8f78641a649bc86004a2a8d287022536809ee1b68a1b18886bda62a757",
+      "modo_git_original": "100644"
+    },
+    {
+      "ruta": ".github/workflows/fpga.yaml",
+      "bytes": 435,
+      "git_blob_sha1": "b98afdbd26323c9cc00947ceb4892420c192e6f3",
+      "sha256": "aca4db79af678f858c36b1409ebdf3ac757793424d1662ffcb8caf913923dc8a",
+      "modo_git_original": "100644"
+    },
+    {
+      "ruta": ".github/workflows/gds.yaml",
+      "bytes": 999,
+      "git_blob_sha1": "007eef1b8bbdcab035d732c2231a5b6f223e21fc",
+      "sha256": "713d4186de595d5cc1b823d0192d960bdaaec335a76ed9623aabab9fd1190b9b",
+      "modo_git_original": "100644"
+    },
+    {
+      "ruta": ".github/workflows/test.yaml",
+      "bytes": 1192,
+      "git_blob_sha1": "760cea4b72e54dd3c7d69d41e0a66e844f67deac",
+      "sha256": "678f714219f5b7c064f1b259fe1c319085be3d8d0904c834c331ff1914f314c1",
+      "modo_git_original": "100644"
+    },
+    {
+      "ruta": ".gitignore",
+      "bytes": 161,
+      "git_blob_sha1": "8746fa0552f4d6da93488e04bcb154f10a0c1a8b",
+      "sha256": "e5f67398593adbd9887654ba33e55965eac8006872d2c8a9c88cf58fc78e290f",
+      "modo_git_original": "100644"
+    },
+    {
+      "ruta": ".vscode/extensions.json",
+      "bytes": 83,
+      "git_blob_sha1": "12c462549404859f0e294b95a64edc30a47a97cd",
+      "sha256": "660e9bafc4970b9d5333abc7920c16f7ffd037c92eae3a98a2502eee309faf52",
+      "modo_git_original": "100644"
+    },
+    {
+      "ruta": ".vscode/settings.json",
+      "bytes": 115,
+      "git_blob_sha1": "c8d6ad4b0c58acee19d2d448ce9f1d225a222b61",
+      "sha256": "7e8716faf75d190bd27b428aec68d5ce3e5390b6029f92625fb988688063e48a",
+      "modo_git_original": "100644"
+    },
+    {
+      "ruta": "LICENSE",
+      "bytes": 11357,
+      "git_blob_sha1": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "modo_git_original": "100644"
+    },
+    {
+      "ruta": "README.md",
+      "bytes": 2385,
+      "git_blob_sha1": "9806e075a574d73b028a63324bb099c5157dc00e",
+      "sha256": "d1a8071bb26fcbdd935c981e886f07058c994b6887e2eabd362ac275f8535b34",
+      "modo_git_original": "100644"
+    },
+    {
+      "ruta": "docs/info.md",
+      "bytes": 597,
+      "git_blob_sha1": "51bb8f944843acbedb8a74fe57a7bc5ae4bbc781",
+      "sha256": "275cce48d8bf522793e19b1498f8e107176a7c41d0a057c87a4befeedf52a837",
+      "modo_git_original": "100644"
+    },
+    {
+      "ruta": "info.yaml",
+      "bytes": 1863,
+      "git_blob_sha1": "cada0695cee72daa060d6e3aca51be81b0bbc495",
+      "sha256": "f0dbcd1b7ba06c879dbcc93274d1587adb951e27afb0040589cb348bd5fb2eae",
+      "modo_git_original": "100644"
+    },
+    {
+      "ruta": "src/MappedSPIFlash.v",
+      "bytes": 3508,
+      "git_blob_sha1": "3a3c7976287800eb66404a82f8ff66bedaa7f0af",
+      "sha256": "068c8b2aabc77a4354f3b4fa5d5ab2ee33da31f9f54648b40c117ed526f2636d",
+      "modo_git_original": "100644"
+    },
+    {
+      "ruta": "src/MappedSPIRAM.v",
+      "bytes": 4252,
+      "git_blob_sha1": "d722dfd1e73b89068e3375c983cd029647787ed1",
+      "sha256": "d8726b76e4635f257cb61b365e55ee985803b468ffcc49af4e4d9a66301bcd70",
+      "modo_git_original": "100644"
+    },
+    {
+      "ruta": "src/acc.v",
+      "bytes": 277,
+      "git_blob_sha1": "0594643c22602504b94538dc2f8cd88ce5e47fcd",
+      "sha256": "b8d064fd9283dc73d4a0625d02a245da3209fdd13ca20869714d7636d1be80a8",
+      "modo_git_original": "100644"
+    },
+    {
+      "ruta": "src/bram.v",
+      "bytes": 1044,
+      "git_blob_sha1": "567652948209d224e9786e19f1f5ce779fd50429",
+      "sha256": "2eede4ca28a0fcc58a094c512265e3b38cd5d73de620a67d44f28b28c9fc72cf",
+      "modo_git_original": "100644"
+    },
+    {
+      "ruta": "src/comp.v",
+      "bytes": 160,
+      "git_blob_sha1": "51445741e153ee9abc7c2ed6e0ee2789fee2d996",
+      "sha256": "79e5fcb61c884a1bbf497d699a60e13b6a66c903e2768fdacf781d7d9ec63daf",
+      "modo_git_original": "100644"
+    },
+    {
+      "ruta": "src/config.json",
+      "bytes": 2520,
+      "git_blob_sha1": "48979fb3a844ae9c055532992ff8891a87117ac3",
+      "sha256": "59ee249626ca08b9841aba212f70083778edba378b0b6c90f5bec98ce2baee17",
+      "modo_git_original": "100644"
+    },
+    {
+      "ruta": "src/control_mult.v",
+      "bytes": 1801,
+      "git_blob_sha1": "34ee1f409968f1bb7ce981caa7eadd7de8469257",
+      "sha256": "27ee44337fe60b42f57568a175f76817d84d0a3b0357a2acd616684e2c23999c",
+      "modo_git_original": "100644"
+    },
+    {
+      "ruta": "src/femto.v",
+      "bytes": 5434,
+      "git_blob_sha1": "5bde7ad19ec5639cd2ac1693244ad11ee95fa92f",
+      "sha256": "b2279b1ba2db3227104a60f4403030912947899b897dc1850f8c0dec21a5103d",
+      "modo_git_original": "100644"
+    },
+    {
+      "ruta": "src/femtorv32_quark.v",
+      "bytes": 18512,
+      "git_blob_sha1": "12379cb929fe5c697f27fd53d2179c10cad45d69",
+      "sha256": "1c6ab173ade94b0146ed293b1c9c243dfa03c7ca02c146d7a52868103c970b96",
+      "modo_git_original": "100644"
+    },
+    {
+      "ruta": "src/lint.sh",
+      "bytes": 92,
+      "git_blob_sha1": "d6f13f8b36af5b826702fadc558189910f1b39ea",
+      "sha256": "5eef79cfafd1d0a86e40524295da0226d156af645c0793171f1d3de00193fac4",
+      "modo_git_original": "100644"
+    },
+    {
+      "ruta": "src/lsr.v",
+      "bytes": 270,
+      "git_blob_sha1": "a18d6ca904de103197f105400695db186e1aecec",
+      "sha256": "e39c3f0d76a496bd42ed159b7009cd11204ec13a111b5cb4d57d3a32b8d71b5c",
+      "modo_git_original": "100644"
+    },
+    {
+      "ruta": "src/mult.v",
+      "bytes": 1836,
+      "git_blob_sha1": "d4bf06061ee04075b423af87df2504a0308dbd0e",
+      "sha256": "f41a229b7bb6bd06ac7114e713c876b7adea93d84d499e7acaafbeb4fd494d02",
+      "modo_git_original": "100644"
+    },
+    {
+      "ruta": "src/mult_32.v",
+      "bytes": 693,
+      "git_blob_sha1": "66f401ca542424788361a357638cb20ddcdc6c6d",
+      "sha256": "a5f2aaeb87afa99c98dc7bca6a4a9542eb5e467610585da3041063f2aa17dfd3",
+      "modo_git_original": "100644"
+    },
+    {
+      "ruta": "src/perip_mult.v",
+      "bytes": 1877,
+      "git_blob_sha1": "e61992440d1960f948c4d26c7468242da2c96480",
+      "sha256": "0d5864884a97f66580ab96f051187b299138ef875176dd85cee26a8a376e2554",
+      "modo_git_original": "100644"
+    },
+    {
+      "ruta": "src/perip_uart.v",
+      "bytes": 1960,
+      "git_blob_sha1": "a6b43e9ffae2dded5780eb57ccd93b1adfbd8ead",
+      "sha256": "ef166e255422d38331082d1e6fba7aaf39ee8d4ca1b217f3a993a2c66f6e856f",
+      "modo_git_original": "100644"
+    },
+    {
+      "ruta": "src/project.v",
+      "bytes": 912,
+      "git_blob_sha1": "cd6f7406fa2a1a66d4ddd3b8028d358dfefd52eb",
+      "sha256": "743b565c95299d3f7a7a36fbecf62573b495f52b96118d4db2e0656a24c35ef8",
+      "modo_git_original": "100644"
+    },
+    {
+      "ruta": "src/rsr.v",
+      "bytes": 267,
+      "git_blob_sha1": "34d4fdd8b7d3e500f37a76e4f354728b63568c4c",
+      "sha256": "b9f89d510c60bc67a6ff155a255b8b02380b750cabffdb955d50c3b8a313f6d7",
+      "modo_git_original": "100644"
+    },
+    {
+      "ruta": "src/sky130_vsdinv.lef",
+      "bytes": 1517,
+      "git_blob_sha1": "0831f690ba3ef861526f9d55533a32c44b8d88f9",
+      "sha256": "9e7a5f30e9415008d2c61fadd7b8624034bf78bdb83013b9e5d05a5c61ee4445",
+      "modo_git_original": "100644"
+    },
+    {
+      "ruta": "src/uart.v",
+      "bytes": 3758,
+      "git_blob_sha1": "484a5de88cbff3cafeae8dea6a0d613ab9746eb5",
+      "sha256": "ebd2c2db21fa73c9d4ff2abb0ea1ba8210137305a30707f0eeaca296053f0e01",
+      "modo_git_original": "100644"
+    },
+    {
+      "ruta": "test/Makefile",
+      "bytes": 1294,
+      "git_blob_sha1": "bcb6461b6f79cde2a092fd007dbdac4234c8c951",
+      "sha256": "5a9ad6b4bae2fddfb729becca89a2cbff7ae09d03182f3aa668019e16973e885",
+      "modo_git_original": "100644"
+    },
+    {
+      "ruta": "test/README.md",
+      "bytes": 853,
+      "git_blob_sha1": "78913e2c5edf8ab24ff5964cef013150aa7d2d80",
+      "sha256": "936fd3a9709dc60498085ae383fb5955379c358051fddd3b8de6ac9a45b1e6e2",
+      "modo_git_original": "100644"
+    },
+    {
+      "ruta": "test/requirements.txt",
+      "bytes": 28,
+      "git_blob_sha1": "c26902371f6ead26f3bd36574a51bb67e62693d2",
+      "sha256": "7e590ccaa553567469beac37ede03aaaa6849dd0074aabd14965a8293ccc0083",
+      "modo_git_original": "100644"
+    },
+    {
+      "ruta": "test/tb.gtkw",
+      "bytes": 811,
+      "git_blob_sha1": "c92ca3ce1152c1734cc7a0c5b70e1ebb494c65a6",
+      "sha256": "f6fa3bca1be62a05f9f4ac46008dc03dd87b0b0d8194ba1f9a40b2b0278771fa",
+      "modo_git_original": "100644"
+    },
+    {
+      "ruta": "test/tb.v",
+      "bytes": 1208,
+      "git_blob_sha1": "c94e0d33b5be0f6b3da5e11a759c3622007a1160",
+      "sha256": "e44491b634ebf2c6450dd9d04d2fc33fb6280c26efc4134d3f12ddf8266d2418",
+      "modo_git_original": "100644"
+    },
+    {
+      "ruta": "test/test.py",
+      "bytes": 1131,
+      "git_blob_sha1": "ce1a2264f2288c04783900a14077f6f5d03fc65d",
+      "sha256": "0b28378650e9669e9aa62645661999b2b6974204f8279e7a1feb80bcceb2418f",
+      "modo_git_original": "100644"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+RESULTADO shift=0 fase=0 correctas=0 datos_incorrectos=26 comando_direccion_incorrectos=0
+RESULTADO shift=0 fase=1 correctas=0 datos_incorrectos=26 comando_direccion_incorrectos=0
+RESULTADO shift=0 fase=2 correctas=0 datos_incorrectos=0 comando_direccion_incorrectos=26
+OK: comparación de datos terminada; no certifica el arranque del sistema ni corrige comandos.
+RESULTADO shift=1 fase=0 correctas=26 datos_incorrectos=0 comando_direccion_incorrectos=0
+RESULTADO shift=1 fase=1 correctas=26 datos_incorrectos=0 comando_direccion_incorrectos=0
+RESULTADO shift=1 fase=2 correctas=0 datos_incorrectos=0 comando_direccion_incorrectos=26
+OK: comparación de datos terminada; no certifica el arranque del sistema ni corrige comandos.
+Comprobadas 26 palabras de la imagen en las tres fases, antes y después de Python.

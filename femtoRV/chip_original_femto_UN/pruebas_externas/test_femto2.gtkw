@@ -1,0 +1,127 @@
+[*]
+[*] GTKWave Analyzer v4.0.0-prealpha (132a086) (w)1999-2022 BSI
+[*] Wed Nov  4 04:32:02 2026
+[*]
+[timestart] 0
+[size] 1799 858
+[pos] -1 -1
+*-17.0 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] femto_TB.
+[treeopen] femto_TB.chip.
+[treeopen] femto_TB.chip.femto0.
+[sst_width] 297
+[signals_width] 238
+[sst_expanded] 1
+[sst_vpaned_height] 349
+@200
+-CPU
+@28
+femto_TB.chip.femto0.clk
+femto_TB.chip.femto0.resetn
+@22
+femto_TB.chip.femto0.CPU.PC[23:0]
+@28
+femto_TB.chip.femto0.CPU.isALUreg
+@22
+femto_TB.chip.femto0.CPU.aluIn1[31:0]
+femto_TB.chip.femto0.CPU.aluIn2[31:0]
+femto_TB.chip.femto0.CPU.aluOut[31:0]
+@28
+femto_TB.chip.femto0.CPU.writeBack
+@22
+femto_TB.chip.femto0.CPU.writeBackData[31:0]
++{t0 / x5} femto_TB.x5[31:0]
++{t1 / x6} femto_TB.x6[31:0]
++{t2 / x7} femto_TB.x7[31:0]
++{a0 / x10} femto_TB.x10[31:0]
++{ra / x1} femto_TB.x1[31:0]
++{sp / x2} femto_TB.x2[31:0]
+femto_TB.chip.femto0.CPU.state[3:0]
+@28
+femto_TB.chip.femto0.CPU.mem_rbusy
+femto_TB.chip.femto0.CPU.mem_wbusy
+femto_TB.chip.femto0.CPU.mem_rstrb
+@22
+femto_TB.chip.femto0.CPU.mem_addr[31:0]
+@29
+@22
+femto_TB.chip.femto0.CPU.instr[31:2]
+femto_TB.chip.femto0.CPU.rs1[31:0]
+femto_TB.chip.femto0.CPU.rs2[31:0]
+@200
+-
+-BUS / DECODIFICADOR
+@22
+femto_TB.chip.femto0.mem_address[31:0]
+femto_TB.chip.femto0.mem_rdata[31:0]
+femto_TB.chip.femto0.mem_wdata[31:0]
+femto_TB.chip.femto0.mem_wmask[3:0]
+femto_TB.chip.femto0.cs[6:0]
+@28
+femto_TB.chip.femto0.rd
+femto_TB.chip.femto0.wr
+@200
+-MAPPED/FLASH
+@28
+femto_TB.chip.femto0.mapped_spi_flash.clk_div
+[color] 2
+femto_TB.chip.femto0.spi_clk
+[color] 2
+femto_TB.chip.femto0.spi_cs_n
+[color] 2
+femto_TB.chip.femto0.spi_miso
+[color] 2
+femto_TB.chip.femto0.spi_mosi
+femto_TB.chip.femto0.mapped_spi_flash.rstrb
+femto_TB.chip.femto0.mapped_spi_flash.state[2:0]
+@22
+femto_TB.chip.femto0.mapped_spi_flash.rcv_bitcount[5:0]
+@28
+femto_TB.chip.femto0.mapped_spi_flash.rbusy
+@22
+femto_TB.chip.femto0.mapped_spi_flash.rdata[31:0]
+femto_TB.chip.femto0.mapped_spi_flash.word_address[19:0]
+@22
+femto_TB.chip.femto0.mapped_spi_flash.div_counter[5:0]
+femto_TB.chip.femto0.mapped_spi_flash.snd_bitcount[5:0]
+@200
+-FLASH EXTERNA / COMANDO RECIBIDO
+@22
+femto_TB.flash0.command[7:0]
+femto_TB.flash0.address[23:0]
+femto_TB.flash0.bit_count[31:0]
+@200
+-MAPPED/RAM
+@28
+[color] 3
+femto_TB.chip.femto0.spi_clk_ram
+[color] 3
+femto_TB.chip.femto0.spi_cs_n_ram
+[color] 3
+femto_TB.chip.femto0.spi_miso_ram
+[color] 3
+femto_TB.chip.femto0.spi_mosi_ram
+@28
+femto_TB.chip.femto0.mapped_spi_ram.rd
+femto_TB.chip.femto0.mapped_spi_ram.wr
+femto_TB.chip.femto0.mapped_spi_ram.rbusy
+femto_TB.chip.femto0.mapped_spi_ram.wbusy
+@22
+femto_TB.chip.femto0.mapped_spi_ram.state[2:0]
+femto_TB.chip.femto0.mapped_spi_ram.rcv_bitcount[5:0]
+femto_TB.chip.femto0.mapped_spi_ram.word_address[15:0]
+femto_TB.chip.femto0.mapped_spi_ram.rdata[31:0]
+femto_TB.chip.femto0.mapped_spi_ram.wdata[31:0]
+@200
+-MAPPED/UART
+@28
+femto_TB.chip.femto0.RXD
+femto_TB.chip.femto0.TXD
+femto_TB.chip.femto0.per_uart.tx_busy
+femto_TB.chip.femto0.per_uart.uart0.enable16
+@22
+femto_TB.chip.femto0.per_uart.d_in_uart[7:0]
+femto_TB.chip.femto0.per_uart.uart_ctrl[7:0]
+femto_TB.chip.femto0.per_uart.uart0.enable16_counter[15:0]
+[pattern_trace] 1
+[pattern_trace] 0
