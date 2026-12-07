@@ -1,6 +1,6 @@
 # Validación de la exportación
 
-Fecha: 7 de diciembre de 2026. Las pruebas se ejecutaron sobre las copias preparadas para publicar, usando Icarus 11 del sistema y binutils RISC-V; no se programó hardware.
+Fecha: 7 de diciembre de 2026. Las pruebas se ejecutaron con Icarus Verilog 11 y binutils RISC-V. Los resultados de esta sección corresponden a simulación.
 
 | Variante | Resultado y alcance |
 |---|---|
