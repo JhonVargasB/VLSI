@@ -1,0 +1,91 @@
+[*]
+[*] GTKWave Analyzer v4.0.0-prealpha (132a086) (w)1999-2022 BSI
+[*] Wed Nov  4 04:32:02 2026
+[*]
+[dumpfile] "/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/femto_TB.vcd"
+[dumpfile_mtime] "Wed Nov  4 03:55:19 2026"
+[dumpfile_size] 32148957
+[savefile] "/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/test_femto2.gtkw"
+[timestart] 97690000
+[size] 1799 858
+[pos] -1 -1
+*-20.996918 103280000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[treeopen] femto_TB.
+[treeopen] femto_TB.uut.
+[sst_width] 297
+[signals_width] 238
+[sst_expanded] 1
+[sst_vpaned_height] 349
+@200
+-CPU
+@28
+femto_TB.uut.clk
+femto_TB.uut.resetn
+@22
+femto_TB.uut.CPU.PC[23:0]
+@28
+femto_TB.uut.CPU.isALUreg
+@22
+femto_TB.uut.CPU.aluIn1[31:0]
+femto_TB.uut.CPU.aluIn2[31:0]
+femto_TB.uut.CPU.aluOut[31:0]
+@28
+femto_TB.uut.CPU.writeBack
+@22
+femto_TB.uut.CPU.writeBackData[31:0]
++{t0 / x5} femto_TB.uut.CPU.\registerFile[5][31:0]
++{t1 / x6} femto_TB.uut.CPU.\registerFile[6][31:0]
++{t2 / x7} femto_TB.uut.CPU.\registerFile[7][31:0]
++{a0 / x10} femto_TB.uut.CPU.\registerFile[10][31:0]
++{ra / x1} femto_TB.uut.CPU.\registerFile[1][31:0]
++{sp / x2} femto_TB.uut.CPU.\registerFile[2][31:0]
+femto_TB.uut.CPU.state[3:0]
+@28
+femto_TB.uut.CPU.mem_rbusy
+femto_TB.uut.CPU.mem_wbusy
+femto_TB.uut.CPU.mem_rstrb
+@22
+femto_TB.uut.CPU.mem_addr[31:0]
+femto_TB.uut.CPU.mtvec[23:0]
+@29
+femto_TB.uut.CPU.mstatus
+@200
+-
+-MAPPED/FLASH
+@28
+femto_TB.uut.mapped_spi_flash.clk_div
+[color] 2
+femto_TB.uut.spi_clk
+[color] 2
+femto_TB.uut.spi_cs_n
+[color] 2
+femto_TB.uut.spi_miso
+[color] 2
+femto_TB.uut.spi_mosi
+femto_TB.uut.mapped_spi_flash.rstrb
+femto_TB.uut.mapped_spi_flash.state[2:0]
+@22
+femto_TB.uut.mapped_spi_flash.rcv_bitcount[5:0]
+@28
+femto_TB.uut.mapped_spi_flash.rbusy
+@22
+femto_TB.uut.mapped_spi_flash.rdata[31:0]
+femto_TB.uut.mapped_spi_flash.word_address[19:0]
+@200
+-MAPPED/RAM
+@28
+[color] 3
+femto_TB.uut.spi_clk_ram
+[color] 3
+femto_TB.uut.spi_cs_n_ram
+[color] 3
+femto_TB.uut.spi_miso_ram
+[color] 3
+femto_TB.uut.spi_mosi_ram
+@200
+-MAPPED/UART
+@28
+femto_TB.uut.RXD
+femto_TB.uut.TXD
+[pattern_trace] 1
+[pattern_trace] 0

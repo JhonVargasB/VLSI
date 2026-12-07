@@ -1,0 +1,46 @@
+DIAGNOSTICO DE ENLACE UART CON LA PICO
+
+La prueba local de Jhon devolvio 3/3: UART0 de la Pico recibe lo que transmite
+GP0 al unirlo a GP1. Todavia falta comprobar el recorrido desde la FPGA.
+
+Firmware: firmware/asm/uart_repeat_bram.S
+  Transmite "Hello World - memoria interna\n" aproximadamente cada segundo.
+  Mismo receptor main.py de la Pico y mismos parametros 115200 baud, 8N1.
+  CPU de FPGA a 25 MHz, CPU_HALF_DIV=1.
+  No se queda en halt; despues de cada mensaje espera unos 0.96 s y repite.
+  La espera usa 3000000 vueltas de ADDI+BNE, aproximadamente 8 ciclos por vuelta.
+  La simulacion puede reducirla sin cambiar el binario destinado a hardware.
+
+Prueba:
+  1. Retirar el puente GP0-GP1 que se uso para la prueba local de la Pico.
+  2. Reconectar P1-7/UART_TXD de la FPGA -> GP1/pin fisico 2 de la Pico.
+  3. Reconectar GND FPGA (P1-1 o P1-2) -> GND Pico (pin fisico 3).
+     GP0 de la Pico queda SIN CONECTAR. La señal es de 3.3 V, antes del MAX3232.
+  4. Volver a ejecutar main.py, no prueba_uart_local.py, y abrir su consola USB.
+  5. En Quartus Programmer, cambiar el archivo de la unica FPGA por:
+       build/fpga/uart_repetida/uart_repeat_led_pines.sof
+     Marcar Program/Configure y pulsar Start. Esperar 100% Successful.
+  6. Esperar texto/hexadecimal y pulsos de actividad del LED de la Pico cada segundo.
+     El LED2 fisico (pin FPGA 85) indica TXD: debe encenderse unos 100 ms por envio.
+     No conectar fisicamente P1-7 al LED2: el enlace es interno en Verilog.
+     Si LED2 pulsa y no aparece RX HEX, comprobar el recorrido P1-7 -> GP1 y GND.
+     La indicacion de LED2 no mide directamente la tension en el conector externo.
+     Numeracion fisica corregida segun esquema: LED1=84, LED2=85, LED3=86, LED4=87.
+     Todos son activos en bajo; esta polaridad ya esta implementada en Verilog.
+     El PC ya no se queda en 000C con esta imagen: esta ejecutando el retardo.
+     Con los cuatro switches OFF, suele mostrar 0014 o 0018 durante esa espera.
+
+Si aun no aparece ningun RX HEX, documentar la posicion y orientacion de ambos
+extremos de los cables y comprobar que la cabecera es P1 y no P2. La ausencia
+de bytes no identifica por si sola un fallo del CPU o del periferico UART.
+
+Recrear esta imagen desde femtoRV:
+  python3 scripts/verify_uart_repeat.py
+  make fpga_compile FIRMWARE=uart_repeat_bram
+  mkdir -p build/fpga/uart_repetida
+  cp build/fpga/quartus/output_files/fpga_top.sof build/fpga/uart_repetida/uart_repeat_led_pines.sof
+
+El archivo de diagnostico tiene nombre propio para seleccionarlo explicitamente.
+Para reconstruir la imagen original de un solo mensaje: make fpga_compile.
+La imagen diagnostica ya copiada en uart_repetida/ permanece disponible.
+No se carga codigo automaticamente ni se modifica la memoria EPCS4 de la placa.

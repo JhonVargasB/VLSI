@@ -1,0 +1,7 @@
+{
+  "repositorio_origen": "https://github.com/cicamargoba/VLSI",
+  "commit_base": "c0af9d44917c57f57b92464d6bde22ba335f48e5",
+  "rama_origen": "prueba/fpga-memoria",
+  "cpu_sha256": "28a0dd1f58aa9378b4c89362200d8568f2fb4287cd31e9f7a854f4808f4ed7ad",
+  "incluye_cambios_locales": true
+}

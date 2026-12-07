@@ -1,0 +1,30 @@
+[*] Memorias internas: CPU, bus de memoria y UART
+[timestart] 0
+@28
+internal_memory_soc_tb.clk
+internal_memory_soc_tb.resetn
+@22
+internal_memory_soc_tb.CPU.PC[23:0]
+internal_memory_soc_tb.CPU.state[3:0]
+internal_memory_soc_tb.CPU.instr[31:2]
+internal_memory_soc_tb.a0[31:0]
+internal_memory_soc_tb.ra[31:0]
+internal_memory_soc_tb.sp[31:0]
+internal_memory_soc_tb.mem_addr[31:0]
+internal_memory_soc_tb.mem_wdata[31:0]
+internal_memory_soc_tb.mem_wmask[3:0]
+internal_memory_soc_tb.mem_rdata[31:0]
+@28
+internal_memory_soc_tb.mem_rstrb
+internal_memory_soc_tb.cs_prog
+internal_memory_soc_tb.cs_ram
+internal_memory_soc_tb.cs_uart
+internal_memory_soc_tb.prog_busy
+internal_memory_soc_tb.ram_rbusy
+internal_memory_soc_tb.ram_wbusy
+@22
+internal_memory_soc_tb.program_mem.storage.rdata[31:0]
+internal_memory_soc_tb.data_mem.storage.rdata[31:0]
+@28
+internal_memory_soc_tb.uart_tx
+internal_memory_soc_tb.uart_mem.uart0.tx_busy

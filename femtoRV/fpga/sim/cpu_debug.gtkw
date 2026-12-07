@@ -1,0 +1,29 @@
+[*] Estudio CPU: programa original, ROM con pausa entre instrucciones, sin UART
+[timestart] 0
+@28
+cpu_debug_tb.clk
+cpu_debug_tb.resetn
+cpu_debug_tb.dut.cpu_clk
+cpu_debug_tb.dut.resetn_cpu
+cpu_debug_tb.dut.soc.execute
+cpu_debug_tb.dut.soc.mem_rbusy
+@22
+cpu_debug_tb.dut.soc.last_pc[31:0]
+cpu_debug_tb.dut.soc.cpu_pc[31:0]
+cpu_debug_tb.dut.soc.last_instruction[31:0]
+cpu_debug_tb.dut.soc.instruction_count[31:0]
+cpu_debug_tb.dut.soc.cpu_state[3:0]
+cpu_debug_tb.dut.soc.cpu_a0[31:0]
+cpu_debug_tb.dut.soc.cpu_ra[31:0]
+cpu_debug_tb.dut.soc.cpu_sp[31:0]
+cpu_debug_tb.dut.soc.cpu_t0[31:0]
+cpu_debug_tb.dut.soc.cpu_t1[31:0]
+cpu_debug_tb.dut.soc.cpu_t2[31:0]
+cpu_debug_tb.dut.soc.last_character[7:0]
+cpu_debug_tb.dut.soc.mem_addr[31:0]
+cpu_debug_tb.dut.soc.mem_wdata[31:0]
+cpu_debug_tb.dut.soc.mem_wmask[3:0]
+cpu_debug_tb.dut.soc.mem_rdata[31:0]
+cpu_debug_tb.dut.display_sample[15:0]
+cpu_debug_tb.digits[3:0]
+cpu_debug_tb.segments[7:0]

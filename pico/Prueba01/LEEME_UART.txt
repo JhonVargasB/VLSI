@@ -1,0 +1,72 @@
+PRUEBA FEMTORV -> RASPBERRY PI PICO H -> LAPTOP
+
+main.py reemplaza el parpadeo por un receptor UART MicroPython.
+main_blink_original.py conserva el programa anterior.
+No se modifica ni se vuelve a instalar el firmware UF2, MicroPico o el entorno.
+El codigo se deja en la laptop; la carga a la Pico la realiza Jhon.
+
+Conectar las dos placas apagadas:
+  FPGA UART_TXD, red correspondiente al pin 114 -> Pico GP1, pin fisico 2.
+  GND FPGA -> GND Pico, por ejemplo pin fisico 3.
+
+Tomar UART_TXD del lado logico de 3,3 V, ANTES del MAX3232; no del DB9 RS232.
+El numero 114 identifica la pata del FPGA, no la posicion de un conector.
+Si se usa la cabecera de expansion, hay que identificar la señal UART_TXD alli.
+Mantener alimentacion propia de cada placa; no unir los pines de 5 V entre ellas.
+Para esta prueba solo hay dos cables de señal/referencia: TXD y GND.
+
+GP0 (pin fisico 1) queda configurado como TX de UART0 pero SIN CONECTAR.
+No conectar GP0 a FPGA_RXD/115 en esta prueba: esa red ya recibe la salida del
+MAX3232 en la placa. Una futura comunicacion bidireccional requiere revisar ese
+camino o asignar otro pin de entrada al FPGA, para no unir dos salidas.
+
+Configuracion del receptor:
+  UART0, GP1 RX / GP0 TX, 115200 baud, 8 bits, sin paridad, 1 bit de parada.
+  El UART y el USB son interfaces distintas: los datos llegan por GP1 y se
+  presentan en la consola USB mediante print().
+  LED de Pico: pulso de actividad de al menos 100 ms al recibir datos.
+  SHOW_HEX=True: muestra los bytes crudos, aunque no llegue una linea completa.
+  Las lineas se reunen hasta '\n', aunque la lectura llegue por fragmentos.
+  Si llega Hello World - memoria interna seguido de '\n', aparece la confirmacion.
+  Se limita cada fragmento a 256 bytes; no se trata de una prueba de caudal continuo.
+  Se puede usar Ctrl+C para detener la recepcion.
+
+Orden para probar:
+  1. Conectar TXD y GND y alimentar ambas placas.
+  2. Desde MicroPico, subir main.py a /main.py de la Pico.
+  3. Ejecutarlo y abrir la consola USB de la Pico (REPL de MicroPico).
+     Debe aparecer: Receptor UART de Femto listo...
+  4. Cargar el .sof normal de Hello World o pulsar reset de la FPGA.
+     Ese programa transmite UNA vez; si arranco antes que el receptor, reiniciarlo.
+  5. Esperar:
+       RX texto: Hello World - memoria interna
+       OK: Hello World de Femto recibido completo.
+     Antes pueden aparecer varias lineas RX HEX: es normal que lleguen fragmentos.
+
+Proyecto de FPGA en la laptop:
+  /home/jhon/Projects/ASIC/reference/VLSI-fpga-memoria/femtoRV
+  make fpga_compile
+  make fpga_program
+Estos comandos son para ejecutarlos cuando se quiera compilar/cargar la FPGA.
+El receptor espera el modo normal CPU_HALF_DIV=1, CPU a 25 MHz y UART a 115200.
+No usar para esta prueba debug_display_bram: ese ejemplo no transmite por UART.
+Tampoco usar el modo CPU a 10 Hz: ralentiza la UART y no corresponde a 115200 baud.
+
+GPIO programables:
+  Los pines se configuran por software, pero cada UART hardware tiene unas
+  asignaciones permitidas. No todos los GPIO pueden ser RX/TX de cualquier UART.
+  Para UART0 se utiliza GP0/GP1. Otra pareja disponible es UART1 con GP4/GP5;
+  para usarla, cambiar UART_ID=1, TX_GP=4, RX_GP=5 y mover el cable RX a GP5.
+  Las constantes usan numero GP; no confundirlo con numero fisico de conector.
+
+Documentacion oficial:
+  https://docs.micropython.org/en/latest/rp2/quickref.html#uart-serial-bus
+  https://docs.micropython.org/en/latest/library/machine.UART.html
+  https://www.raspberrypi.com/documentation/microcontrollers/debug-probe.html
+
+Validacion local:
+  Sintaxis y recepcion verificadas con una UART simulada en Python:
+    - 115200 baud, 8N1, GP1 RX y GP0 TX.
+    - Hello World repartido en varias lecturas, tambien con final CRLF.
+    - Bytes no UTF-8, limite de fragmentos, pulso LED y salida por Ctrl+C.
+  Esto no comprueba el firmware instalado en la Pico ni el cableado real.

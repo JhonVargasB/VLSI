@@ -1,0 +1,156 @@
+Validación realizada el 22 de noviembre de 2026.
+
+1. Icarus del sistema (11) y OSS CAD Suite (14):
+   - ROM síncrona e inicialización de palabras conocidas.
+   - RAM: lectura/escritura, 16 máscaras de byte, primera y última palabra.
+   - cs=0, direcciones fuera de rango, cancelación por reset y retención de RAM.
+   - CPU: SW/LW, SB con LBU/LB, SH con LHU/LH, conservación de bytes vecinos,
+     última palabra de RAM, x0 y lectura de constante desde memoria de programa.
+   - Decodificación real de TXD: "Hello World - memoria interna\n" (30 bytes).
+
+2. Flujo make sim_memorias:
+   - Reconstruye hello_world_bram.S, genera program_words.hex de 1024 palabras,
+     ejecuta simulación y genera VCD propio.
+   - Todos los nombres de señales del archivo GTKWave existen en el VCD.
+   - Durante la verificación automática se omitió abrir la ventana gráfica.
+
+3. Regresión de referencia:
+   - scripts/verify_cpu_uart.py sigue transmitiendo los 30 bytes esperados del
+     uart_full_demo original con Flash/RAM SPI.
+
+4. Quartus Lite 25.1std, EP4CE10E22C8:
+   - Comprobación aislada de las cuatro entidades de memoria/interfaz.
+   - Compilación completa de ese top de comprobación: 0 errores, 5 advertencias.
+   - Fitter: 8/46 M9K, 65536 bits útiles, 135 elementos lógicos y 59 registros.
+   - E/S virtuales para los buses de prueba; no corresponde a un top de placa.
+   - Advertencias: tres sobre señales internas de escritura no usadas en ROM,
+     una de licencia LogicLock y una informativa sobre niveles eléctricos de clk.
+   - No se declara validación temporal completa: las E/S virtuales no tienen
+     restricciones de entrada/salida del futuro SoC.
+
+5. Top físico añadido (fpga_top -> femto), validación posterior:
+   - Icarus 11 y OSS CAD Suite 14: divisores, 16 caracteres hexadecimales,
+     selección y apagado entre dígitos, reset, 16 vistas de depuración.
+   - Las 31 señales de fpga_top.gtkw existen en el VCD generado.
+   - Hello World completo por TXD con receptor independiente de 115200 baud
+     a 25 MHz; repetido con CPU_HALF_DIV=3 y UART ralentizada en igual proporción.
+   - Verificación de pila restaurada, PC detenido en halt y reset de ambos dominios.
+   - debug_display_bram.S: contador, SW/LW en RAM y selección de t0.
+   - Regresión de memoria y referencia SPI siguen pasando tras añadir los puertos
+     de observación y la opción FRACTIONAL_BAUD (desactivada por defecto).
+
+6. Quartus Lite 25.1std, EP4CE10E22C8, top físico completo:
+   - Compilación con pines reales: 24 pines, 0 pines virtuales, sin PLL.
+   - Modo normal: CPU a 25 MHz; modo lento: divisor 2500000, CPU a 10 Hz.
+   - 10 M9K, 67584 bits: 8 bloques de memorias de programa/datos y 2 del CPU.
+   - Ambos modos cumplen setup, hold, recovery, removal y ancho mínimo de pulso
+     en los modelos slow85C, slow0C y fast0C. No hay relojes ni E/S sin restricciones.
+   - Se aplica una cota conservadora de 25 MHz al dominio del CPU en ambos modos.
+     El reloj físico lento sí es de 10 Hz. TimeQuest no admite su periodo de
+     100 ms; analizarlo a 25 MHz evita ignorar ese dominio y comprueba un caso
+     más exigente, conservando la relación de flancos con el dominio de 50 MHz.
+   - Las salidas a LED/display/UART son asíncronas; no tienen reloj externo de
+     captura. Las rutas internas CPU/memoria/monitor/display sí se analizan.
+   - Modo lento: 1691 elementos lógicos, 534 registros; peor slack 0.166 ns.
+   - Modo normal: 1635 elementos lógicos, 514 registros; peor slack 0.173 ns.
+   - Compilaciones finales: 0 errores y 21 advertencias; sin advertencias críticas.
+   - Queda generada la imagen normal de Hello World, CPU a 25 MHz.
+     Los informes del modo lento se conservaron en build/fpga/validacion_lento/.
+   - Las advertencias heredadas incluyen truncamientos de ancho, atributo onehot,
+     inferencia de RAM y puertos internos de ROM, licencia LogicLock e información
+     de niveles de E/S. Las lecturas/escrituras del banco del CPU ocurren en estados
+     distintos: no se depende del comportamiento de colisión read-during-write.
+
+7. Alcance pendiente:
+   - Prueba física del nuevo .sof, orientación de displays y conexión UART externa.
+   - RX UART, interrupciones y SPI unificado no forman parte de esta validación.
+   - No se programó hardware ni se modificó EPCS4.
+
+
+8. Correccion del orden de displays tras prueba fisica de Jhon:
+   - Con los cuatro switches OFF, Jhon observo C000; el ELF termina en PC=0x000C.
+   - DIG1 es el digito derecho; DIG4 es el izquierdo. Se corrigio la asignacion
+     de nibbles del controlador y la expectativa de orden fisico de la prueba.
+   - make sim_fpga: pasan los 16 simbolos, orden, barrido, reset, UART, pila,
+     halt, vistas de switches y el contador de depuracion.
+   - make fpga_compile: imagen normal Hello World, CPU a 25 MHz, 0 errores,
+     21 advertencias sin criticas. 1636 elementos logicos, 514 registros,
+     67584 bits de memoria y 24 pines reales.
+   - Peor slack: 0.173 ns; sin relojes ilegales ni relojes/E/S sin restricciones.
+   - Se regenero build/fpga/quartus/output_files/fpga_top.sof. No se cargo
+     automaticamente: Jhon debe volver a seleccionarlo/cargarlo en Programmer.
+   - Resultado esperado tras cargar: 000C con los cuatro switches OFF.
+
+
+9. Diagnostico UART tras prueba local de Pico:
+   - Jhon informo 3/3 en prueba_uart_local.py con puente GP0-GP1 y FPGA desconectada.
+   - Se anadio uart_repeat_bram.S: mismo Hello World, 115200 8N1, cada ~0.96 s.
+   - verify_uart_repeat.py pasa con Icarus 11 y OSS CAD Suite 14:
+     dos mensajes completos con retardo abreviado; primer mensaje del binario
+     con retardo real y comprobacion del contador y pila restaurada.
+   - Quartus: 0 errores, 21 advertencias sin criticas; 1636 elementos logicos,
+     514 registros, 67584 bits y peor slack 0.173 ns. Sin relojes ni E/S sin analizar.
+   - Se conserva imagen propia en build/fpga/uart_repetida/uart_repeat.sof,
+     junto a ELF, binario, hexadecimal, desensamblado e informes de compilacion.
+   - La imagen habitual fpga_top.sof se reconstruye con el Hello World de un envio.
+   - No se programo hardware. Queda pendiente validar el enlace fisico FPGA-Pico.
+
+
+10. LED2 de actividad UART:
+   - UartActivityLED observa UART_TXD internamente; no se conecta con cable a LED2.
+   - LED2/pin 86 se activa con bits bajos y permanece activo 100 ms tras el ultimo.
+   - Pruebas: reposo, deteccion, duracion y prolongacion del pulso; la prueba del
+     SoC comprueba LED2 encendido en los bits de inicio de los mensajes UART.
+   - Regresion make sim_fpga y UART repetida pasan; repetida tambien con OSS CAD 14.
+   - Se registro cpu_display_sample en el dominio del CPU antes de transferirlo
+     al monitor de 50 MHz, para eliminar una ruta larga al display.
+   - Las 33 senales del archivo GTKWave existen en el VCD.
+   - Quartus, imagen repetitiva y normal: 0 errores, 22 advertencias sin criticas;
+     1653 elementos logicos, 553 registros, 67584 bits, 24 pines reales.
+   - Peor slack 0.173 ns; sin relojes ilegales ni relojes/E/S sin analizar.
+   - Imagen diagnostica nueva: build/fpga/uart_repetida/uart_repeat_led.sof.
+     No se cargo hardware. Confirmar visualmente el pulso LED2 y luego el enlace
+     fisico P1-7 -> GP1. El indicador interno no mide la tension en P1-7.
+
+
+11. Revisión de polaridad y numeracion fisica de LED:
+   - Esquema V2.5: anodos a 3V3, catodos al FPGA mediante resistencias de 510 ohm.
+     Todos son activos en bajo: pin 0 enciende, pin 1 apaga. La logica ya lo hacia.
+   - Se detecto y corrigio la asignacion invertida de los pines de LED.
+     LED1=84, LED2=85, LED3=86, LED4=87; led_n[0..3] siguen ese orden fisico.
+   - Los nombres LED1..4 usados en apartados anteriores no correspondian a los
+     rotulos fisicos: representaban los indices del vector con pines invertidos.
+   - Roles fisicos corregidos: LED1 reset liberado; LED2 TXD con pulso de 100 ms;
+     LED3 ocupado de memoria; LED4 seleccion UART (pulso breve).
+   - Se contrastaron las cuatro asignaciones del reporte .pin compilado con
+     Development board pin information.xlsx, coincidiendo con el esquema.
+   - Compilacion diagnostica: 0 errores, 22 advertencias sin criticas;
+     peor slack 0.173 ns. El cambio afecta restricciones de pines, no la UART.
+   - Nueva imagen: build/fpga/uart_repetida/uart_repeat_led_pines.sof.
+     Se guardaron reportes .pin, .fit.summary y .sta.summary con el mismo prefijo.
+   - No se cargo hardware automaticamente. Pendiente observar LED y UART en placa.
+
+
+12. Variante minima de estudio cpu_debug_top:
+   - uart_full_demo.S y putchar.S originales sin editar: 229 bytes en ROM interna.
+   - CPU original, ROM/RAM, contador de pasos y siete segmentos; sin UART/SPI/mult.
+   - MMIO UART: estado listo constante; DATA solo conserva el ultimo caracter.
+   - IRQ=0, pin TX=1; CSR del programa se ejecutan, pero no hay ISR ni envio UART.
+   - Un paso maquina por segundo mediante espera de fetch; no se divide el reloj
+     del CPU a 1 Hz. El CPU conserva 25 MHz y el barrido del display 50 MHz.
+   - Dos vueltas, 36 escrituras DATA, pila/CSR y cadencia exacta para loads/stores,
+     saltos y ALU; intervalos de prueba 64 y 97 ciclos, Icarus 11 y OSS CAD 14.
+   - Se validan vistas del PC ejecutado, instruccion, a0 y ultimo caracter.
+   - Hardware: STEP_CYCLES=25000000. Quartus: 0 errores, 23 advertencias sin criticas,
+     peor slack 0.173 ns, 1620 elementos logicos, 577 registros y 67584 bits.
+   - No quedan relojes ilegales ni relojes/E/S sin restricciones.
+   - Proyecto y SOF propios en build/cpu_debug/quartus/. No se programo hardware.
+
+
+13. Simulacion de estudio con reloj normal:
+   - make sim_cpu_debug_normal usa STEP_CYCLES=1: contador en cero y sin pausa
+     artificial. Se verifican dos vueltas y 36 escrituras, pila y CSR.
+   - Cadencia natural comprobada para este programa: 4..7 ciclos de CPU a 25 MHz.
+   - make sim_cpu_debug incluye ese modo y las pruebas de cadencia de 64/97 ciclos.
+   - El VCD por defecto corresponde al modo normal; no al retardo de un segundo.
+   - No se modifico RTL ni se regenero la imagen de FPGA a un segundo por paso.

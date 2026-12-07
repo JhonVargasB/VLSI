@@ -1,0 +1,31 @@
+[*] cpt_test_clkdiv: divisor real, CPU con memorias, display
+[timestart] 0
+@28
+cpt_tb.clk
+cpt_tb.reset_n
+cpt_tb.dut.cpu_clk
+cpt_tb.dut.reset_cpu_n
+@22
+cpt_tb.dut.cpu_memories.pc[31:0]
+cpt_tb.dut.cpu_memories.state[3:0]
+cpt_tb.dut.cpu_memories.instruction_word[31:0]
+cpt_tb.dut.cpu_memories.a0[31:0]
+cpt_tb.dut.cpu_memories.sp[31:0]
+cpt_tb.dut.cpu_memories.ra[31:0]
+cpt_tb.dut.cpu_memories.t0[31:0]
+cpt_tb.dut.cpu_memories.t1[31:0]
+cpt_tb.dut.cpu_memories.t2[31:0]
+cpt_tb.dut.cpu_memories.last_character[7:0]
+cpt_tb.dut.cpu_memories.mem_addr[31:0]
+cpt_tb.dut.cpu_memories.mem_rdata[31:0]
+cpt_tb.dut.cpu_memories.mem_wdata[31:0]
+cpt_tb.dut.cpu_memories.mem_wmask[3:0]
+@28
+cpt_tb.dut.cpu_memories.mem_rstrb
+cpt_tb.dut.cpu_memories.rbusy
+cpt_tb.dut.cpu_memories.wbusy
+@22
+cpt_tb.dut.debug_select[3:0]
+cpt_tb.dut.debug_value[15:0]
+cpt_tb.segments[7:0]
+cpt_tb.digits[3:0]

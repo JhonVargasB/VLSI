@@ -1,0 +1,144 @@
+TOP DE PLACA - RZ301 / EP4CE10E22C8
+
+Carpeta de trabajo: VLSI-fpga-memoria/femtoRV
+Rama: prueba/fpga-memoria
+
+Jerarquía:
+  fpga_top
+    reset_board    ResetSynchronizer: reset del dominio de 50 MHz.
+    divider        ClockDivider: reloj registrado para todo el SoC.
+    reset_system   ResetSynchronizer: reset del dominio del SoC.
+    soc            femto (fpga/rtl/femto.v)
+      CPU          FemtoRV32, con puertos de observación de registros y PC.
+      program_mem  MappedProgramMemory -> ProgramROM, 4 KiB inicializados.
+      data_mem     MappedDataMemory -> DataRAM, 4 KiB con máscara de bytes.
+      uart_mem     peripheral_uart -> uart, generador fraccional habilitado.
+      cs y MUX     Decodificación de direcciones, MUX rdata y OR de busy.
+    display        SevenSegmentDisplay: cuatro dígitos hexadecimales.
+    uart_activity  UartActivityLED: señal TXD -> pulso visible de LED2.
+
+El SoC con memoria interna ahora sí está en un módulo sintetizable. El banco
+de simulación no forma parte del diseño cargado. El proyecto Quartus selecciona
+fpga/rtl/femto.v; no compila simultáneamente OpenLane/src/femto.v.
+Los puertos debug del CPU solo observan señales; su lógica de ejecución se conserva.
+La entrada interrupt_request se conecta a 0: este diseño no usa interrupciones.
+No se usan las memorias SPI externas ni el multiplicador en esta integración.
+
+Relojes y reset:
+  Entrada: clk_50 = 50 MHz, PIN_23. Reset_n: activo en 0, PIN_25.
+  CPU y sus memorias/UART: 50 MHz / (2 * CPU_HALF_DIV).
+  CPU_HALF_DIV=1       -> 25 MHz: modo normal, UART TX a 115200 baud, 8N1.
+  CPU_HALF_DIV=2500000 -> 10 Hz: modo de estudio de PC/estados/registros.
+  Los cuatro displays siempre se barren con clk_50, incluso en modo lento.
+  El divisor genera un reloj registrado: no hay multiplexación combinacional.
+  Reset se afirma asíncronamente y se libera tras tres flancos en cada dominio.
+  La RAM no se borra al pulsar reset; el programa debe escribir antes de leerla.
+  El SDC analiza ambos dominios y usa una cota conservadora de 25 MHz para el
+  CPU, también si el divisor físico lo hace más lento. TimeQuest no admite el
+  periodo de 10 Hz. Se mantiene la relación de flancos con el reloj de 50 MHz:
+  se comprueba un caso más exigente sin dejar el dominio lento sin analizar.
+  Las entradas asíncronas tienen sincronizadores; las salidas a LED/display/UART
+  no tienen un reloj externo de captura. Se restringen los caminos internos.
+
+UART:
+  En el top de placa se habilita FRACTIONAL_BAUD=1. Genera una habilitación media
+  de baud*16 sin el error del divisor entero original. Con 25 MHz se ha verificado
+  TXD mediante un receptor independiente a 115200 baud, no calibrado al divisor.
+  FRACTIONAL_BAUD=0 sigue siendo el valor por defecto en los flujos anteriores.
+  La UART comparte reloj con CPU y memorias: al ralentizar el SoC, también se
+  ralentiza la UART, a aproximadamente 115200 / CPU_HALF_DIV baud. Para 10 Hz,
+  utiliza debug_display_bram.S; no intentes recibir UART a 115200 en ese modo.
+  No se han validado RX ni el nivel eléctrico/terminal de la conexión física.
+  UART_TXD=PIN_114, UART_RXD=PIN_115: pasan por el MAX3232 y el conector RS232.
+
+Switches: cuatro entradas activas en 0 (ON físico = bit lógico 1).
+  SW1=bit0/PIN_88, SW2=bit1/PIN_89, SW3=bit2/PIN_90, SW4=bit3/PIN_91.
+  Los pulsadores KEY1..4 comparten esas líneas: no son entradas adicionales.
+  No cambian la velocidad ni detienen el CPU; solo eligen qué observar.
+  La selección lógica se sincroniza a clk_50. Un rebote puede cambiar brevemente
+  la vista, pero no afecta a la ejecución.
+
+  Valor SW4..SW1  Vista hexadecimal de 16 bits
+  0000 / 0       PC[15:0] (todos los switches OFF).
+  0001 / 1       PC[23:16], con ocho ceros superiores.
+  0010 / 2       mem_addr[15:0].
+  0011 / 3       mem_addr[31:16].
+  0100 / 4       mem_rdata[15:0].
+  0101 / 5       mem_rdata[31:16].
+  0110 / 6       mem_wdata[15:0].
+  0111 / 7       mem_wdata[31:16].
+  1000 / 8       a0 / x10 [15:0].
+  1001 / 9       a0 / x10 [31:16].
+  1010 / A       sp / x2 [15:0].
+  1011 / B       ra / x1 [15:0].
+  1100 / C       t0 / x5 [15:0].
+  1101 / D       t1 / x6 [15:0].
+  1110 / E       t2 / x7 [15:0].
+  1111 / F       Estado y control del bus, con esta distribución:
+                 [15:14]=0, [13]=cs_uart, [12]=cs_ram, [11]=cs_prog,
+                 [10:7]=mem_wmask, [6]=mem_rstrb, [5]=mem_rbusy,
+                 [4]=mem_wbusy, [3:0]=state del CPU (1,2,4,8).
+  Los valores de registros no inicializados no son significativos hasta que
+  el firmware los escriba. Las señales de bus pueden ser transitorias durante
+  la operación; para estudiarlas utiliza el reloj lento y/o simulación.
+
+Displays:
+  Cuatro dígitos muestran un valor hexadecimal: por ejemplo a0=0x48 -> 0048.
+  segment_n[7:0]={dp,g,f,e,d,c,b,a}, activos en 0; dp permanece apagado.
+  Pines segment_n[0..7]: 128,121,125,129,132,126,124,127.
+  Pines digit_n[0..3]: 133,135,136,137 (DIG1..DIG4), activos en 0.
+  Orden físico confirmado: DIG1 es derecha y muestra [3:0];
+  DIG4 es izquierda y muestra [15:12]. PC=0x000C debe verse como 000C.
+  Cada dígito ocupa 12500 ciclos: cuadro de 1 kHz a 50 MHz.
+  La seleccion se registra primero con el reloj del CPU (cpu_display_sample)
+  y luego con clk_50 (display_sample), para cerrar timing sin rutas largas entre
+  los dominios. La vista tiene una latencia de aproximadamente un ciclo del CPU.
+  Se captura una muestra por cuadro y se apagan los dígitos al cambiar segmentos.
+  Esto evita mezclar muestras dentro de un cuadro y reduce las sombras.
+
+LED activos en 0 (anodo a 3V3, catodo al FPGA mediante 510 ohmios):
+  0 en el pin enciende; 1 apaga. El sufijo _n representa esa polaridad.
+  LED1 / PIN_84: reset liberado para el CPU.
+  LED2 / PIN_85: actividad de UART_TXD, prolongada 100 ms tras el ultimo bit bajo.
+    Esta señal se conecta internamente en Verilog, sin cable entre P1-7 y LED2.
+    El indicador confirma actividad interna de TX; no comprueba el cable hasta Pico.
+  LED3 / PIN_86: mem_rbusy o mem_wbusy.
+  LED4 / PIN_87: selección de UART en el bus.
+
+Comandos desde femtoRV de esta rama:
+  activar_asic
+  make sim_fpga
+    Ensambla Hello World, comprueba displays/divisores, transmite 30 bytes,
+    comprueba pila y halt; prueba DIV=1 y DIV=3; prueba el contador de depuración.
+    Genera build/fpga/fpga_top.vcd.
+  make wave_fpga
+    Abre GTKWave con CPU, bus, UART, switches y displays ya seleccionados.
+
+  make fpga_compile
+    Genera Hello World y compila el top completo para EP4CE10E22C8 a 25 MHz.
+    Quartus se ejecuta con un entorno limpio de OSS CAD/Conda/LD_LIBRARY_PATH.
+    No instala herramientas ni programa la placa.
+
+  make fpga_compile FIRMWARE=debug_display_bram CPU_HALF_DIV=2500000
+    Compila el contador a 10 Hz. t0 y a0 aumentan; t1=A5A5; t2=0x10004.
+    También hace SW/LW en RAM y call/ret. Sirve para observar PC, bus y estados.
+
+  make fpga_devices
+    Lista la cadena JTAG y el USB-Blaster.
+  make fpga_program
+    Carga el último .sof compilado en la SRAM temporal mediante USB-Blaster.
+    No compila, no escribe EPCS4 y no conserva el diseño tras apagar la placa.
+    Comprueba qué firmware/divisor compilaste antes de ejecutarlo.
+
+Salidas de compilación:
+  build/fpga/program.elf, program.bin, program.lst, program_words.hex.
+  build/fpga/quartus/fpga_top.qpf y .qsf: proyecto generado con el divisor elegido.
+  build/fpga/quartus/output_files/fpga_top.sof: imagen temporal de la FPGA.
+  build/fpga/quartus/output_files/fpga_top.fit.summary y .sta.summary: recursos/timing.
+  El flujo CLI escribe el proyecto en build/ y no cambia los QSF/QPF fuente.
+  Para GUI puedes abrir ese QPF generado; requiere haber compilado antes.
+
+El script falla si encuentra un slack negativo, relojes ilegales o E/S/relojes
+sin restricciones, aunque Quartus haya terminado con código 0. Los resultados
+concretos de validación se añaden en VALIDACION.txt.
+No se ha cargado ni comprobado físicamente este diseño nuevo en la placa.

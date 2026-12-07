@@ -1,0 +1,9 @@
+PASS: ROM, RAM, 16 mascaras, limites, chip select y reset.
+PASS: CPU SW/LW, SB/LBU/LB, SH/LHU/LH, vecinos, limite de RAM, x0 y constante ROM.
+PASS TXD: b'Hello World - memoria interna\n'
+PASS: divisores, 16 simbolos hexadecimales, orden, apagado entre digitos y pulso LED UART.
+PASS: fpga_top DIV=1, UART, pila, halt, 16 selecciones y reset.
+PASS: fpga_top DIV=3, UART, pila, halt, 16 selecciones y reset.
+PASS: top de placa; UART 115200 baud con DIV=1 y ralentizacion proporcional con DIV=3.
+PASS: firmware de depuracion, contador en RAM, LW/SW y seleccion t0.
+PASS: DIV=1 real, 4..7 ciclos/instruccion, 36 caracteres, pila/CSR, vistas y reset.

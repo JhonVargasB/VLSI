@@ -1,0 +1,23 @@
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE10E22C8
+set_global_assignment -name TOP_LEVEL_ENTITY fpga_top
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY ../../build/fpga/quartus/output_files
+set_global_assignment -name NUM_PARALLEL_PROCESSORS 2
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_WEAK_PULLUP "AS INPUT TRI-STATED"
+set_global_assignment -name SDC_FILE fpga_top.sdc
+set_global_assignment -name VERILOG_FILE ../rtl/fpga_top.v
+set_global_assignment -name VERILOG_FILE ../rtl/femto.v
+set_global_assignment -name VERILOG_FILE ../rtl/ClockDivider.v
+set_global_assignment -name VERILOG_FILE ../rtl/ResetSynchronizer.v
+set_global_assignment -name VERILOG_FILE ../rtl/SevenSegmentDisplay.v
+set_global_assignment -name VERILOG_FILE ../rtl/UartActivityLED.v
+set_global_assignment -name VERILOG_FILE ../rtl/MappedProgramMemory.v
+set_global_assignment -name VERILOG_FILE ../rtl/MappedDataMemory.v
+set_global_assignment -name VERILOG_FILE ../rtl/ProgramROM.v
+set_global_assignment -name VERILOG_FILE ../rtl/DataRAM.v
+set_global_assignment -name VERILOG_FILE ../../OpenLane/src/femtorv32_quark_un_irq.v
+set_global_assignment -name VERILOG_FILE ../../OpenLane/src/perip_uart.v
+set_global_assignment -name VERILOG_FILE ../../OpenLane/src/uart.v
+set_parameter -name CPU_HALF_DIV 1
+set_parameter -name PROGRAM_FILE "../../build/fpga/program_words.hex"
+source pins.tcl

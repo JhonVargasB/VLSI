@@ -1,0 +1,96 @@
+VARIANTE BASICA: uart_full_demo, CPU Y SIETE SEGMENTOS
+
+Top: cpu_debug_top. Proyecto Quartus separado: cpu_debug.
+Rama y carpeta: prueba/fpga-memoria, VLSI-fpga-memoria/femtoRV.
+
+Hardware incluido:
+  CPU FemtoRV32 original de esta rama.
+  ROM de programa de 4 KiB y RAM de datos/pila de 4 KiB.
+  Contador para espaciar lecturas de instrucciones.
+  Controlador de los cuatro displays de siete segmentos.
+  Divisor 50 -> 25 MHz y sincronizacion de reset/interruptores.
+No se incluyen UART, SPI, multiplicador ni otros perifericos funcionales.
+
+Programa:
+  Se ensamblan firmware/asm/uart_full_demo.S y firmware/asm/putchar.S originales,
+  sin editarlos. Incluye sus LUI/SW repetidos, CSR, saltos, cargas y pila.
+  Las lecturas del mapa UART devuelven 0 (listo); las escrituras no transmiten.
+  La ultima escritura a DATA se conserva para observar el caracter en la vista 7.
+  IRQ del CPU se conecta a 0. Configura MIE/mtvec, pero no se dispara la ISR.
+  El pin UART_TX queda en reposo alto: no esperar datos en la Pico con esta imagen.
+
+Cadencia:
+  CPU y memorias usan 25 MHz, displays usan 50 MHz.
+  STEP_MS=1000: una instruccion maquina cada segundo.
+  El contador retiene la siguiente instruccion mediante mem_rbusy. El CPU espera
+  en WAIT_INSTR; termina sus operaciones antes de ejecutar la siguiente.
+  Las lecturas de datos desde ROM no se espacian: LBU no agrega otra pausa.
+  Un reloj de 1 Hz no equivaldria a una instruccion por segundo en este CPU.
+  Los estados internos transitorios siguen durandohttps://exteruz.github.io/VLSI_documentacion/ pocos ciclos; esta variante
+  permite observar los resultados entre instrucciones, no los flancos de cada estado.
+  Una pseudoinstruccion puede ocupar varios pasos: consultar program.lst.
+
+LED fisicos, activos en 0:
+  LED1/pin84: reset del CPU liberado.
+  LED2/pin85: cambia de estado en cada instruccion (encendido 1 s/apagado 1 s).
+  LED3 y LED4: apagados.
+
+Switches (ON=1 logico), numero hexadecimal SW4..SW1:
+  0  PC de la ultima instruccion ejecutada. Todos OFF.
+  1  PC actual del CPU: normalmente direccion de la proxima instruccion.
+  2  mem_addr[15:0].
+  3  Ultima instruccion maquina [15:0].
+  4  Ultima instruccion maquina [31:16].
+  5  Numero de instrucciones ejecutadas [15:0].
+  6  mem_wdata[15:0].
+  7  Ultimo caracter escrito a DATA, hexadecimal (H=0048).
+  8  a0/x10 [15:0].
+  9  a0/x10 [31:16].
+  A  sp/x2 [15:0].
+  B  ra/x1 [15:0].
+  C  t0/x5 [15:0].
+  D  t1/x6 [15:0].
+  E  t2/x7 [15:0].
+  F  [12]=ultima instruccion valida; [11]=seleccion IO; [10]=seleccion RAM;
+     [9]=seleccion ROM; [8]=rstrb; [7]=rbusy; [6]=wbusy; [3:0]=estado CPU.
+
+Inicio esperado con vista 0: 0000, 0004, 0008, 000C, 0010, 0014...
+Al arrancar 0000 puede durar unos dos segundos: antes y durante la primera
+instruccion, que tambien esta en direccion cero. LED2 permite distinguir el paso.
+Las cadenas se procesan lentamente: cada llamada putchar contiene muchas
+instrucciones. No esperar una letra por segundo: es una INSTRUCCION por segundo.
+Con el programa actual, a0 contiene H (0048) hacia el paso 19 (vista 8).
+La primera escritura de H a DATA ocurre en el paso 27 (vista 7).
+Los registros generales no son significativos antes de que el programa los escriba.
+
+Comandos desde femtoRV de esta rama:
+  make sim_cpu_debug
+    Ensambla los dos originales y prueba dos vueltas con intervalos abreviados.
+    Comprueba cadencia exacta en loads/stores/saltos, texto, pila, CSR y displays.
+  make wave_cpu_debug
+    Abre las ondas y las senales de estudio en GTKWave.
+  make cpu_debug_compile
+    Compila el hardware con STEP_MS=1000 (un segundo por instruccion).
+  make cpu_debug_compile STEP_MS=250
+    Variante con una instruccion cada 250 ms. Valores admitidos: 1..1000 ms.
+
+Archivo para Programmer:
+  build/cpu_debug/quartus/output_files/cpu_debug.sof
+Seleccionarlo con Change File y luego Start; una sola FPGA en la cadena JTAG.
+No se carga automaticamente ni se escribe EPCS4.
+
+Proyecto para RTL Viewer:
+  build/cpu_debug/quartus/cpu_debug.qpf
+Fuentes nuevas: fpga/rtl/cpu_debug/. La variante UART anterior queda disponible.
+
+Validacion:
+  229 bytes, originales .S sin cambios. Dos vueltas completas: 36 escrituras DATA,
+  pila restaurada a 0x10030 y CSR correctos. Cadencia constante comprobada para
+  todas las instrucciones ejecutadas en pruebas de 64 y 97 ciclos por paso.
+  Vistas de PC, instruccion alta/baja, caracter y a0 verificadas en simulacion.
+  Las 25 senales del archivo GTKWave existen en el VCD.
+  Quartus Lite 25.1std, EP4CE10E22C8: 0 errores, 23 advertencias sin criticas,
+  timing cumplido (peor slack 0.173 ns), 1620 elementos logicos, 577 registros,
+  67584 bits de memoria y 24 pines reales, sin PLL.
+  La configuracion compilada usa STEP_CYCLES=25000000.
+  No se cargo ni se valido fisicamente esta imagen de estudio en la FPGA.

@@ -1,0 +1,15 @@
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE10E22C8
+set_global_assignment -name TOP_LEVEL_ENTITY cpt_test_clkdiv
+set_global_assignment -name PROJECT_OUTPUT_DIRECTORY ../build/cpt_test_clkdiv/quartus/output_files
+set_global_assignment -name NUM_PARALLEL_PROCESSORS 2
+set_global_assignment -name RESERVE_ALL_UNUSED_PINS_WEAK_PULLUP "AS INPUT TRI-STATED"
+set_global_assignment -name VERILOG_FILE cpt_test_clkdiv.v
+set_global_assignment -name VERILOG_FILE clock_divider.v
+set_global_assignment -name VERILOG_FILE cpu_memories.v
+set_global_assignment -name VERILOG_FILE display.v
+set_global_assignment -name VERILOG_FILE ../OpenLane/src/femtorv32_quark_un_irq.v
+set_global_assignment -name SDC_FILE cpt_test_clkdiv.sdc
+set_parameter -name CPU_HALF_DIV 3125000
+set_parameter -name PROGRAM_FILE "../build/cpt_test_clkdiv/program_words.hex"
+source pins.tcl

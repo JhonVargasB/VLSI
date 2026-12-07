@@ -1,0 +1,96 @@
+CPT_TEST_CLKDIV - TRES BLOQUES PRINCIPALES
+
+Top: cpt_test_clkdiv.v. Contiene exactamente tres instancias:
+  clock_divider : CptClockDivider   (clock_divider.v)
+  cpu_memories  : CptCpuMemories    (cpu_memories.v)
+  display       : CptDisplay        (display.v)
+
+El nucleo FemtoRV32 original esta dentro de cpu_memories. La ROM de 4 KiB y
+la RAM de 4 KiB se describen directamente en ese bloque, sin controladores
+externos. El tratamiento del reset esta integrado en el divisor. Los switches
+se sincronizan dentro del bloque del display. No hay un modulo UART ni SPI,
+multiplicador o contador que retenga instrucciones durante un segundo.
+
+RELOJ REAL
+  Entrada de placa: 50 MHz.
+  HALF_DIV=3125000: CPU y memorias a 8 Hz, periodo de ciclo 125 ms.
+  Para uart_full_demo: 4..7 ciclos/instruccion -> 0.5..0.875 segundos.
+  No es una cadencia fija de una instruccion por segundo: cada instruccion
+  conserva sus ciclos naturales. Cada estado del CPU ahora tambien es lento.
+  El display usa los 50 MHz de la placa, con barrido de cuadro a 1 kHz.
+  debug_value se captura en el flanco de bajada del reloj lento, dentro del
+  bloque CPU, para entregarle al display un bus registrado y estable.
+
+PROGRAMA
+  uart_full_demo.S + putchar.S originales, sin modificarlos.
+  La ROM contiene instrucciones y cadenas; la RAM contiene la pila en 0x10000.
+  El mapa UART responde estado 0/listo. Las escrituras DATA solo conservan el
+  caracter para observarlo; no se transmite nada a la Pico. IRQ se conecta a 0.
+  Los GPIO de UART no forman parte de este top.
+
+SWITCHES (ON=1), numero hexadecimal SW4..SW1:
+  0: PC actual [15:0] (todos OFF).
+  1: PC de la ultima instruccion ejecutada [15:0].
+  2: mem_addr[15:0].
+  3: registro de instruccion capturada [15:0].
+  4: registro de instruccion capturada [31:16].
+  5: mem_rdata[15:0].
+  6: mem_wdata[15:0].
+  7: ultimo caracter escrito a DATA (H=0048).
+  8: a0/x10[15:0].
+  9: a0/x10[31:16].
+  A: sp/x2[15:0].
+  B: ra/x1[15:0].
+  C: t0/x5[15:0].
+  D: t1/x6[15:0].
+  E: t2/x7[15:0].
+  F: [12]=IO, [11]=RAM, [10]=ROM, [9]=rstrb, [8]=rbusy, [7]=wbusy,
+     [3:0]=estado CPU: 1 FETCH, 2 WAIT_INSTR, 4 EXECUTE, 8 WAIT_ALU_OR_MEM.
+  Se muestran 16 bits hexadecimales. Los registros pueden tener valores
+  intermedios mientras se ejecuta una instruccion multiciclo.
+
+LED FISICOS, ACTIVOS EN BAJO
+  LED1/pin84: reset del CPU liberado.
+  LED2/pin85: cambia de estado en cada instruccion ejecutada.
+  LED3/pin86: reloj real del CPU (8 Hz).
+  LED4/pin87: apagado.
+  Pin de reloj 23, reset 25, switches 88..91. El resto esta en pins.tcl.
+
+COMANDOS DESDE femtoRV
+  make sim_cpt_test_clkdiv_normal
+    Simula a 25 MHz, sin pausas artificiales; genera las ondas.
+  make sim_cpt_test_clkdiv
+    Prueba normal, divisor 4 y periodo real del divisor por defecto (8 Hz).
+  make wave_cpt_test_clkdiv
+    Abre GTKWave con CPU, bus, instrucciones y registros.
+  make cpt_test_clkdiv_compile
+    Genera la imagen de FPGA con CPU a 8 Hz.
+  make cpt_test_clkdiv_compile CPU_HZ=16
+    Genera una imagen con CPU a 16 Hz. Rango de configuracion: 1..1000 Hz.
+  Tambien se puede usar: make -C cpt_test_clkdiv sim_normal / sim / compile / wave.
+
+ARCHIVOS GENERADOS
+  Proyecto: build/cpt_test_clkdiv/quartus/cpt_test_clkdiv.qpf
+  Imagen:   build/cpt_test_clkdiv/quartus/output_files/cpt_test_clkdiv.sof
+  Firmware: build/cpt_test_clkdiv/program.elf, program.lst, program_words.hex.
+  Ondas:    build/cpt_test_clkdiv/cpt_test_clkdiv.vcd (reloj normal de simulacion).
+  Abrir el QPF generado para RTL Viewer. Cargar el SOF mediante Change File y
+  Start en Programmer, manteniendo una sola FPGA en la cadena.
+  La compilacion no programa la placa ni modifica su EPCS4.
+
+TIMING
+  El reloj fisico por defecto es 8 Hz. TimeQuest no admite periodos de 125 ms:
+  el SDC analiza ese dominio con una cota mas exigente de 1000 Hz, relacionada
+  con clk_50. Las rutas hacia el display de 50 MHz tambien se analizan.
+  El script rechaza slacks negativos o relojes/E/S sin restricciones.
+
+VALIDACION
+  Dos vueltas completas del programa: 36 escrituras DATA, pila/CSR y vistas H.
+  4..7 ciclos por instruccion con divisores de reloj 1 y 4.
+  Divisor por defecto medido en simulacion: periodo 125 ms, CPU a 8 Hz.
+  Icarus 11 y OSS CAD Suite 14: pruebas completas correctas.
+  Las 25 senales del GTKWave existen en el VCD.
+  Quartus Lite 25.1std, EP4CE10E22C8: 0 errores, 17 advertencias sin criticas,
+  peor slack 0.166 ns. Sin relojes ni E/S sin restricciones. 1468 elementos
+  logicos, 476 registros, 67584 bits de memoria y 22 pines fisicos, sin PLL.
+  Falta cargar y comprobar fisicamente esta imagen en la placa.
