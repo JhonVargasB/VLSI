@@ -1,0 +1,21 @@
+# Salidas reproducibles y entornos locales
+**/build/
+**/sim_build/
+**/__pycache__/
+**/.venv/
+**/db/
+**/incremental_db/
+**/output_files/
+*.o
+*.elf
+*.bin
+*.vcd
+*.vvp
+*.fst
+*.pyc
+*.sof
+*.pof
+*.qws
+*.sr
+a.out
+.respaldo_local/

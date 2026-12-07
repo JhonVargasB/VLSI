@@ -1,0 +1,29 @@
+{
+  "cpu_irq": {
+    "repositorio_origen": "https://github.com/cicamargoba/VLSI",
+    "commit_base": "d9c065f82681db04c25e5e15a3b7f012a2134f36",
+    "rama_origen": "main",
+    "cpu_sha256": "d26adebf517b13cf06fc876c3e15a03a1bc31c926c654986f4b663a06f6b3fb9",
+    "incluye_cambios_locales": true
+  },
+  "cpu_previa": {
+    "repositorio_origen": "https://github.com/cicamargoba/VLSI",
+    "commit_base": "3780d8a41e59e74ec2702eaeda137d3700bb0bed",
+    "rama_origen": "prueba/cpu-nueva",
+    "cpu_sha256": "7515b1229a68c1080c2b65602cd45763d8f27a4b899a33d7f0a5f3c60d046bf7",
+    "incluye_cambios_locales": true
+  },
+  "fpga": {
+    "repositorio_origen": "https://github.com/cicamargoba/VLSI",
+    "commit_base": "c0af9d44917c57f57b92464d6bde22ba335f48e5",
+    "rama_origen": "prueba/fpga-memoria",
+    "cpu_sha256": "28a0dd1f58aa9378b4c89362200d8568f2fb4287cd31e9f7a854f4808f4ed7ad",
+    "incluye_cambios_locales": true
+  },
+  "chip_original": {
+    "repositorio_origen": "https://github.com/cicamargoba/femto_UN",
+    "commit_base": "f15fccd61c0d7f772b568227f1c214a571f5258e",
+    "archivos_originales": 39,
+    "rtl_modificado": false
+  }
+}
