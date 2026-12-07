@@ -1,0 +1,7 @@
+{
+  "repositorio_origen": "https://github.com/cicamargoba/VLSI",
+  "commit_base": "3780d8a41e59e74ec2702eaeda137d3700bb0bed",
+  "rama_origen": "prueba/cpu-nueva",
+  "cpu_sha256": "7515b1229a68c1080c2b65602cd45763d8f27a4b899a33d7f0a5f3c60d046bf7",
+  "incluye_cambios_locales": true
+}

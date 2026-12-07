@@ -1,0 +1,27 @@
+Rama: prueba/cpu-nueva
+
+Esta carpeta es un worktree separado. La carpeta VLSI original conserva sus
+archivos y cambios sin confirmar. La integración de SPI unificado no se incluye.
+
+Base de comparación: commit 5b61936, que conserva las fuentes locales necesarias
+para simular, aprendizaje.S y las configuraciones GTKWave.
+CPU nueva: commit af76d8a; archivo procedente de Descargas.
+Compatibilidad posterior: declaraciones adelantadas para Icarus 14 de OSS CAD
+Suite. No cambia el comportamiento ni la nueva lectura del banco de registros.
+Los binarios y ondas antiguos no se copiaron: se regeneran al verificar.
+
+Desde la carpeta femtoRV de este worktree:
+  python3 scripts/verify_cpu_uart.py
+
+La prueba ensambla el programa actual y usa un directorio temporal. Comprueba
+30 bytes en TXD, formato de trama y lecturas de x0 durante el programa.
+Utiliza iverilog/vvp del PATH; activar_asic selecciona los de OSS CAD Suite.
+Se pueden elegir explícitamente con --iverilog y --vvp.
+No abre GTKWave ni programa hardware. Necesita Icarus y riscv64-unknown-elf.
+
+Para revisar únicamente el cambio de CPU:
+  git diff 5b61936 HEAD -- OpenLane/src/femtorv32_quark_un_irq.v
+
+La entrada interrupt_request sigue sin conectar en femto.v, igual que en la base.
+La frecuencia/divisor UART y los controladores SPI también siguen iguales.
+No se ha realizado síntesis Quartus ni validación completa de instrucciones.
