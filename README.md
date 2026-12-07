@@ -1,23 +1,25 @@
-# VLSI · avances de FemtoRV
+# VLSI · FemtoRV
 
-Trabajo de estudio y desarrollo de Jhon Yunior Vargas Basurco sobre FemtoRV: CPU RISC-V, ensamblador, periféricos, simulación y pruebas FPGA.
+Sistema RISC-V basado en FemtoRV: RTL del procesador, periféricos, firmware ensamblador, simulación y pruebas en FPGA Cyclone IV.
 
-## Diagrama de bloques creado por Jhon
+## Diagrama de bloques
 
-![Diagrama de bloques del sistema FemtoRV creado por Jhon](docs/imagenes/sistema_completo_jhon.drawio.png)
+![Diagrama de bloques del sistema FemtoRV](docs/imagenes/sistema_completo.drawio.png)
 
-Diagrama de estudio del sistema con CPU, decodificador, controladores SPI, memorias y UART. Se conserva la imagen original del autor; no representa todavía una UART con IRQ conectada ni certifica el funcionamiento de todas las variantes. Los diagramas específicos de cada rama complementan esta vista.
+Vista del sistema con CPU, decodificador de direcciones, controladores SPI, memorias y UART. La conexión de interrupciones UART está pendiente de implementación.
 
-## Elegir una versión
-
-El código está organizado en ramas. `main` es esta portada y el índice de resultados; no mezcla fuentes de distintas variantes.
+## Ramas
 
 | Rama | Contenido | Estado |
 |---|---|---|
-| [referencia/chip-original](https://github.com/JhonVargasB/VLSI/tree/referencia/chip-original) | Femto UN f15fccd intacto, pruebas SPI, compensación Python y GTKWave. | Defectos reproducidos. El parche de datos no resuelve todos los fallos del sistema. |
-| [desarrollo/cpu-irq](https://github.com/JhonVargasB/VLSI/tree/desarrollo/cpu-irq) | CPU IRQ local elegido, diagramas de bloques, ensamblador y simulación. | CPU con CSR/IRQ simplificados; entrada de IRQ aún sin conectar a UART. |
-| [fpga/cyclone-iv](https://github.com/JhonVargasB/VLSI/tree/fpga/cyclone-iv) | ROM/RAM internas, Cyclone IV, displays, divisor de reloj, UART y receptor Pico. | Flujos de simulación reproducibles; el enlace físico UART-Pico sigue pendiente de diagnóstico. |
-| [historial/cpu-nueva](https://github.com/JhonVargasB/VLSI/tree/historial/cpu-nueva) | Primera integración del CPU nuevo y apuntes de ensamblador. | Se conserva como etapa previa, con sus modificaciones locales. |
+| [referencia/chip-original](https://github.com/JhonVargasB/VLSI/tree/referencia/chip-original) | RTL Femto UN f15fccd y pruebas externas del protocolo SPI. | Defectos reproducidos; la compensación de datos no resuelve todos los fallos. |
+| [desarrollo/cpu-irq](https://github.com/JhonVargasB/VLSI/tree/desarrollo/cpu-irq) | CPU con CSR e interrupciones, firmware y simulación. | Entrada IRQ sin conectar a una fuente. |
+| [fpga/cyclone-iv](https://github.com/JhonVargasB/VLSI/tree/fpga/cyclone-iv) | Memorias internas, reloj, displays, UART y receptor Raspberry Pi Pico. | Simulaciones verificadas; enlace físico UART-Pico pendiente. |
+| [historial/cpu-nueva](https://github.com/JhonVargasB/VLSI/tree/historial/cpu-nueva) | Primera integración del CPU y documentación de ensamblador. | Referencia histórica. |
+
+La rama `main` contiene el índice del proyecto. Las fuentes de cada variante se encuentran en `femtoRV/` dentro de la rama correspondiente.
+
+## Uso
 
 ```bash
 git clone https://github.com/JhonVargasB/VLSI.git
@@ -25,14 +27,12 @@ cd VLSI
 git switch fpga/cyclone-iv
 ```
 
-Cada rama tiene sus fuentes en `femtoRV/` y un `LEEME_VARIANTE.md` con comandos. Las simulaciones y compilaciones se generan localmente; no se cargan automáticamente programas en la FPGA o la Pico.
+Consultar `LEEME_VARIANTE.md` para los requisitos y comandos de cada diseño. Los archivos de simulación y compilación se generan localmente.
 
-## Alcance real
+## Documentación
 
-- El CPU original fabricado y el CPU IRQ son versiones diferentes.
-- La UART por interrupciones es una propuesta pendiente, no una funcionalidad ya integrada.
-- Hay validaciones de simulación y trabajos de placa: no se presentan como equivalentes.
-- El ejemplo `cpt_test_clkdiv` de estudio no contiene una UART física.
-- Las fuentes de origen, autores y licencias se identifican en `TERCEROS.md`.
+- [Estado de implementación](docs/ESTADO.md).
+- [Resultados y alcance de validación](docs/VALIDACION.md).
+- [Origen de componentes y licencias](TERCEROS.md).
 
-Consulta [docs/ESTADO.md](docs/ESTADO.md) y [docs/VALIDACION.md](docs/VALIDACION.md). Las capturas, diagramas y notas pertenecen a la variante que los acompaña.
+Las variantes del CPU, el RTL del chip original y el diseño FPGA con memorias internas se mantienen separados. El proyecto `cpt_test_clkdiv` no incluye transmisor UART físico. La validación en simulación y la medición en placa se documentan por separado.
