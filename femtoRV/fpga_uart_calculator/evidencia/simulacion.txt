@@ -1,0 +1,13 @@
+CASE PASS: 7+5 -> = 12
+CASE PASS: 3-8 -> = -5
+CASE PASS: 12*34 -> = 408
+CASE PASS: 81/9 -> = 9
+CASE PASS: 7/2 -> = 3
+CASE PASS: 9/0 -> ERR division por cero
+CASE PASS: 12?3 -> ERR formato
+CASE PASS: 10000+1 -> ERR formato
+CASE PASS: 9999*9999 -> = 99980001
+CASE PASS: 0+0 -> = 0
+CASE PASS:  12 + 3  -> = 15
+CASE PASS: 1+1 -> = 2
+PASS: calculator, external Flash, RX/TX IRQ, 67 echoed bytes, errors/recovery, display result, stack; SPI_DIV=2

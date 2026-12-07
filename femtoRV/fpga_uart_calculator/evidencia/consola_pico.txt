@@ -1,0 +1,15 @@
+Operacion: 12+3
+= 15
+Operacion: 12*34
+= 408
+Operacion: 81/5
+= 16
+Oper81/5
+= 16
+Oper81/5
+= 16
+Operacion: 5+6
+= 11
+Operacion: 9999+9999
+= 19998
+Operacion:

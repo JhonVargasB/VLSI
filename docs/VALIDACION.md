@@ -1,6 +1,6 @@
 # Validación
 
-Fecha: 7 de diciembre de 2026. Las pruebas se ejecutaron con Icarus Verilog 11 y binutils RISC-V. Los resultados de esta sección corresponden a simulación.
+Fecha: 7 de diciembre de 2026. Las pruebas se ejecutaron con Icarus Verilog 11 y binutils RISC-V. La tabla histórica corresponde a simulación; la validación física de la versión principal figura al final.
 
 | Variante | Resultado y alcance |
 |---|---|
@@ -16,3 +16,12 @@ Fecha: 7 de diciembre de 2026. Las pruebas se ejecutaron con Icarus Verilog 11 y
 | Chip original: Python | PASS de la comparación: en dos fases 26/26 palabras correctas con desplazamiento; sin él, 0/26. En la tercera fase persisten comandos/direcciones incorrectos. No es PASS de arranque completo. |
 
 Se excluyen de Git los binarios y VCD generados. Cada rama permite regenerar sus resultados. En main las IRQ se probaron en simulación. La UART conserva el divisor histórico: estas pruebas no certifican el baud nominal, RX ni el enlace físico. El controlador SPI recibido conserva la limitación de escrituras parciales documentada en INTEGRACION.md.
+
+## Calculadora UART RX/TX: versión principal
+
+- Simulación integrada: PASS, 12 expresiones, eco de 67 bytes recibidos por RX, TX y entrada/salida de ISR, pila y resultado retenido para display. Se comprueban errores y recuperación.
+- Quartus: PASS para EP4CE10E22C8, CPU/UART a 22,5 MHz, cobertura temporal completa, margen mínimo 0,174 ns.
+- JTAG: configuración correcta, checksum 00422DB8.
+- Prueba física comunicada desde la consola de la Pico: PASS para 12+3, 12*34, 81/5, 5+6 y 9999+9999. La división es entera.
+
+La [transcripción](PRUEBA_FISICA_CALCULADORA.md) documenta la evidencia física; el [manifiesto](../femtoRV/fpga_uart_calculator/VALIDACION.json) y las evidencias de la variante registran sus resultados. La UART de esta variante utiliza temporización fraccional a 115200; las limitaciones del motor histórico indicadas arriba corresponden a la integración genérica anterior. No se afirma validación física de RAM SPI, FIFO RX ni tráfico continuo sin control de flujo.

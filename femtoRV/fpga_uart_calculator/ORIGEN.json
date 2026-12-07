@@ -1,0 +1,11 @@
+{
+  "base_application": "firmware/asm/calculator.S; preserved as firmware/calculator_original.S",
+  "base_integration": "femto_flash_irq physical variant, CPU IRQ + unified SPI",
+  "uart_v2": "V1 plus rising-edge RX IRQ ORed with falling-edge TX IRQ",
+  "dependencies": "Copied verbatim to rtl/shared; SHA256 in VALIDACION.json",
+  "upstream_references": [
+    "https://github.com/cicamargoba/VLSI",
+    "https://github.com/cicamargoba/femto_UN"
+  ],
+  "no_rtl_change_for_publication": true
+}

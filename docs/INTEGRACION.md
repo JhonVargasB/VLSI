@@ -1,4 +1,6 @@
-# Integración principal: IRQ y SPI compartido
+# Integración genérica de referencia: IRQ y SPI compartido
+
+La versión principal de placa es ahora la [calculadora RX/TX](../femtoRV/fpga_uart_calculator/README.md), con [cableado propio](CONEXIONES_FPGA.md). Esta guía conserva la integración genérica anterior y sus límites; `make test_referencia` ejecuta sus pruebas.
 
 ## Fuentes activas
 

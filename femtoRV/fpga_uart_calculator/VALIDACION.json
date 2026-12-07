@@ -1,0 +1,54 @@
+{
+  "date": "2026-12-07",
+  "firmware": {
+    "bytes": 936,
+    "blocks": 59,
+    "flash_address": "000000",
+    "stack_pointer": "00011000",
+    "sha256": "f604cf01066e689596109f16968c112e46004e9b9149b2923b59368d5c6fa2b3",
+    "application": "UART calculator RX/TX IRQ",
+    "protocol": "ASCII expression + LF; echo per byte"
+  },
+  "clock_hz": 22500000,
+  "uart_baud": 115200,
+  "rx_pin": 74,
+  "tx_pin": 76,
+  "minimum_slack_ns": 0.174,
+  "simulation": {
+    "status": "PASS",
+    "expressions": 12,
+    "rx_bytes": 67,
+    "log": "evidencia/simulacion.txt"
+  },
+  "jtag": "PASS",
+  "sof_sha256": "e3aacc867191101116a972148adcc16db8e1ef074da602c4d91f40bb8bf03ed5",
+  "physical_calculator": {
+    "status": "PASS",
+    "source": "User-supplied Pico USB console transcript",
+    "evidence": "evidencia/consola_pico.txt",
+    "operations": {
+      "12+3": 15,
+      "12*34": 408,
+      "81/5": 16,
+      "5+6": 11,
+      "9999+9999": 19998
+    },
+    "division": "Integer quotient; 81/5=16 with remainder 1 discarded"
+  },
+  "pico_local_main": "RX/TX client executed physically; arithmetic results confirmed by user",
+  "sources": {
+    "fpga_uart_calculator/firmware/calculator_uart_irq.S": "87841d3cbfc3d6de04347ca21e499e96407815472d2cef91756ac0a2cce24f9b",
+    "fpga_uart_calculator/rtl/peripheral_uart_rx_tx_irq.v": "4b4f01b7d584c458abc89f162f1f30bb07784f3722663c1e63f5c839c30ce990",
+    "fpga_uart_calculator/pico_calculadora.py": "3a32f98458ca863fb901c078004c73c4f591eb6eb137401b240786401e2f5ca7"
+  },
+  "shared_sources": {
+    "rtl/shared/Clock22m5.v": "bbcba7ea0f4a2faa1bf2eaeb5ffcdfe94d90373e385487b9cf463f36d5134fbf",
+    "rtl/shared/FlashTestSPI.v": "df42cff0f02bf802c457f1a2f02251b2eee337c9b08bd921eebff0f44dcaea96",
+    "rtl/shared/MappedDataMemory.v": "d646c17f6d5340b652bcbf8720fd102b67aa92896b19419de6f044d470dbe2d2",
+    "rtl/shared/uart.v": "8da2933c212375a9bbb3a23078a23ee244a0d52da510e2e57c632fd9157f545d",
+    "rtl/shared/UartActivityLED.v": "7ecfa3116c4e2954e3c3eba470bc249229ec1d0551e7d26567e10ef5b7ececc1",
+    "rtl/shared/DataRAM.v": "87e03232c5cebebbec747e61ae51a73acdc02acd895c9d5318064a0f34d0b705",
+    "rtl/shared/SevenSegmentDisplay.v": "8c4fedb3578779f6c971abc20c202046ec22054282bc38ad90be23efefd835c7",
+    "rtl/shared/ResetSynchronizer.v": "60d3315af65043caeb7392e6520d8cecad5a287a66943431be8e8986b49a26d3"
+  }
+}
