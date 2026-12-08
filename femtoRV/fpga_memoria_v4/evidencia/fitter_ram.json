@@ -1,0 +1,38 @@
+[
+  {
+    "name": "FemtoFlashSoc:soc|FemtoRV32:CPU|RegisterFile1RW1R:bank|M9K1RW1R:storage|altsyncram:storage|altsyncram_vfm1:auto_generated|ALTSYNCRAM",
+    "type": "M9K",
+    "mode": "True Dual Port",
+    "clock_mode": "Single Clock",
+    "a_depth": "32",
+    "a_width": "32",
+    "b_depth": "32",
+    "b_width": "32",
+    "implementation_bits": 1024,
+    "m9k": 2
+  },
+  {
+    "name": "FemtoFlashSoc:soc|SmallDataMemories:data_mem|WordMemoryM9K:v4_sram_macros.stack|M9K1RW:storage|altsyncram:storage|altsyncram_lg21:auto_generated|ALTSYNCRAM",
+    "type": "M9K",
+    "mode": "Single Port",
+    "clock_mode": "Single Clock",
+    "a_depth": "32",
+    "a_width": "32",
+    "b_depth": "--",
+    "b_width": "--",
+    "implementation_bits": 1024,
+    "m9k": 1
+  },
+  {
+    "name": "FemtoFlashSoc:soc|SmallDataMemories:data_mem|WordMemoryM9K:v4_sram_macros.variables|M9K1RW:storage|altsyncram:storage|altsyncram_lg21:auto_generated|ALTSYNCRAM",
+    "type": "M9K",
+    "mode": "Single Port",
+    "clock_mode": "Single Clock",
+    "a_depth": "32",
+    "a_width": "32",
+    "b_depth": "--",
+    "b_width": "--",
+    "implementation_bits": 1024,
+    "m9k": 1
+  }
+]

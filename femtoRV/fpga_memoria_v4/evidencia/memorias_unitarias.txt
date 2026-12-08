@@ -1,0 +1,1 @@
+PASS: 32x32 stack/variables independent, every word, first/last, reference alias at size boundary, reset disables writes

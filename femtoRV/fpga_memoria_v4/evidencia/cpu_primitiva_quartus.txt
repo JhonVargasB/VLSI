@@ -1,0 +1,5 @@
+Warning: read_during_write_mode_mixed_ports is assumed as               OLD_DATA
+Time: 0  Instance: cpu_tb.cpu.bank.storage.storage.m_default.altsyncram_inst
+PERF_OPERANDS: cycles=512 instructions=128 clock_hz=22500000
+PASS: distinct rs1/rs2, equal operands, rd alias, next-instruction dependencies, x0 after ADDI/LUI/ADD/LW, loads, branches, CALL/RET
+/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/memory_variants/worktrees/v4/femtoRV/fpga_memoria_v4/sim/cpu_tb.v:36: $finish called at 29666370 (1ps)

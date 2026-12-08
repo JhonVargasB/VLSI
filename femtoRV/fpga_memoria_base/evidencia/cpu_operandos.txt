@@ -1,0 +1,2 @@
+PERF_OPERANDS: cycles=384 instructions=128 clock_hz=22500000
+PASS: distinct rs1/rs2, equal operands, rd alias, next-instruction dependencies, x0 after ADDI/LUI/ADD/LW, loads, branches, CALL/RET
