@@ -1,0 +1,2 @@
+PASS: 16x32 stack/variables independent, every word, first/last, reference alias at size boundary, reset disables writes
+/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/memory_variants/worktrees/v5/femtoRV/fpga_memoria_v5/sim/memory_tb.v:44: $finish called at 2860000 (1ps)

@@ -1,0 +1,16 @@
+Fitter Status : Successful - Tue Dec  8 16:22:58 2026
+Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+Revision Name : memoria_v5
+Top-level Entity Name : femto_flash_irq_top
+Family : Cyclone IV E
+Device : EP4CE10E22C8
+Timing Models : Final
+Total logic elements : 5,411 / 10,320 ( 52 % )
+    Total combinational functions : 4,784 / 10,320 ( 46 % )
+    Dedicated logic registers : 2,796 / 10,320 ( 27 % )
+Total registers : 2796
+Total pins : 29 / 92 ( 32 % )
+Total virtual pins : 0
+Total memory bits : 1,024 / 423,936 ( < 1 % )
+Embedded Multiplier 9-bit elements : 0 / 46 ( 0 % )
+Total PLLs : 1 / 2 ( 50 % )

@@ -6,12 +6,14 @@ ayuda:
 	@echo 'make fpga: compila la calculadora con Quartus.'
 	@echo 'make sim_referencia: simulación anterior con GTKWave.'
 test: test_calculadora test_referencia
-sim test_calculadora:
-	$(MAKE) -C femtoRV/fpga_uart_calculator sim
+sim:
+	$(MAKE) -C femtoRV/fpga_memoria_v5 sim
+test_calculadora:
+	$(MAKE) -C femtoRV/fpga_memoria_v5 test
 fpga:
-	$(MAKE) -C femtoRV/fpga_uart_calculator compile
+	$(MAKE) -C femtoRV/fpga_memoria_v5 compile
 firmware:
-	$(MAKE) -C femtoRV/fpga_uart_calculator firmware
+	$(MAKE) -C femtoRV/fpga_memoria_v5 firmware
 test_referencia:
 	$(MAKE) -C femtoRV test
 sim_referencia:

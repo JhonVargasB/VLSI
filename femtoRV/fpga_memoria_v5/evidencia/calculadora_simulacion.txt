@@ -1,0 +1,29 @@
+PERF_CALC: 7+5 cycles=315368
+CASE PASS: 7+5 -> = 12
+PERF_CALC: 3-8 cycles=242078
+CASE PASS: 3-8 -> = -5
+PERF_CALC: 12*34 cycles=457690
+CASE PASS: 12*34 -> = 408
+PERF_CALC: 81/9 cycles=330494
+CASE PASS: 81/9 -> = 9
+PERF_CALC: 7/2 cycles=307934
+CASE PASS: 7/2 -> = 3
+PERF_CALC: 9/0 cycles=333777
+CASE PASS: 9/0 -> ERR division por cero
+PERF_CALC: 12?3 cycles=256067
+CASE PASS: 12?3 -> ERR formato
+PERF_CALC: 10000+1 cycles=321094
+CASE PASS: 10000+1 -> ERR formato
+PERF_CALC: 9999*9999 cycles=1001721
+CASE PASS: 9999*9999 -> = 99980001
+PERF_CALC: 0+0 cycles=231994
+CASE PASS: 0+0 -> = 0
+PERF_CALC:  12 + 3  cycles=414649
+CASE PASS:  12 + 3  -> = 15
+PERF_CALC: 1+1 cycles=232129
+CASE PASS: 1+1 -> = 2
+MEMORY_TRAFFIC: stack_rd=1247 stack_wr=1249 var_rd=381 var_wr=744
+PEAK_STACK_BYTES: 32
+ISR_RESTORED: 293
+PERF_TOTAL: cycles=4444995
+PASS: calculator, external Flash, RX/TX IRQ, 67 echoed bytes, errors/recovery, display result, stack; SPI_DIV=2

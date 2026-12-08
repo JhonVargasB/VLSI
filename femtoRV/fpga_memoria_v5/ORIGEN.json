@@ -1,0 +1,8 @@
+{
+  "base_commit": "0fd1554e6b5d7c832c81f12f2c9b65e7e854ad55",
+  "reference_repo": "dmejiaho/femto_UN_versiones",
+  "reference_commit": "de5b20bc2ddd9d9ff4751bb6835547ddc540a01c",
+  "reference_path": "v5_memorias_4x2/rtl",
+  "adaptation": "CPU base retained; register file/FSM adapted, FPGA macro models and normalized writeback observation added",
+  "audit": "../../docs/MEMORIAS_REFERENCIAS.md"
+}

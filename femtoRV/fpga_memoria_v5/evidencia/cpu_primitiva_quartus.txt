@@ -1,0 +1,3 @@
+PERF_OPERANDS: cycles=640 instructions=128 clock_hz=22500000
+PASS: distinct rs1/rs2, equal operands, rd alias, next-instruction dependencies, x0 after ADDI/LUI/ADD/LW, loads, branches, CALL/RET
+/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/memory_variants/worktrees/v5/femtoRV/fpga_memoria_v5/sim/cpu_tb.v:36: $finish called at 36866298 (1ps)
