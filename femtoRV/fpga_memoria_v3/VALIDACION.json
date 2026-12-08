@@ -1,0 +1,160 @@
+{
+  "variant": "v3",
+  "base_commit": "0fd1554e6b5d7c832c81f12f2c9b65e7e854ad55",
+  "clock_hz": 22500000,
+  "calculation_cycles": 4449756,
+  "calculation_time_ms": 197.76693333333333,
+  "calculation_cases": [
+    {
+      "expression": "7+5",
+      "cycles": 315674
+    },
+    {
+      "expression": "3-8",
+      "cycles": 242371
+    },
+    {
+      "expression": "12*34",
+      "cycles": 458081
+    },
+    {
+      "expression": "81/9",
+      "cycles": 330823
+    },
+    {
+      "expression": "7/2",
+      "cycles": 308215
+    },
+    {
+      "expression": "9/0",
+      "cycles": 334350
+    },
+    {
+      "expression": "12?3",
+      "cycles": 256507
+    },
+    {
+      "expression": "10000+1",
+      "cycles": 321667
+    },
+    {
+      "expression": "9999*9999",
+      "cycles": 1002381
+    },
+    {
+      "expression": "0+0",
+      "cycles": 232263
+    },
+    {
+      "expression": " 12 + 3 ",
+      "cycles": 415149
+    },
+    {
+      "expression": "1+1",
+      "cycles": 232275
+    }
+  ],
+  "operand_cycles": 640,
+  "operand_instructions": 128,
+  "logic_elements": 4305,
+  "registers": 1765,
+  "memory_bits": 33792,
+  "m9k": 5,
+  "minimum_setup_slack_ns": 18.749,
+  "minimum_hold_slack_ns": 0.186,
+  "ram_implementation": [
+    {
+      "name": "FemtoFlashSoc:soc|FemtoRV32:CPU|RegisterFile1RW:bank|M9K1RW:storage|altsyncram:storage|altsyncram_lg21:auto_generated|ALTSYNCRAM",
+      "type": "M9K",
+      "mode": "Single Port",
+      "clock_mode": "Single Clock",
+      "a_depth": "32",
+      "a_width": "32",
+      "b_depth": "--",
+      "b_width": "--",
+      "implementation_bits": 1024,
+      "m9k": 1
+    },
+    {
+      "name": "FemtoFlashSoc:soc|MappedDataMemory:data_mem|DataRAM:storage|altsyncram:byte_lane[0].memory[0][7]__1|altsyncram_nhi1:auto_generated|ALTSYNCRAM",
+      "type": "AUTO",
+      "mode": "Simple Dual Port",
+      "clock_mode": "Single Clock",
+      "a_depth": "1024",
+      "a_width": "8",
+      "b_depth": "1024",
+      "b_width": "8",
+      "implementation_bits": 8192,
+      "m9k": 1
+    },
+    {
+      "name": "FemtoFlashSoc:soc|MappedDataMemory:data_mem|DataRAM:storage|altsyncram:byte_lane[1].memory[0][7]__2|altsyncram_nhi1:auto_generated|ALTSYNCRAM",
+      "type": "AUTO",
+      "mode": "Simple Dual Port",
+      "clock_mode": "Single Clock",
+      "a_depth": "1024",
+      "a_width": "8",
+      "b_depth": "1024",
+      "b_width": "8",
+      "implementation_bits": 8192,
+      "m9k": 1
+    },
+    {
+      "name": "FemtoFlashSoc:soc|MappedDataMemory:data_mem|DataRAM:storage|altsyncram:byte_lane[2].memory[0][7]__3|altsyncram_nhi1:auto_generated|ALTSYNCRAM",
+      "type": "AUTO",
+      "mode": "Simple Dual Port",
+      "clock_mode": "Single Clock",
+      "a_depth": "1024",
+      "a_width": "8",
+      "b_depth": "1024",
+      "b_width": "8",
+      "implementation_bits": 8192,
+      "m9k": 1
+    },
+    {
+      "name": "FemtoFlashSoc:soc|MappedDataMemory:data_mem|DataRAM:storage|altsyncram:byte_lane[3].memory[0][7]__4|altsyncram_nhi1:auto_generated|ALTSYNCRAM",
+      "type": "AUTO",
+      "mode": "Simple Dual Port",
+      "clock_mode": "Single Clock",
+      "a_depth": "1024",
+      "a_width": "8",
+      "b_depth": "1024",
+      "b_width": "8",
+      "implementation_bits": 8192,
+      "m9k": 1
+    }
+  ],
+  "irq_restorations": 293,
+  "peak_stack_bytes": 32,
+  "rx_bytes": 67,
+  "expressions": 12,
+  "uart_baud": 115200,
+  "source": {
+    "cycles": "RTL simulation",
+    "resources": "Quartus Fitter",
+    "timing": "Quartus TimeQuest",
+    "board": "NOT PROGRAMMED, per explicit user request"
+  },
+  "sof_relative_path": "build/memoria_v3/quartus/output_files/memoria_v3.sof",
+  "sof_sha256": "da438299fe77d1a314766ed97a1f5b75a38f81f69a666dfa8705ccb36bf6e626",
+  "rtl_sha256": {
+    "rtl/BootReporter.v": "3b81410b274f5c3460f0e8932c01909f96bf19498dc27e499c64da9fbbada83d",
+    "rtl/FemtoFlashSoc.v": "adf5b3b7bf2887c545764cab448ad827232016f8d8c1ea3d3b457b44cff4af58",
+    "rtl/FirmwareImage.v": "66bb10e4963edf76fff3da40422d9464f22de76e8dda200d1de82f482e4fd919",
+    "rtl/FlashFirmwareLoader.v": "8fe55704ae6609a5abff8737c242efd033a098d2f6ba7e3535bb5cb8cf3ef1a3",
+    "rtl/M9KMacros.v": "5d89cc1c6614c8154dd619f76f4dd80417a5efe62511fdcfbf12cf996aacc850",
+    "rtl/RegisterFiles.v": "1deda29c4df91c4341265514930c5ab9c19b3e01e0089390e76faf001ff42d28",
+    "rtl/Unified_SPI_Controller.v": "163bbbed9d8d30862aaa0c72638a871b15605304d01c69067d2d50eabbcb97f9",
+    "rtl/femto_flash_irq_top.v": "916d00c4ac95008caf461969c150851c26976ebfb7dbf7bf0a079899c3c0152d",
+    "rtl/femtorv32_quark_un_irq.v": "86502bf9aa6031eb54b3f9a279d2329ffea87150ed0227ec7c89a30ea32801cd",
+    "rtl/peripheral_uart_rx_tx_irq.v": "4b4f01b7d584c458abc89f162f1f30bb07784f3722663c1e63f5c839c30ce990",
+    "rtl/shared/Clock22m5.v": "bbcba7ea0f4a2faa1bf2eaeb5ffcdfe94d90373e385487b9cf463f36d5134fbf",
+    "rtl/shared/DataRAM.v": "87e03232c5cebebbec747e61ae51a73acdc02acd895c9d5318064a0f34d0b705",
+    "rtl/shared/FlashTestSPI.v": "df42cff0f02bf802c457f1a2f02251b2eee337c9b08bd921eebff0f44dcaea96",
+    "rtl/shared/MappedDataMemory.v": "d646c17f6d5340b652bcbf8720fd102b67aa92896b19419de6f044d470dbe2d2",
+    "rtl/shared/ResetSynchronizer.v": "60d3315af65043caeb7392e6520d8cecad5a287a66943431be8e8986b49a26d3",
+    "rtl/shared/SevenSegmentDisplay.v": "8c4fedb3578779f6c971abc20c202046ec22054282bc38ad90be23efefd835c7",
+    "rtl/shared/UartActivityLED.v": "7ecfa3116c4e2954e3c3eba470bc249229ec1d0551e7d26567e10ef5b7ececc1",
+    "rtl/shared/uart.v": "8da2933c212375a9bbb3a23078a23ee244a0d52da510e2e57c632fd9157f545d"
+  }
+}

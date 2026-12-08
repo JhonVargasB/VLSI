@@ -1,0 +1,10 @@
+{
+  "variant": "v3",
+  "base_commit": "0fd1554e6b5d7c832c81f12f2c9b65e7e854ad55",
+  "clock_hz": 22500000,
+  "register_file": "32x32 synchronous 1RW",
+  "stack_bytes": 4096,
+  "variables_bytes": null,
+  "debug": "Writeback-only shadow registers; no additional RF read ports",
+  "physical": "Not programmed: explicit user instruction"
+}

@@ -1,0 +1,62 @@
+[
+  {
+    "name": "FemtoFlashSoc:soc|FemtoRV32:CPU|RegisterFile1RW:bank|M9K1RW:storage|altsyncram:storage|altsyncram_lg21:auto_generated|ALTSYNCRAM",
+    "type": "M9K",
+    "mode": "Single Port",
+    "clock_mode": "Single Clock",
+    "a_depth": "32",
+    "a_width": "32",
+    "b_depth": "--",
+    "b_width": "--",
+    "implementation_bits": 1024,
+    "m9k": 1
+  },
+  {
+    "name": "FemtoFlashSoc:soc|MappedDataMemory:data_mem|DataRAM:storage|altsyncram:byte_lane[0].memory[0][7]__1|altsyncram_nhi1:auto_generated|ALTSYNCRAM",
+    "type": "AUTO",
+    "mode": "Simple Dual Port",
+    "clock_mode": "Single Clock",
+    "a_depth": "1024",
+    "a_width": "8",
+    "b_depth": "1024",
+    "b_width": "8",
+    "implementation_bits": 8192,
+    "m9k": 1
+  },
+  {
+    "name": "FemtoFlashSoc:soc|MappedDataMemory:data_mem|DataRAM:storage|altsyncram:byte_lane[1].memory[0][7]__2|altsyncram_nhi1:auto_generated|ALTSYNCRAM",
+    "type": "AUTO",
+    "mode": "Simple Dual Port",
+    "clock_mode": "Single Clock",
+    "a_depth": "1024",
+    "a_width": "8",
+    "b_depth": "1024",
+    "b_width": "8",
+    "implementation_bits": 8192,
+    "m9k": 1
+  },
+  {
+    "name": "FemtoFlashSoc:soc|MappedDataMemory:data_mem|DataRAM:storage|altsyncram:byte_lane[2].memory[0][7]__3|altsyncram_nhi1:auto_generated|ALTSYNCRAM",
+    "type": "AUTO",
+    "mode": "Simple Dual Port",
+    "clock_mode": "Single Clock",
+    "a_depth": "1024",
+    "a_width": "8",
+    "b_depth": "1024",
+    "b_width": "8",
+    "implementation_bits": 8192,
+    "m9k": 1
+  },
+  {
+    "name": "FemtoFlashSoc:soc|MappedDataMemory:data_mem|DataRAM:storage|altsyncram:byte_lane[3].memory[0][7]__4|altsyncram_nhi1:auto_generated|ALTSYNCRAM",
+    "type": "AUTO",
+    "mode": "Simple Dual Port",
+    "clock_mode": "Single Clock",
+    "a_depth": "1024",
+    "a_width": "8",
+    "b_depth": "1024",
+    "b_width": "8",
+    "implementation_bits": 8192,
+    "m9k": 1
+  }
+]
