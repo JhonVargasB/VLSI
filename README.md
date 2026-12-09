@@ -65,6 +65,8 @@ La prueba física confirmó la SRAM externa completa y una operación de la calc
 
 ## Conexiones y archivos
 
+![Sistema FPGA con Flash, SRAM y Raspberry Pi Pico](docs/imagenes/conexiones_sistema.svg)
+
 - [Conexiones de Flash, SRAM y Pico](docs/CONEXIONES_SPI.md).
 - [Interrupciones y UART](docs/UART_INTERRUPCIONES.md).
 - [Cliente Pico](pico/Prueba01/main.py): GP0/TX → FPGA74, FPGA76/TX → GP1/RX y GND común.

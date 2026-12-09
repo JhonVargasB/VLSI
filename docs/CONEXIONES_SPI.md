@@ -2,6 +2,10 @@
 
 Cyclone IV EP4CE10E22C8. Todas las señales SPI/UART son de 3,3 V. Mantener GND común.
 
+## Sistema completo
+
+![Pico, FPGA, Flash y SRAM con bus SPI compartido](imagenes/conexiones_sistema.svg)
+
 | Señal | Pin FPGA | Conector |
 |---|---:|---|
 | CS Flash | 83 | P2-7 |
@@ -13,6 +17,18 @@ Cyclone IV EP4CE10E22C8. Todas las señales SPI/UART son de 3,3 V. Mantener GND 
 | CS SRAM 23K256 | 73 | P2-13 |
 
 W25Q128: /CS→83, CLK→80, DI→77, DO→75, /WP y /HOLD altos. 23K256: /CS→73, SCK→80, SI→77, SO→75, /HOLD alto y pin3 NC. Alimentar ambas a 3,3 V. No conectar juntos sus CS.
+
+## Conexión Flash W25Q128
+
+![Conexión FPGA con Flash SPI](imagenes/conexiones_flash.svg)
+
+## Conexión SRAM 23K256
+
+![Conexión FPGA con SRAM SPI](imagenes/conexiones_sram.svg)
+
+Los diagramas de las memorias muestran únicamente las señales SPI principales y la alimentación. Las conexiones auxiliares de /WP, /HOLD y NC se especifican arriba. Los números indicados corresponden al encapsulado de la FPGA. Los esquemas individuales ilustran la interfaz, no implican que el firmware pueda arrancar sin la Flash.
+
+## Conexión UART
 
 Pico: GP0/TX (pin físico1)→FPGA74; GP1/RX (pin físico2)←FPGA76. La consola va por USB. El cliente espera un eco por carácter.
 
