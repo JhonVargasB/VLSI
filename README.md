@@ -2,6 +2,24 @@
 
 Proyecto de VLSI basado en FemtoRV: un procesador RISC-V con programa en Flash SPI, calculadora por UART e interrupciones. Se adapta a una FPGA Cyclone IV EP4CE10E22C8 de la placa RZ301.
 
+## Implementación actual
+
+La referencia del proyecto reúne **FemtoRV32 con CSR e interrupciones**, **SPI compartido entre Flash y RAM** y **UART mejorada con interrupciones RX/TX**. El CPU y los controladores se implementan en la FPGA. Las variantes V3, V4 y V5 cambian el banco de registros y las memorias de datos, como se indica en la tabla inferior.
+
+![Sistema completo: CPU, SPI compartido y UART con interrupciones](docs/imagenes/sistema_final.png)
+
+Este es el diagrama de referencia de la integración. V4 y V5 adaptan las memorias internas según la tabla de versiones.
+
+### UART mejorada
+
+![Periférico UART con interrupciones RX/TX](docs/imagenes/uart_mejorada.png)
+
+- [CPU actual](femtoRV/fpga_23k256/rtl/femtorv32_quark_un_irq.v): `mtvec`, `mstatus`, `mepc`, entrada de interrupción y retorno con `mret`.
+- [UART mejorada](femtoRV/fpga_23k256/rtl/peripheral_uart_rx_tx_irq.v): recepción, transmisión e interrupciones; detectores síncronos de un ciclo.
+- [SPI unificado](femtoRV/fpga_23k256/rtl/UnifiedSPI23K256.v): un bus y dos selecciones de chip.
+
+La portada corresponde a la UART mejorada. La [UART original y los cambios](docs/UART_INTERRUPCIONES.md) se conservan como referencia de su evolución.
+
 ## Qué contiene
 
 La Raspberry Pi Pico envía operaciones como `12+3` o `24*98` por UART a 115200 baudios. Femto calcula y devuelve el resultado. La UART genera interrupciones al recibir un carácter y al terminar de transmitir; una ISR atiende ambas. El programa principal espera las banderas que actualiza esa rutina.

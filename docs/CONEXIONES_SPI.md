@@ -35,3 +35,9 @@ Pico: GP0/TX (pin físico1)→FPGA74; GP1/RX (pin físico2)←FPGA76. La consola
 El programador Flash mantiene la SRAM deseleccionada. El diseño de ejecución configura/prueba SRAM antes de liberar el CPU. El cambio de dueño del bus ocurre con los chips deseleccionados.
 
 Más detalles de la placa y la versión anterior: [CONEXIONES_FPGA.md](CONEXIONES_FPGA.md).
+
+## Diagrama funcional del sistema
+
+![CPU, controlador SPI compartido y UART con interrupciones](imagenes/sistema_final.png)
+
+El diagrama muestra la conexión funcional de referencia. Los pines físicos están en la tabla superior. Las ventanas y memorias internas de V4/V5 se detallan en sus carpetas.
