@@ -1,4 +1,4 @@
-# Auditoría de referencias V3/V4/V5
+# Referencias utilizadas para V3/V4/V5
 
 Revisión: 8 de diciembre de 2026. Las ramas nuevas parten del mismo commit funcional `0fd1554e6b5d7c832c81f12f2c9b65e7e854ad55` de JhonVargasB/VLSI. Los identificadores de commit fijan la revisión, sin depender de cambios posteriores de main.
 
@@ -6,12 +6,8 @@ Revisión: 8 de diciembre de 2026. Las ramas nuevas parten del mismo commit func
 |---|---|---|
 | [dmejiaho/femto_UN_versiones](https://github.com/dmejiaho/femto_UN_versiones) | `de5b20bc2ddd9d9ff4751bb6835547ddc540a01c`, main | Referencia arquitectónica principal: `v3_spi_unico_openram_irq/rtl/`, `v4_memorias_dualport/rtl/`, `v5_memorias_4x2/rtl/`. |
 | [SebastianRodriguez05/femto_UN_Pruebas](https://github.com/SebastianRodriguez05/femto_UN_Pruebas) | `2b4f33a9e01a8fa09b6919e243e1546e44ad582f`, main | Las mismas tres carpetas. Los 29 archivos RTL comparados tienen los mismos SHA de blob que dmejiaho. No constituyen dos implementaciones independientes. |
-| [dvillamor0/femto_UN](https://github.com/dvillamor0/femto_UN) | main `90761b265736f8d5d453cda2a2f1c1697db25343`; rama dvillamor `dd14f724de6dfc903d271fb67aff9e204a52def9`; localizada también feature/latches-en-registros `665f4e9da71c34f241250b788f2593ff75d51d0a` | En dvillamor: `src/femto_regfile_sram.v`, `src/femto_stackram.v`, `src/femto_miniram.v`; banco 1RW+1R y SRAM de 128 B. Sus interfaces admiten máscaras de byte y su mapa/placa ECP5 difieren. No se copian sus pines. |
-| [mperezvar/VLSI](https://github.com/mperezvar/VLSI) | main `94721c4d97fea4ef63e30f3000f9fedf3e221317`; localizada spi-nuevo `1a699fa9828b070f2c3344561a4e84ad5cc94b5f` | `femtoRV/OpenLane/src/femtorv32_quark_un_irq.v`, README y pruebas cocotb/síntesis. El CPU de main coincide byte a byte con el del profesor indicado abajo. El enlace repetido para csuarezas se revisó una sola vez. |
-| [jlvillalobosj/TemasAvanzadosElectronicaDigital](https://github.com/jlvillalobosj/TemasAvanzadosElectronicaDigital) | `e29810dec16ea6f100abdb5e40d022a27f6eaf72`, main | README, `CocoTB/README.md`, `MemoryFlash_RAM/`, `SPI_MemoryFlash/`, `SPI_MemoryRAM/`: documentación de PCB, memorias externas y pruebas. No aporta los bancos V3/V4/V5 que se usan aquí. |
-| [Dylan-Yusseph/Temas_Avanzados_Electronica_Digital_UNAL](https://github.com/Dylan-Yusseph/Temas_Avanzados_Electronica_Digital_UNAL) | `2ff1bc38bbd57d2d31a157ded44c7694d8b013c3`, main | `03_OpenRAM_Pila/rtl/stack_ram.v`, `04_RAM_Variables/rtl/variable_ram.v`, `12_Banco_Registros_OpenRAM/rtl/femtorv32_quark.v`: otra integración SRAM y banco 1RW+1R. Se localizan `sim/test_regfile.py`, `sim/test_irq.py`, `sim/test_soc_unificado.py`. |
 | [cicamargoba/femto_UN](https://github.com/cicamargoba/femto_UN) | `b28ff83f1ba792a73498959afa75af0b4f40dfb5`, main | `src/femtorv32_quark.v`, diseño fabricado y pruebas de referencia. No se modifica el chip original. |
-| [cicamargoba/VLSI](https://github.com/cicamargoba/VLSI) | main `d9c065f82681db04c25e5e15a3b7f012a2134f36`; localizada RAM `431b2f89c8719f827cd4e9d01838cbfd92c5f9d3` | `femtoRV/OpenLane/src/femtorv32_quark_un_irq.v`, banco original y CSR. Su blob `486114d4cd0e8e0d908c3c203438028ed65cbcc6` coincide con mperezvar/main. |
+| [cicamargoba/VLSI](https://github.com/cicamargoba/VLSI) | main `d9c065f82681db04c25e5e15a3b7f012a2134f36`; localizada RAM `431b2f89c8719f827cd4e9d01838cbfd92c5f9d3` | `femtoRV/OpenLane/src/femtorv32_quark_un_irq.v`, banco original y CSR. |
 
 ## RTL que define cada variante
 

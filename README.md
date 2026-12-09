@@ -79,4 +79,5 @@ El sistema parte de los repositorios del profesor [cicamargoba/VLSI](https://git
 
 Para V3, V4 y V5 se partió de las arquitecturas publicadas en [dmejiaho/femto_UN_versiones](https://github.com/dmejiaho/femto_UN_versiones) y [SebastianRodriguez05/femto_UN_Pruebas](https://github.com/SebastianRodriguez05/femto_UN_Pruebas). El RTL de esas variantes coincide entre ambos repositorios. Aquí se adaptaron sus interfaces y latencias a M9K, al reloj de la placa, a la UART con interrupciones y a las memorias SPI externas.
 
-También se consultaron [dvillamor0/femto_UN](https://github.com/dvillamor0/femto_UN), [mperezvar/VLSI](https://github.com/mperezvar/VLSI), [jlvillalobosj/TemasAvanzadosElectronicaDigital](https://github.com/jlvillalobosj/TemasAvanzadosElectronicaDigital) y [Dylan-Yusseph/Temas_Avanzados_Electronica_Digital_UNAL](https://github.com/Dylan-Yusseph/Temas_Avanzados_Electronica_Digital_UNAL). Las rutas y commits utilizados se conservan en [referencias de memoria](docs/REFERENCIAS_MEMORIAS.md). [Créditos y licencias](TERCEROS.md).
+
+Las rutas y commits de las implementaciones de partida se conservan en [referencias de memoria](docs/REFERENCIAS_MEMORIAS.md). [Créditos y licencias](TERCEROS.md).
