@@ -1,0 +1,75 @@
+[*] GTKWave - FemtoRV / Flash / 23K256 / IRQ UART
+[size] 1600 950
+[timestart] 0
+[treeopen] calculator_tb.
+[treeopen] calculator_tb.dut.
+[treeopen] calculator_tb.dut.soc.
+*-23.0 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 290
+[signals_width] 330
+[sst_expanded] 1
+@200
+-RELOJ / RESET / SELECCION DE DISEÑO
+@28
+calculator_tb.dut.clk
+@28
++{reset programador} calculator_tb.programmer.resetn
+@28
++{reset sistema} calculator_tb.dut.resetn
+@28
+calculator_tb.runtime_selected
+@28
+calculator_tb.dut.ram_done
+@28
+calculator_tb.dut.cpu_resetn
+@200
+-SPI COMPARTIDO - PINES
+@28
+[color] 2
++{SCK / FPGA80} calculator_tb.sck
+@28
+[color] 2
++{CS Flash / FPGA83} calculator_tb.cs_n
+@28
+[color] 3
++{CS RAM / FPGA73} calculator_tb.ram_cs_n
+@28
+[color] 2
++{MOSI / FPGA77} calculator_tb.mosi
+@28
+[color] 2
++{MISO / FPGA75} calculator_tb.miso
+@200
+-PROGRAMADOR / FLASH
+@22
+calculator_tb.programmer.loader.state[7:0]
+@22
+calculator_tb.programmer.loader.command[7:0]
+@22
+calculator_tb.programmer.loader.address[23:0]
+@22
+calculator_tb.programmer.loader.block_index[7:0]
+@22
+calculator_tb.programmer.loader.image_data[127:0]
+@22
+calculator_tb.programmer.loader.data[127:0]
+@28
+calculator_tb.programmer.loader.verify_pass
+@28
+calculator_tb.programmer.done
+@28
+calculator_tb.programmer.failed
+@22
+calculator_tb.programmer.error_code[7:0]
+@200
+-MOTOR SPI / CARGADOR
+@22
+calculator_tb.programmer.loader.reader.bit_count[7:0]
+@22
+calculator_tb.programmer.loader.reader.rx_shift[127:0]
+@28
+calculator_tb.programmer.loader.reader.busy
+@28
+calculator_tb.programmer.loader.reader.valid
+[pattern_trace] 1
+[pattern_trace] 0

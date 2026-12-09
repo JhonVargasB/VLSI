@@ -1,20 +1,30 @@
 .DEFAULT_GOAL := ayuda
-.PHONY: ayuda test test_calculadora test_referencia sim sim_referencia fpga firmware test_work sim_work sim_only wave lint
+VARIANTE ?= base
+VERSIONES := base v3 v4 v5
+ifeq ($(filter $(VARIANTE),$(VERSIONES)),)
+$(error VARIANTE debe ser base, v3, v4 o v5)
+endif
+CARPETA := femtoRV/fpga_23k256$(if $(filter base,$(VARIANTE)),,_$(VARIANTE))
+.PHONY: ayuda sim wave programador fpga firmware test sim_anterior test_referencia
 ayuda:
-	@echo 'make sim: prueba la calculadora UART RX/TX, versión principal.'
-	@echo 'make test: calculadora y regresión de referencia.'
-	@echo 'make fpga: compila la calculadora con Quartus.'
-	@echo 'make sim_referencia: simulación anterior con GTKWave.'
-test: test_calculadora test_referencia
-sim test_calculadora:
-	$(MAKE) -C femtoRV/fpga_uart_calculator sim
+	@echo 'make sim VARIANTE=v3: simula y genera ondas GTKWave.'
+	@echo 'make wave VARIANTE=v3: abre la captura organizada.'
+	@echo 'make programador VARIANTE=v3: compila el cargador Flash.'
+	@echo 'make fpga VARIANTE=v3: compila el diseño de ejecución.'
+	@echo 'VARIANTE: base, v3, v4 o v5. Ningún comando programa hardware.'
+sim:
+	$(MAKE) -C $(CARPETA) sim_gtkwave
+wave:
+	$(MAKE) -C $(CARPETA) wave
+programador:
+	$(MAKE) -C $(CARPETA) compile_programmer
 fpga:
-	$(MAKE) -C femtoRV/fpga_uart_calculator compile
+	$(MAKE) -C $(CARPETA) compile_system
 firmware:
-	$(MAKE) -C femtoRV/fpga_uart_calculator firmware
+	$(MAKE) -C $(CARPETA) firmware
+test:
+	$(MAKE) -C $(CARPETA) sim
+sim_anterior:
+	$(MAKE) -C femtoRV/fpga_uart_calculator sim
 test_referencia:
 	$(MAKE) -C femtoRV test
-sim_referencia:
-	$(MAKE) -C femtoRV sim
-test_work sim_work sim_only wave lint:
-	$(MAKE) -C femtoRV $@

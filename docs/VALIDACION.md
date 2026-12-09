@@ -1,3 +1,5 @@
+> Esta página describe la integración anterior. Para las versiones actuales ver [README](../README.md) y [resultados de memorias](RESULTADOS_MEMORIAS.md).
+
 # Validación
 
 Fecha: 7 de diciembre de 2026. Las pruebas se ejecutaron con Icarus Verilog 11 y binutils RISC-V. La tabla histórica corresponde a simulación; la validación física de la versión principal figura al final.

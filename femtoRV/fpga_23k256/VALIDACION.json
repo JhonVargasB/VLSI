@@ -1,0 +1,76 @@
+{
+  "date": "2026-12-09",
+  "base_commit": "0fd1554e6b5d7c832c81f12f2c9b65e7e854ad55",
+  "clock_hz": 22500000,
+  "uart_baud": 115200,
+  "cs_ram_pin": 73,
+  "cs_ram_contact": "P2 pin13",
+  "physical": "New separated SOFs NOT PROGRAMMED. User confirmed standalone SRAM probe PASS before separation.",
+  "tests": {
+    "probe": "PASS: 32768 bytes, two patterns, page/end crossing; 16386 writes and reads",
+    "faults": "PASS: five injected faults detected",
+    "controller": "PASS: divisors1/2/3, all byte masks, 16-bit SRAM / 24-bit Flash, no WREN to RAM",
+    "calculator": "PASS separated tops: programmer writes/verifies Flash, runtime uses same retained image, READ-only Flash assertion; 12 expressions, 67 RX bytes, 295 ISR restores, full 32KiB SRAM initialization",
+    "peak_stack_bytes": 32
+  },
+  "builds": {
+    "sram23k256_probe": {
+      "sof_sha256": "981fa827dbd624e618853f6d19fc7287781852a5031db45e6d64ebe621189171",
+      "minimum_slack_ns": 0.186,
+      "logic_elements": 1028,
+      "registers": 522,
+      "memory_bits": 0
+    },
+    "femto_23k256": {
+      "sof_sha256": "3e535599c8194b905b2e6ea2b6fb16a93c6c471cc55d6c8f713617a353ba5730",
+      "minimum_slack_ns": 0.186,
+      "logic_elements": 4369,
+      "registers": 2087,
+      "memory_bits": 0
+    },
+    "flash_programmer": {
+      "sof_sha256": "7de930b0f40efe6d85275b09398d7e57c15d170bcc9fad11036097ddd29b7555",
+      "minimum_slack_ns": 0.186,
+      "logic_elements": 2297,
+      "registers": 996,
+      "memory_bits": 0
+    }
+  },
+  "sources": {
+    "rtl/BootReporter.v": "60a6a567bef7605be2ea491ba952bf51faefff37b248bd3503ac62d45e5b5016",
+    "rtl/FemtoFlashSoc.v": "28b5dea22cebda689f86005faf8854feca961887296c474c117a851829a621ac",
+    "rtl/FirmwareImage.v": "66bb10e4963edf76fff3da40422d9464f22de76e8dda200d1de82f482e4fd919",
+    "rtl/FlashFirmwareLoader.v": "8fe55704ae6609a5abff8737c242efd033a098d2f6ba7e3535bb5cb8cf3ef1a3",
+    "rtl/SRAM23K256Probe.v": "24de3772390187e49fd7dea00ecdf6392a6d80f1d294cf9b965f3ba14d532f66",
+    "rtl/SRAM23K256Reporter.v": "dbca38abf429a889a58891169f0a107db3051ea3951f62fa4a8137550d1990f5",
+    "rtl/SRAM23K256SPI.v": "68374d672cb36d3021b3f7c0c3edf40e31530238e01ce53a68208423a17d9965",
+    "rtl/UnifiedSPI23K256.v": "d1e8b79bac9d4d59f8051edad6a666da134cc756879c784ae56a8101696616e6",
+    "rtl/femto_23k256_top.v": "e647d8f8b0e9b3e598c938996dc0f31ca44dc595d9ea1db205de875f7919be92",
+    "rtl/femtorv32_quark_un_irq.v": "7a33e4b7fe2a906a66e40ab94c99fc4b71f2b7843647cdc749cbbecc0ec03d8c",
+    "rtl/flash_programmer_top.v": "cf609931bb73b776730d7c10ca0678b8640c0bfe8ff6e21b862205cdbe303dec",
+    "rtl/peripheral_uart_rx_tx_irq.v": "4b4f01b7d584c458abc89f162f1f30bb07784f3722663c1e63f5c839c30ce990",
+    "rtl/shared/Clock22m5.v": "bbcba7ea0f4a2faa1bf2eaeb5ffcdfe94d90373e385487b9cf463f36d5134fbf",
+    "rtl/shared/DataRAM.v": "87e03232c5cebebbec747e61ae51a73acdc02acd895c9d5318064a0f34d0b705",
+    "rtl/shared/FlashTestSPI.v": "df42cff0f02bf802c457f1a2f02251b2eee337c9b08bd921eebff0f44dcaea96",
+    "rtl/shared/MappedDataMemory.v": "d646c17f6d5340b652bcbf8720fd102b67aa92896b19419de6f044d470dbe2d2",
+    "rtl/shared/ResetSynchronizer.v": "60d3315af65043caeb7392e6520d8cecad5a287a66943431be8e8986b49a26d3",
+    "rtl/shared/SevenSegmentDisplay.v": "8c4fedb3578779f6c971abc20c202046ec22054282bc38ad90be23efefd835c7",
+    "rtl/shared/UartActivityLED.v": "7ecfa3116c4e2954e3c3eba470bc249229ec1d0551e7d26567e10ef5b7ececc1",
+    "rtl/shared/uart.v": "8da2933c212375a9bbb3a23078a23ee244a0d52da510e2e57c632fd9157f545d",
+    "rtl/sram23k256_probe_top.v": "9954eb3fe019cba09a968c3dc92d600a0f09f2e510b7289e61d9ceaedffc96b3"
+  },
+  "separation": "Dedicated flash_programmer.sof; runtime femto_23k256.sof contains no loader or firmware image",
+  "waveforms": {
+    "format": "FST",
+    "capture": "build/femto_23k256/sim/calculator.fst",
+    "gtk_views": [
+      "calculadora.gtkw",
+      "programador_flash.gtkw",
+      "prueba_ram.gtkw"
+    ],
+    "signals_verified": 174,
+    "calculator_cases": 12,
+    "result": "PASS",
+    "cpu_start_ps": 184968039190
+  }
+}

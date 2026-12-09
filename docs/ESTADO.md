@@ -1,3 +1,5 @@
+> Esta página describe la integración anterior. Para las versiones actuales ver [README](../README.md) y [resultados de memorias](RESULTADOS_MEMORIAS.md).
+
 # Estado de implementación
 
 Revisión: 7 de diciembre de 2026.

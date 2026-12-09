@@ -1,0 +1,121 @@
+[*] GTKWave - FemtoRV / Flash / 23K256 / IRQ UART
+[size] 1600 950
+[timestart] 8578160000
+[treeopen] calculator_tb.
+[treeopen] calculator_tb.dut.
+[treeopen] calculator_tb.dut.soc.
+*-21.0 8578160000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 290
+[signals_width] 330
+[sst_expanded] 1
+@200
+-RELOJ / RESET / SELECCION DE DISEÑO
+@28
+calculator_tb.dut.clk
+@28
++{reset programador} calculator_tb.programmer.resetn
+@28
++{reset sistema} calculator_tb.dut.resetn
+@28
+calculator_tb.runtime_selected
+@28
+calculator_tb.dut.ram_done
+@28
+calculator_tb.dut.cpu_resetn
+@200
+-SPI COMPARTIDO - PINES
+@28
+[color] 2
++{SCK / FPGA80} calculator_tb.sck
+@28
+[color] 2
++{CS Flash / FPGA83} calculator_tb.cs_n
+@28
+[color] 3
++{CS RAM / FPGA73} calculator_tb.ram_cs_n
+@28
+[color] 2
++{MOSI / FPGA77} calculator_tb.mosi
+@28
+[color] 2
++{MISO / FPGA75} calculator_tb.miso
+@200
+-CONFIGURACION / PRUEBA 23K256
+@22
+calculator_tb.dut.ram_probe.state[7:0]
+@22
+calculator_tb.dut.ram_probe.command[7:0]
+@22
+calculator_tb.dut.ram_probe.address[15:0]
+@22
+calculator_tb.dut.ram_probe.payload[31:0]
+@22
+calculator_tb.dut.ram_probe.data[31:0]
+@28
+calculator_tb.dut.ram_probe.spi_busy
+@28
+calculator_tb.dut.ram_probe.valid
+@28
+calculator_tb.dut.ram_probe.second_pattern
+@28
+calculator_tb.dut.ram_probe.done
+@28
+calculator_tb.dut.ram_probe.failed
+@22
+calculator_tb.dut.ram_probe.error_code[7:0]
+@22
+calculator_tb.ram.mode[7:0]
+@200
+-MOTOR SPI / SRAM
+@28
+calculator_tb.dut.ram_probe.engine.busy
+@28
+calculator_tb.dut.ram_probe.engine.valid
+@22
+calculator_tb.dut.ram_probe.engine.data[31:0]
+@200
+-MAPPED / SPI UNIFICADO
+@22
+calculator_tb.dut.soc.spi_ctrl.state[1:0]
+@22
+calculator_tb.dut.soc.spi_ctrl.bit_cnt[5:0]
+@22
+calculator_tb.dut.soc.spi_ctrl.header_last[5:0]
+@28
+calculator_tb.dut.soc.spi_ctrl.mem_busy
+@28
+calculator_tb.dut.soc.spi_ctrl.is_write
+@28
+calculator_tb.dut.soc.spi_ctrl.rmw_pending
+@22
+calculator_tb.dut.soc.spi_ctrl.write_mask[3:0]
+@22
+calculator_tb.dut.soc.spi_ctrl.ram_address[15:0]
+@22
+calculator_tb.dut.soc.spi_ctrl.shift_out[31:0]
+@22
+calculator_tb.dut.soc.spi_ctrl.shift_in[31:0]
+@22
+calculator_tb.dut.soc.spi_ctrl.mem_rdata[31:0]
+@200
+-BUS CPU / DECODIFICADOR
+@22
++{mem_address} calculator_tb.dut.soc.address[31:0]
+@28
+calculator_tb.dut.soc.cs_flash
+@28
+calculator_tb.dut.soc.cs_ram
+@28
+calculator_tb.dut.soc.cs_uart
+@28
++{mem_rstrb} calculator_tb.dut.soc.rstrb
+@22
++{mem_wmask} calculator_tb.dut.soc.wmask[3:0]
+@22
++{mem_wdata} calculator_tb.dut.soc.wdata[31:0]
+@22
++{mem_rdata} calculator_tb.dut.soc.rdata[31:0]
+@28
++{mem_busy compartido} calculator_tb.dut.soc.flash_busy
+[pattern_trace] 1
+[pattern_trace] 0

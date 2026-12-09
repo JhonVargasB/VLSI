@@ -1,0 +1,7 @@
+{
+  "base": "JhonVargasB/VLSI@0fd1554e6b5d7c832c81f12f2c9b65e7e854ad55/femtoRV/fpga_uart_calculator",
+  "changes": "SRAM autonomous test, shared SPI RAM16/Flash24 controller with RMW masks; external stack/data, CS FPGA73",
+  "device_datasheet": "Microchip DS20002100H",
+  "existing_cpu_uart_pll": "Retained unchanged; no changes to memory V3/V4/V5 branches",
+  "separation": "flash_programmer_top programs/verifies Flash; femto_23k256_top has no loader/image instance and only reads Flash"
+}

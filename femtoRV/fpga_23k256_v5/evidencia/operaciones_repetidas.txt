@@ -1,0 +1,26 @@
+PERF_CALC:  cycles=165161
+CASE PASS:  -> ERR formato
+PERF_CALC: 12+3 cycles=331665
+CASE PASS: 12+3 -> = 15
+PERF_CALC: 24*98 cycles=540747
+CASE PASS: 24*98 -> = 2352
+PERF_CALC: 15*78 cycles=539940
+CASE PASS: 15*78 -> = 1170
+PERF_CALC: 12+3 cycles=331811
+CASE PASS: 12+3 -> = 15
+PERF_CALC: 24*98 cycles=540735
+CASE PASS: 24*98 -> = 2352
+PERF_CALC: 15*78 cycles=539940
+CASE PASS: 15*78 -> = 1170
+PERF_CALC: 12+3 cycles=331811
+CASE PASS: 12+3 -> = 15
+PERF_CALC: 24*98 cycles=540734
+CASE PASS: 24*98 -> = 2352
+PERF_CALC: 15*78 cycles=539941
+CASE PASS: 15*78 -> = 1170
+EXTERNAL_RAM_FRAMES: reads=67 writes=67
+MEMORY_TRAFFIC: stack_rd=1011 stack_wr=1013 var_rd=616 var_wr=610
+PEAK_STACK_BYTES: 64
+ISR_RESTORED: 236
+PERF_TOTAL: cycles=4402485
+PASS: calculator, external Flash and 23K256, RX/TX IRQ, 52 echoed bytes, errors/recovery, display result, stack; SPI_DIV=2

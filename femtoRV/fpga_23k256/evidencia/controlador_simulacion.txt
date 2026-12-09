@@ -1,0 +1,6 @@
+make: Entering directory '/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_23k256'
+/usr/bin/python3 scripts/run_tests.py --target unit
+PASS: shared SPI DIV=1, Flash 24-bit/RAM 16-bit headers, no WREN, all 16 masks, atomic RMW, little endian, capacity alias, immediate busy
+PASS: shared SPI DIV=2, Flash 24-bit/RAM 16-bit headers, no WREN, all 16 masks, atomic RMW, little endian, capacity alias, immediate busy
+PASS: shared SPI DIV=3, Flash 24-bit/RAM 16-bit headers, no WREN, all 16 masks, atomic RMW, little endian, capacity alias, immediate busy
+make: Leaving directory '/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_23k256'

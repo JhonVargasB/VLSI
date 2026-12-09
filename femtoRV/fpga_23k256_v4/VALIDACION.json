@@ -1,0 +1,26 @@
+{
+  "flash_programmer_v4": {
+    "logic_elements": 2302,
+    "registers": 996,
+    "M9K": 0,
+    "minimum_slack_ns": 0.186,
+    "sof_sha256": "8ada3ac40eabe68538e2e6333c74b86128aa1458e9df6d940c84d9c9e239d7eb"
+  },
+  "femto_23k256_v4": {
+    "logic_elements": 3027,
+    "registers": 1258,
+    "M9K": 4,
+    "minimum_slack_ns": 0.186,
+    "sof_sha256": "6a1fa091b6ff5b868bdbb62c0cac67324b2beaa3c67d036ab40f9c04f234ffdf"
+  },
+  "simulation": {
+    "cases": 12,
+    "result": "PASS",
+    "operand_cycles": 512,
+    "calc_cycles": 4428308,
+    "isr_restored": 295
+  },
+  "physical": "NOT PROGRAMMED",
+  "origin_commit": "19c063dc4343cc279ce06b0f8e3d751dcb936b67",
+  "external_ram_window": "0002xxxx"
+}

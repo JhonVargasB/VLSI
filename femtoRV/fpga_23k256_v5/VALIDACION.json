@@ -1,0 +1,39 @@
+{
+  "flash_programmer_v5": {
+    "logic_elements": 2302,
+    "registers": 996,
+    "M9K": 0,
+    "minimum_slack_ns": 0.186,
+    "sof_sha256": "935682385e85fef2e4d43d866ddb2d5311c7ef2067fa45d63e38d90d5de0486d"
+  },
+  "femto_23k256_v5": {
+    "logic_elements": 4242,
+    "registers": 2346,
+    "M9K": 1,
+    "minimum_slack_ns": 0.186,
+    "sof_sha256": "f911b223b29b064d3d00ea1f97eee760331bbf056c987f525bcf743af21be574"
+  },
+  "simulation": {
+    "cases": 12,
+    "result": "PASS",
+    "operand_cycles": 640,
+    "calc_cycles": 4444861,
+    "isr_restored": 295
+  },
+  "physical": "NOT PROGRAMMED",
+  "origin_commit": "d48ba54b4373f8cfdf119d85e980542935044e24",
+  "external_ram_window": "0002xxxx",
+  "repeated_operations": {
+    "result": "PASS simulation only",
+    "sequence": [
+      "blank line synchronization",
+      "12+3=15",
+      "24*98=2352",
+      "15*78=1170"
+    ],
+    "repetitions": 3,
+    "RX_bytes": 52,
+    "ISR_restores": 236,
+    "physical_fault": "Reported by user; NOT reproduced in behavioral simulation. Cause not confirmed."
+  }
+}

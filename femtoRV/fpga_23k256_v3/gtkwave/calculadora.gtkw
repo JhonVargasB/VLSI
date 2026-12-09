@@ -1,0 +1,255 @@
+[*] GTKWave - FemtoRV / Flash / 23K256 / IRQ UART
+[size] 1600 950
+[timestart] 16685655314
+[treeopen] calculator_tb.
+[treeopen] calculator_tb.dut.
+[treeopen] calculator_tb.dut.soc.
+*-18.0 16690655314 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 290
+[signals_width] 330
+[sst_expanded] 1
+@200
+-RELOJ / RESET / SELECCION DE DISEÑO
+@28
+calculator_tb.dut.clk
+@28
++{reset programador} calculator_tb.programmer.resetn
+@28
++{reset sistema} calculator_tb.dut.resetn
+@28
+calculator_tb.runtime_selected
+@28
+calculator_tb.dut.ram_done
+@28
+calculator_tb.dut.cpu_resetn
+@200
+-CPU
+@22
+calculator_tb.dut.soc.CPU.PC[23:0]
+@22
+calculator_tb.dut.soc.CPU.state[5:0]
+@22
++{instr[31:2] (sin bits 1:0)} calculator_tb.dut.soc.CPU.instr[31:2]
+@22
+calculator_tb.dut.soc.CPU.rs1[31:0]
+@22
+calculator_tb.dut.soc.CPU.rs2[31:0]
+@28
+calculator_tb.dut.soc.CPU.writeBack
+@22
+calculator_tb.dut.soc.CPU.rdId[4:0]
+@22
+calculator_tb.dut.soc.CPU.writeBackData[31:0]
+@200
+-REGISTROS DE TRABAJO
+@22
+@22
++{ra / x1} calculator_tb.dut.soc.CPU.observe_ra[31:0]
+@22
++{sp / x2} calculator_tb.dut.soc.CPU.observe_sp[31:0]
+@22
++{t0 / x5} calculator_tb.dut.soc.CPU.observe_t0[31:0]
+@22
++{t1 / x6} calculator_tb.dut.soc.CPU.observe_t1[31:0]
+@22
++{t2 / x7} calculator_tb.dut.soc.CPU.observe_t2[31:0]
+@22
++{s0 / x8} calculator_tb.dut.soc.CPU.observe_s0[31:0]
+@22
++{s1 / resultado / x9} calculator_tb.dut.soc.CPU.observe_s1[31:0]
+@22
++{a0 / x10} calculator_tb.dut.soc.CPU.observe_a0[31:0]
+@22
++{s2 / contador IRQ / x18} calculator_tb.dut.soc.CPU.observe_s2[31:0]
+@22
++{s4 / estado calculadora / x20} calculator_tb.dut.soc.CPU.observe_s4[31:0]
+@22
+@22
+@22
+@22
+@820
++{a0 / ASCII} calculator_tb.dut.soc.a0[31:0]
+@200
+-BUS CPU / DECODIFICADOR
+@22
++{mem_address} calculator_tb.dut.soc.address[31:0]
+@28
+calculator_tb.dut.soc.cs_flash
+@28
+calculator_tb.dut.soc.cs_ram
+@28
+calculator_tb.dut.soc.cs_uart
+@28
++{mem_rstrb} calculator_tb.dut.soc.rstrb
+@22
++{mem_wmask} calculator_tb.dut.soc.wmask[3:0]
+@22
++{mem_wdata} calculator_tb.dut.soc.wdata[31:0]
+@22
++{mem_rdata} calculator_tb.dut.soc.rdata[31:0]
+@28
++{mem_busy compartido} calculator_tb.dut.soc.flash_busy
+@200
+-INTERRUPCIONES / CSR
+@28
+calculator_tb.dut.soc.per_uart.irq_rx
+@28
+calculator_tb.dut.soc.per_uart.irq_tx
+@28
+calculator_tb.dut.soc.uart_irq
+@28
+calculator_tb.dut.soc.external_pulse
+@28
+calculator_tb.dut.soc.CPU.interrupt_request
+@28
+calculator_tb.dut.soc.CPU.interrupt_request_sticky
+@28
++{mstatus / MIE} calculator_tb.dut.soc.CPU.mstatus
+@28
+calculator_tb.dut.soc.CPU.interrupt_accepted
+@28
+calculator_tb.dut.soc.CPU.mcause
+@28
+calculator_tb.dut.soc.CPU.interrupt_return
+@22
+calculator_tb.dut.soc.CPU.mtvec[23:0]
+@22
+calculator_tb.dut.soc.CPU.mepc[23:0]
+@200
+-MAPPED / UART
+@28
++{Pico TX -> FPGA RX} calculator_tb.rx
+@28
++{FPGA TX -> Pico RX} calculator_tb.tx
+@22
+calculator_tb.dut.soc.per_uart.addr[4:0]
+@28
+calculator_tb.dut.soc.per_uart.cs
+@28
+calculator_tb.dut.soc.per_uart.wr
+@22
+calculator_tb.dut.soc.per_uart.d_in[7:0]
+@22
+calculator_tb.dut.soc.per_uart.d_out[31:0]
+@820
++{RX dato ASCII} calculator_tb.dut.soc.per_uart.rx_data[7:0]
+@820
++{TX dato ASCII} calculator_tb.dut.soc.per_uart.d_in_uart[7:0]
+@22
+calculator_tb.dut.soc.per_uart.uart_ctrl[7:0]
+@28
+calculator_tb.dut.soc.per_uart.tx_start
+@28
+calculator_tb.dut.soc.per_uart.tx_busy
+@28
+calculator_tb.dut.soc.per_uart.rx_avail
+@28
+calculator_tb.dut.soc.per_uart.rx_error
+@200
+-SPI COMPARTIDO - PINES
+@28
+[color] 2
++{SCK / FPGA80} calculator_tb.sck
+@28
+[color] 2
++{CS Flash / FPGA83} calculator_tb.cs_n
+@28
+[color] 3
++{CS RAM / FPGA73} calculator_tb.ram_cs_n
+@28
+[color] 2
++{MOSI / FPGA77} calculator_tb.mosi
+@28
+[color] 2
++{MISO / FPGA75} calculator_tb.miso
+@200
+-MAPPED / SPI UNIFICADO
+@22
+calculator_tb.dut.soc.spi_ctrl.state[1:0]
+@22
+calculator_tb.dut.soc.spi_ctrl.bit_cnt[5:0]
+@22
+calculator_tb.dut.soc.spi_ctrl.header_last[5:0]
+@28
+calculator_tb.dut.soc.spi_ctrl.mem_busy
+@28
+calculator_tb.dut.soc.spi_ctrl.is_write
+@28
+calculator_tb.dut.soc.spi_ctrl.rmw_pending
+@22
+calculator_tb.dut.soc.spi_ctrl.write_mask[3:0]
+@22
+calculator_tb.dut.soc.spi_ctrl.ram_address[15:0]
+@22
+calculator_tb.dut.soc.spi_ctrl.shift_out[31:0]
+@22
+calculator_tb.dut.soc.spi_ctrl.shift_in[31:0]
+@22
+calculator_tb.dut.soc.spi_ctrl.mem_rdata[31:0]
+@200
+-CONFIGURACION / PRUEBA 23K256
+@22
+calculator_tb.dut.ram_probe.state[7:0]
+@22
+calculator_tb.dut.ram_probe.command[7:0]
+@22
+calculator_tb.dut.ram_probe.address[15:0]
+@22
+calculator_tb.dut.ram_probe.payload[31:0]
+@22
+calculator_tb.dut.ram_probe.data[31:0]
+@28
+calculator_tb.dut.ram_probe.spi_busy
+@28
+calculator_tb.dut.ram_probe.valid
+@28
+calculator_tb.dut.ram_probe.second_pattern
+@28
+calculator_tb.dut.ram_probe.done
+@28
+calculator_tb.dut.ram_probe.failed
+@22
+calculator_tb.dut.ram_probe.error_code[7:0]
+@22
+calculator_tb.ram.mode[7:0]
+@200
+-PROGRAMADOR / FLASH
+@22
+calculator_tb.programmer.loader.state[7:0]
+@22
+calculator_tb.programmer.loader.command[7:0]
+@22
+calculator_tb.programmer.loader.address[23:0]
+@22
+calculator_tb.programmer.loader.block_index[7:0]
+@22
+calculator_tb.programmer.loader.image_data[127:0]
+@22
+calculator_tb.programmer.loader.data[127:0]
+@28
+calculator_tb.programmer.loader.verify_pass
+@28
+calculator_tb.programmer.done
+@28
+calculator_tb.programmer.failed
+@22
+calculator_tb.programmer.error_code[7:0]
+
+@200
+-BANCO SINCRONO / M9K
+@28
+calculator_tb.dut.soc.CPU.bank.en
+@28
+calculator_tb.dut.soc.CPU.bank.we
+@22
+calculator_tb.dut.soc.CPU.bank.addr[4:0]
+@22
+calculator_tb.dut.soc.CPU.bank.din[31:0]
+@22
+calculator_tb.dut.soc.CPU.bank.dout[31:0]
+@28
+calculator_tb.dut.soc.CPU.rf_read1
+@28
+calculator_tb.dut.soc.CPU.rf_read2
+[pattern_trace] 1
+[pattern_trace] 0
