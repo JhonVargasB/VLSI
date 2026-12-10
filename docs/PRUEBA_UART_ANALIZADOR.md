@@ -1,6 +1,6 @@
 # Prueba física: calculadora y UART
 
-9 de diciembre de 2026. Capturas de PulseView y de la consola MicroPython de la Pico durante la prueba de la calculadora en FPGA. La UART se decodifica a 115200 baudios, 8N1 y en ASCII.
+Capturas de PulseView y de la consola MicroPython de la Pico durante la prueba de la calculadora en FPGA. La UART se decodifica a 115200 baudios, 8N1 y en ASCII.
 
 ## Operación y eco
 

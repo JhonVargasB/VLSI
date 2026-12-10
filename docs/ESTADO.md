@@ -2,8 +2,6 @@
 
 # Estado de implementación
 
-Revisión: 7 de diciembre de 2026.
-
 Los commits de origen y los hashes se registran en `docs/ORIGENES.json`, `docs/INTEGRACION_ORIGEN.json` y en los manifiestos de cada variante. Las ramas conservan las diferencias de RTL, integración y firmware entre versiones.
 
 ## Interrupciones

@@ -1,6 +1,6 @@
 # Referencias utilizadas para V3/V4/V5
 
-Revisión: 8 de diciembre de 2026. Las ramas nuevas parten del mismo commit funcional `0fd1554e6b5d7c832c81f12f2c9b65e7e854ad55` de JhonVargasB/VLSI. Los identificadores de commit fijan la revisión, sin depender de cambios posteriores de main.
+Las ramas nuevas parten del mismo commit funcional `0fd1554e6b5d7c832c81f12f2c9b65e7e854ad55` de JhonVargasB/VLSI. Los identificadores de commit fijan la revisión, sin depender de cambios posteriores de main.
 
 | Repositorio | Commit / rama revisada | Rutas y uso |
 |---|---|---|
