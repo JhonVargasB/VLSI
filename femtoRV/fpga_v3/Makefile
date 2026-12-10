@@ -52,3 +52,8 @@ sim_ram_asm:
 .PHONY: sim_init
 sim_init:
 	/usr/bin/python3 scripts/test_init.py
+
+.PHONY: wave_operandos
+wave_operandos:
+	python3 scripts/run_units.py
+	gtkwave ../build/fpga_v3/unit/operands.vcd gtkwave/operandos.gtkw

@@ -10,7 +10,7 @@ def one(pattern,text):
  return m.group(1)
 for v in ['base','v3','v4','v5']:
  name='fpga_'+v;b=r/'femtoRV/build'/name;q=b/'quartus/output_files';src=r/'femtoRV'/name
- fit=(q/(name+'.fit.summary')).read_text();sta=(q/(name+'.sta.summary')).read_text();rpt=(q/(name+'.fit.rpt')).read_text();sim=(b/'sim/calculator.log').read_text();cpu=(b/'unit/cpu.log').read_text()
+ fit=(q/(name+'.fit.summary')).read_text();sta=(q/(name+'.sta.summary')).read_text();rpt=(q/(name+'.fit.rpt')).read_text(encoding='latin-1');sim=(b/'sim/calculator.log').read_text();cpu=(b/'unit/cpu.log').read_text()
  if 'PASS: calculator'not in sim or 'PASS:'not in cpu or 'Successful'not in fit:raise SystemExit('Resultados incompletos: '+v)
  row={'version':v,'clock_hz':22500000,'operand_cycles':int(one(r'PERF_OPERANDS: cycles=(\d+)',cpu)),'instructions':128,'application_cycles':int(one(r'PERF_TOTAL: cycles=(\d+)',sim)),'logic_elements':int(one(r'Total logic elements\s*:\s*([\d,]+)',fit).replace(',','')),'registers':int(one(r'Total registers\s*:\s*(\d+)',fit)),'m9k':int(one(r';\s*M9Ks\s*;\s*(\d+)\s*/',rpt)),'min_slack_ns':min(map(float,re.findall(r'Slack\s*:\s*(-?[\d.]+)',sta))),'peak_stack_bytes':int(one(r'PEAK_STACK_BYTES: (\d+)',sim)),'sources':{'simulation':str((b/'sim/calculator.log').relative_to(r)),'operands':str((b/'unit/cpu.log').relative_to(r)),'fitter':str((q/(name+'.fit.rpt')).relative_to(r)),'timing':str((q/(name+'.sta.summary')).relative_to(r))},'rtl_sha256':{str(p.relative_to(src)):hashlib.sha256(p.read_bytes()).hexdigest()for p in sorted((src/'rtl').rglob('*.v'))}}
  row['operand_cpi']=row['operand_cycles']/128;row['application_ms']=round(row['application_cycles']/22500,6)
@@ -70,7 +70,7 @@ El slack mínimo es el menor de las comprobaciones de TimeQuest y no es una esti
 
 ## Polling frente a IRQ
 
-El benchmark usa una trama H y la misma suma 528, con memoria ideal y reloj común. Antes se transmite el saludo fuera del intervalo medido. Los ciclos de espera incluyen el recorrido de instrucciones de espera fuera de la ISR. Ambas variantes pueden seguir esperando después del trabajo útil: no se presenta IRQ como CPU totalmente libre de esperas.
+El benchmark usa una trama H y la misma suma 528, con memoria ideal y reloj común. Se iguala el número de instrucciones previo al intervalo y se comprueba la misma fase UART entre los dos modos. Antes se transmite el saludo fuera del intervalo medido. Los ciclos de espera incluyen el recorrido de instrucciones de espera fuera de la ISR. Ambas variantes pueden seguir esperando después del trabajo útil: no se presenta IRQ como CPU totalmente libre de esperas.
 
 | CPU | Modo | Ciclos | Espera | Útiles durante TX | Latencia IRQ | Entrada ISR | Salida ISR | Trama (ciclos) |
 |---|---|---:|---:|---:|---:|---:|---:|---:|

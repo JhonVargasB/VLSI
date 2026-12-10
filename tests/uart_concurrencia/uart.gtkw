@@ -1,0 +1,46 @@
+[size] 1500 900
+[timestart] 1000000000
+@200
+-CPU / CSR
+@22
+bench_tb.cpu.PC[23:0]
+@22
+bench_tb.cpu.state
+@22
+bench_tb.cpu.rs1[31:0]
+@22
+bench_tb.cpu.rs2[31:0]
+@22
+bench_tb.cpu.writeBack
+@22
+bench_tb.cpu.writeBackData[31:0]
+@22
+bench_tb.cpu.mstatus
+@22
+bench_tb.cpu.mcause
+@22
+bench_tb.cpu.mepc[23:0]
+@200
+-UART / IRQ
+@22
+bench_tb.tx
+@22
+bench_tb.uart.tx_busy
+@22
+bench_tb.irq
+@22
+bench_tb.cpu.interrupt_accepted
+@200
+-TRABAJO / ESPERA
+@22
+bench_tb.active
+@22
+bench_tb.useful
+@22
+bench_tb.useful_busy
+@22
+bench_tb.wait_cycles
+@22
+bench_tb.cycles
+@22
+bench_tb.cpu.debug_s1[31:0]

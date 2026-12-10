@@ -19,7 +19,7 @@ run(['riscv64-unknown-elf-objcopy','-O','verilog',b/'bench.elf',b/'operand_bench
 syms={line.split()[2]:int(line.split()[0],16) for line in subprocess.check_output(['riscv64-unknown-elf-nm',str(b/'bench.elf')],text=True).splitlines() if len(line.split())==3}
 rtl=[v/'rtl/femtorv32_quark_un_irq.v']+([] if name=='base' else [v/'rtl/RegisterFiles.v',v/'rtl/M9KMacros.v'])
 run([iverilog,'-g2012',*extra,'-s','cpu_tb',f'-Pcpu_tb.START={syms["bench_start"]}',f'-Pcpu_tb.FINISH={syms["bench_end"]}','-o',b/'cpu.vvp',*rtl,v/'sim/cpu_tb.v'])
-output=subprocess.check_output([vvp,str(b/'cpu.vvp')],cwd=b,text=True)
+output=subprocess.check_output([vvp,str(b/'cpu.vvp'),'+waves'],cwd=b,text=True)
 (b/('cpu_vendor.log' if vendor else 'cpu.log')).write_text(output);print(output.strip(),flush=True)
 if name in ['v4','v5']:
  run([iverilog,'-g2012',*extra,'-s','memory_tb',f'-Pmemory_tb.V5={1 if name=="v5" else 0}','-o',b/'memory.vvp',v/'rtl/SmallDataMemories.v',v/'rtl/M9KMacros.v',v/'sim/memory_tb.v'])

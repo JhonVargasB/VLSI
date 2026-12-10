@@ -35,6 +35,8 @@ settle:
  li s4,0
 .if IRQ_MODE == 0
  csrci mstatus,8
+.else
+ nop # Igual número de instrucciones antes de medir; misma fase UART.
 .endif
 bench_start:
  li t0,72

@@ -39,6 +39,7 @@ module cpu_tb;
   end
  end
  initial begin
+  if($test$plusargs("waves"))begin $dumpfile("operands.vcd");$dumpvars(0,cpu_tb);end
   for(i=0;i<64;i=i+1)data[i]=0;
   $readmemh("operand_bench.hex",code);
   repeat(5)@(negedge clk);resetn=1;

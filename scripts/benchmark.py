@@ -22,5 +22,8 @@ for variant in ['base','v3','v4','v5']:
   if 'PASS:'not in out:raise SystemExit('Benchmark sin PASS')
   values={k:int(x)for k,x in re.findall(r'(\w+)=(\d+)',next(l for l in out.splitlines()if l.startswith('METRICS:')))}
   results[variant]['irq' if mode else 'polling']=values
+for variant,modes in results.items():
+ if modes['polling']['busy_cycles']!=modes['irq']['busy_cycles'] or modes['polling']['wire_cycles']!=modes['irq']['wire_cycles']:
+  raise SystemExit('FAIL: distinta fase o duración UART en '+variant)
 b=r/'build/benchmark';(b/'uart.json').write_text(json.dumps(results,indent=2)+'\n')
 print('PASS: benchmarks de cuatro arquitecturas, dos modos UART')

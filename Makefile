@@ -6,7 +6,7 @@ $(error VARIANTE debe ser base, v3, v4 o v5)
 endif
 CARPETA := femtoRV/fpga_$(VARIANTE)
 PYTHON ?= python3
-.PHONY: help ayuda setup test test-all sim wave benchmark results firmware programador fpga clean test_referencia
+.PHONY: check-docs help ayuda setup test test-all sim wave benchmark results firmware programador fpga clean test_referencia
 help ayuda:
 	@echo 'Simulación: make setup; make test VARIANTE=base|v3|v4|v5; make test-all'
 	@echo 'Ondas: make sim VARIANTE=v3; make wave VARIANTE=v3'
@@ -38,3 +38,6 @@ test_referencia:
 	$(MAKE) -C femtoRV test
 clean:
 	$(PYTHON) scripts/clean.py
+
+check-docs:
+	$(PYTHON) scripts/check_links.py

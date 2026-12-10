@@ -52,3 +52,8 @@ sim_pico:
 	/usr/bin/python3 scripts/test_pico_sequence.py
 test_pico_client:
 	/usr/bin/python3 sim/test_pico_client.py
+
+.PHONY: wave_operandos
+wave_operandos:
+	python3 scripts/run_units.py
+	gtkwave ../build/fpga_base/unit/operands.vcd gtkwave/operandos.gtkw

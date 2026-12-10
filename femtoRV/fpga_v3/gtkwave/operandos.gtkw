@@ -1,0 +1,20 @@
+[size] 1400 850
+[timestart] 0
+@200
+-CPU / OPERANDOS / WRITEBACK
+@22
+cpu_tb.cpu.PC[23:0]
+@22
+cpu_tb.cpu.state[5:0]
+@22
+cpu_tb.cpu.rs1[31:0]
+@22
+cpu_tb.cpu.rs2[31:0]
+@22
+cpu_tb.cpu.rdId[4:0]
+@22
+cpu_tb.cpu.writeBack
+@22
+cpu_tb.cpu.writeBackData[31:0]
+@22
+cpu_tb.cpu.instr[31:2]
