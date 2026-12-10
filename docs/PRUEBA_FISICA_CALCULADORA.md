@@ -33,3 +33,7 @@ Se confirma el enlace físico bidireccional y la ejecución continuada de suma, 
 La simulación integrada comprueba además resta negativa, división por cero, formato incorrecto, límites de operandos, recuperación después de errores, 67 caracteres RX, pila y resultados para display. La consola física suministrada no documenta esos casos adicionales.
 
 Quartus compiló para EP4CE10E22C8 con margen mínimo de 0,174 ns; la configuración JTAG terminó correctamente, checksum 00422DB8. El [manifiesto](../femtoRV/fpga_uart_calculator/VALIDACION.json), [log de simulación](../femtoRV/fpga_uart_calculator/evidencia/simulacion.txt) y [resumen de tiempos](../femtoRV/fpga_uart_calculator/evidencia/quartus_timing.txt) permiten distinguir cada comprobación.
+
+## Sesión posterior
+
+Ver las [capturas del analizador y las doce operaciones consecutivas del 9 de diciembre](PRUEBA_UART_ANALIZADOR.md). Esta página conserva la prueba inicial del 7 de diciembre.

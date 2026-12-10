@@ -79,7 +79,9 @@ Banco de un puerto: rs1 y rs2 se leen en ciclos sucesivos. Pila y variables usan
 
 El banco lee los dos operandos en paralelo. Pila y variables usan memorias internas independientes.
 
-La prueba física confirmó la SRAM externa completa y una operación de la calculadora base con esa RAM. V3/V4/V5 tienen validación de simulación y compilación; no se presentan como comprobadas en placa. La prueba de V5 se intentó sin cargar antes su firmware y debe repetirse con el programador correcto.
+## Prueba física UART
+
+Las [cuatro capturas de la sesión actual](docs/PRUEBA_UART_ANALIZADOR.md) muestran el envío, el eco, `98*98=9604` y doce operaciones consecutivas correctas en la consola de la Pico. También se comprobó previamente la capacidad completa de la SRAM externa. Las simulaciones y los informes de Quartus documentan por separado las variantes V3/V4/V5.
 
 ## Conexiones y archivos
 

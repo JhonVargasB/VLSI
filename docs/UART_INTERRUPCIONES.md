@@ -51,3 +51,7 @@ Detecta `anterior & ~actual`. Se utiliza para avisar que terminó la transmisió
 ![Sistema completo e interrupciones UART/externa](imagenes/sistema_final.png)
 
 `irq_rx | irq_tx` forma la petición de la UART. Se combina mediante OR con el pulso de la interrupción externa y llega a `interrupt_request`. El CPU guarda la petición pendiente y la atiende en EXECUTE si `mstatus` habilita interrupciones y no está dentro de otra ISR.
+
+## Capturas en placa
+
+[Operación, eco, resultado y consola](PRUEBA_UART_ANALIZADOR.md): cuatro capturas de la comunicación real entre FPGA y Pico.
