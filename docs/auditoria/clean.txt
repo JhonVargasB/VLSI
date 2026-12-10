@@ -1,0 +1,5 @@
+make: Entering directory '<copia-final>'
+python3 scripts/clean.py
+Eliminado: build
+Eliminado: femtoRV/build
+make: Leaving directory '<copia-final>'

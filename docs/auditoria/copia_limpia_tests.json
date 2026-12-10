@@ -1,5 +1,5 @@
 {
-  "source_commit": "20488b94a420840d0bb21bc062cf7c3d3588c202",
+  "source_commit": "7ce3fbf2ae87137a0ec2654491966488ea5ef7c7",
   "method": "git archive, sin artefactos previos",
   "command": "make test-all",
   "result": "PASS",
@@ -166,5 +166,7 @@
       "seconds": 7.11,
       "log": "build/verification/uart_polling_irq.log"
     }
-  ]
+  ],
+  "local_source_commit": "20488b94a420840d0bb21bc062cf7c3d3588c202",
+  "source_tree": "a654581050747d2ab97ce6d731b674b393ae05ff"
 }

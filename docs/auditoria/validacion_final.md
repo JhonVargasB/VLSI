@@ -15,11 +15,15 @@ No se cambió la arquitectura del CPU para reorganizarla. Los cambios funcionale
 
 Los resultados de simulación, timing y utilización se encuentran en [resultados](../resultados.md) y sus archivos JSON. Los cuatro diseños de ejecución y sus cuatro programadores se compilaron en Quartus 25.1std. No se programó la placa.
 
-La exportación limpia del commit local `20488b94a420840d0bb21bc062cf7c3d3588c202` completó `make test-all`: **27 grupos, todos PASS**, sin Quartus ni hardware. [Índice JSON](copia_limpia_tests.json) y [salida del comando](copia_limpia.txt).
+La exportación limpia del árbol `a654581050747d2ab97ce6d731b674b393ae05ff` (commit publicado `7ce3fbf2ae87137a0ec2654491966488ea5ef7c7`; commit local de prueba `20488b94a420840d0bb21bc062cf7c3d3588c202`) completó `make test-all`: **27 grupos, todos PASS**, sin Quartus ni hardware. [Índice JSON](copia_limpia_tests.json) y [salida del comando](copia_limpia.txt).
 
 Se verificó que el RTL y firmware finales son idénticos a esa copia: [equivalencia](equivalencia_copia_limpia.json). Los ciclos de las cuatro aplicaciones coinciden exactamente. Posteriormente se añadieron vistas aisladas y se alineó la fase UART en el microbenchmark; ese benchmark se volvió a ejecutar para las cuatro versiones.
 
 Las 26 combinaciones de vista/captura activas pasaron la comprobación de nombres: [ondas](ondas.txt). Yosys revisó la jerarquía genérica y reportó cero problemas: [lint](yosys.txt). Los ocho SOF y sus informes se generaron localmente; [compilaciones](compilacion.txt). Los enlaces locales e imágenes se verifican con `make check-docs`.
+
+Una segunda exportación limpia del árbol documentado volvió a ejecutar `make help setup benchmark sim VARIANTE=v4` y `make check-docs firmware VARIANTE=v4`: PASS. El benchmark final de las cuatro versiones coincide exactamente con los datos publicados; la simulación V4 generó y verificó las cuatro vistas. [Registro de la exportación final](exportacion_final.txt).
+
+Los 16 diagramas, fotos y capturas originales conservan sus hashes de blob; sólo cambiaron de carpeta. Las cinco gráficas nuevas se obtienen de las métricas actuales.
 
 Las capturas grandes y SOF quedan generados localmente.
 

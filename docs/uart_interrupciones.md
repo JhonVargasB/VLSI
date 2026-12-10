@@ -42,7 +42,7 @@ Las señales relevantes son `integration_tb.s0_x8` (iteración), `integration_tb
 
 La ejecución regenerada verifica 32 sumas parciales: una durante la transmisión de H y 29 después del retorno de una IRQ. El resultado final es 528.
 
-Esta demostración usa el banco genérico y su divisor UART histórico. Sus tiempos absolutos no se equiparan con el reloj FPGA de 22,5 MHz.
+Esta demostración conserva el testbench genérico histórico: reloj de 100 MHz y divisor UART parametrizado para 27 MHz (208 ciclos de simulación por bit). Se verifica el protocolo y la superposición del trabajo, sin usar sus tiempos absolutos como una medida de 115200 baudios en FPGA. El benchmark siguiente usa el reloj y divisor fraccional de la implementación física.
 
 ## Comparación controlada con polling
 
