@@ -46,7 +46,7 @@ module calculator_tb;
  reg stack_initialized=0;
  always @(posedge dut.clk)begin
  if(!dut.cpu_resetn)stack_initialized<=0;
- else if(dut.soc.sp!=0)stack_initialized<=1;
+ else if(dut.soc.sp==32'd65600)stack_initialized<=1;
  end
  always @(posedge dut.clk)begin
   if(!dut.cpu_resetn)begin
@@ -82,7 +82,7 @@ module calculator_tb;
  always @(posedge dut.clk)begin
   if(programmer.resetn && programmer.failed)$fatal(1,"Loader failed %h",programmer.error_code);
   if(dut.cpu_resetn)begin
-   if(dut.soc.sp!=0 && 65600-dut.soc.sp>peak_stack_bytes)peak_stack_bytes=65600-dut.soc.sp;
+   if(stack_initialized && 65600-dut.soc.sp>peak_stack_bytes)peak_stack_bytes=65600-dut.soc.sp;
    if(dut.soc.per_uart.irq_rx)rx_irqs=rx_irqs+1;
    if(dut.soc.per_uart.irq_tx)tx_irqs=tx_irqs+1;
    if(dut.soc.sp<32'h10000 || dut.soc.sp>32'h10040)
@@ -162,6 +162,20 @@ module calculator_tb;
   calculate("0+0","= 0",0,0);
   calculate(" 12 + 3 ","= 15",15,0);
   calculate("1+1","= 2",2,0);
+  wait(dut.soc.CPU.mcause==0);#(BIT_NS*3);
+  begin : external_irq_test
+   integer before_count,before_restore;
+   before_count=dut.irq_count;before_restore=restored_irqs;
+   switches[3]=0;
+   wait(dut.irq_count>before_count);wait(restored_irqs>before_restore);
+   #(BIT_NS*4);
+   if(dut.irq_count!=before_count+1)$fatal(1,"Held external IRQ retriggered");
+   switches[3]=1;#(BIT_NS*3);
+   before_count=dut.irq_count;before_restore=restored_irqs;switches[3]=0;
+   wait(dut.irq_count>before_count);wait(restored_irqs>before_restore);
+   switches[3]=1;#(BIT_NS*3);
+   $display("PASS: external IRQ held/rearm, ISR restore and MRET");
+  end
   if(rx_irqs!=sent)$fatal(1,"RX IRQ total %0d expected %0d",rx_irqs,sent);
   if(tx_irqs<100 || dut.irq_count<rx_irqs+tx_irqs-2)$fatal(1,"TX/CPU IRQ accounting");
   if(flash.erase_count!=1 || flash.program_count!=BLOCKS || flash.cpu_reads<100)

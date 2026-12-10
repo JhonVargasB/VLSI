@@ -1,30 +1,40 @@
-.DEFAULT_GOAL := ayuda
+.DEFAULT_GOAL := help
 VARIANTE ?= base
 VERSIONES := base v3 v4 v5
 ifeq ($(filter $(VARIANTE),$(VERSIONES)),)
 $(error VARIANTE debe ser base, v3, v4 o v5)
 endif
-CARPETA := femtoRV/fpga_base$(if $(filter base,$(VARIANTE)),,_$(VARIANTE))
-.PHONY: ayuda sim wave programador fpga firmware test sim_anterior test_referencia
-ayuda:
-	@echo 'make sim VARIANTE=v3: simula y genera ondas GTKWave.'
-	@echo 'make wave VARIANTE=v3: abre la captura organizada.'
-	@echo 'make programador VARIANTE=v3: compila el cargador Flash.'
-	@echo 'make fpga VARIANTE=v3: compila el diseño de ejecución.'
-	@echo 'VARIANTE: base, v3, v4 o v5. Ningún comando programa hardware.'
+CARPETA := femtoRV/fpga_$(VARIANTE)
+PYTHON ?= python3
+.PHONY: help ayuda setup test test-all sim wave benchmark results firmware programador fpga clean test_referencia
+help ayuda:
+	@echo 'Simulación: make setup; make test VARIANTE=base|v3|v4|v5; make test-all'
+	@echo 'Ondas: make sim VARIANTE=v3; make wave VARIANTE=v3'
+	@echo 'Comparación: make benchmark; make results (requiere informes FPGA previos)'
+	@echo 'FPGA: make firmware|programador|fpga VARIANTE=v3 QUARTUS_ROOT=/ruta/quartus'
+	@echo 'make clean elimina sólo los directorios build generados. No programa hardware.'
+setup:
+	$(PYTHON) scripts/check_setup.py
+test:
+	$(PYTHON) scripts/verify.py --variant $(VARIANTE)
+test-all:
+	$(PYTHON) scripts/verify.py --all
 sim:
 	$(MAKE) -C $(CARPETA) sim_gtkwave
+	$(PYTHON) scripts/check_waves.py --variant $(VARIANTE)
 wave:
 	$(MAKE) -C $(CARPETA) wave
+benchmark:
+	$(PYTHON) scripts/benchmark.py
+results:
+	$(PYTHON) scripts/results.py
+firmware:
+	$(MAKE) -C $(CARPETA) firmware
 programador:
 	$(MAKE) -C $(CARPETA) compile_programmer
 fpga:
 	$(MAKE) -C $(CARPETA) compile_system
-firmware:
-	$(MAKE) -C $(CARPETA) firmware
-test:
-	$(MAKE) -C $(CARPETA) sim
-sim_anterior:
-	$(MAKE) -C femtoRV/fpga_uart_calculator sim
 test_referencia:
 	$(MAKE) -C femtoRV test
+clean:
+	$(PYTHON) scripts/clean.py
