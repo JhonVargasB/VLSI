@@ -20,9 +20,9 @@ Este es el diagrama de referencia de la integración. V4 y V5 adaptan las memori
 
 ![Periférico UART con interrupciones RX/TX](docs/imagenes/uart_mejorada.png)
 
-- [CPU actual](femtoRV/fpga_23k256/rtl/femtorv32_quark_un_irq.v): `mtvec`, `mstatus`, `mepc`, entrada de interrupción y retorno con `mret`.
-- [UART mejorada](femtoRV/fpga_23k256/rtl/peripheral_uart_rx_tx_irq.v): recepción, transmisión e interrupciones; detectores síncronos de un ciclo.
-- [SPI unificado](femtoRV/fpga_23k256/rtl/UnifiedSPI23K256.v): un bus y dos selecciones de chip.
+- [CPU actual](femtoRV/fpga_base/rtl/femtorv32_quark_un_irq.v): `mtvec`, `mstatus`, `mepc`, entrada de interrupción y retorno con `mret`.
+- [UART mejorada](femtoRV/fpga_base/rtl/peripheral_uart_rx_tx_irq.v): recepción, transmisión e interrupciones; detectores síncronos de un ciclo.
+- [SPI unificado](femtoRV/fpga_base/rtl/UnifiedSPI23K256.v): un bus y dos selecciones de chip.
 
 La portada corresponde a la UART mejorada. La [UART original y los cambios](docs/UART_INTERRUPCIONES.md) se conservan como referencia de su evolución.
 
@@ -34,10 +34,10 @@ La Flash W25Q128 guarda las instrucciones. La SRAM 23K256 se configura en modo s
 
 | Versión | Banco de registros | Pila y variables | Carpeta |
 |---|---|---|---|
-| Base | Registros internos | SRAM externa 23K256 | [fpga_23k256](femtoRV/fpga_23k256) |
-| V3 | SRAM síncrona de un puerto, en M9K | SRAM externa 23K256 | [fpga_23k256_v3](femtoRV/fpga_23k256_v3) |
-| V4 | SRAM con 1RW + 1R, en M9K | Dos memorias internas de 32 × 32 bits | [fpga_23k256_v4](femtoRV/fpga_23k256_v4) |
-| V5 | SRAM síncrona de un puerto, en M9K | Dos memorias internas de 16 × 32 bits con habilitación de escritura | [fpga_23k256_v5](femtoRV/fpga_23k256_v5) |
+| Base | Registros internos | SRAM externa 23K256 | [fpga_base](femtoRV/fpga_base) |
+| V3 | SRAM síncrona de un puerto, en M9K | SRAM externa 23K256 | [fpga_v3](femtoRV/fpga_v3) |
+| V4 | SRAM con 1RW + 1R, en M9K | Dos memorias internas de 32 × 32 bits | [fpga_v4](femtoRV/fpga_v4) |
+| V5 | SRAM síncrona de un puerto, en M9K | Dos memorias internas de 16 × 32 bits con habilitación de escritura | [fpga_v5](femtoRV/fpga_v5) |
 
 Los bancos de registros de todas las versiones están dentro de la FPGA. En V4 y V5 la 23K256 queda como memoria adicional desde 0x00020000. Las macros OpenRAM se adaptan a M9K; no son memorias ASIC fabricadas dentro de la FPGA.
 
@@ -67,7 +67,7 @@ Estos comandos compilan; no programan la placa. En Quartus Programmer:
 
 **El `.sof` de ejecución no escribe la Flash. Al cambiar de versión hay que cargar primero su programador**, porque cada firmware utiliza su propio mapa de memoria. Reiniciar sólo el cliente de la Pico no cambia el programa de Femto.
 
-Los archivos se generan en `femtoRV/build/`. Por ejemplo, V3 genera `flash_programmer_v3/quartus/output_files/flash_programmer_v3.sof` y `femto_23k256_v3/quartus/output_files/femto_23k256_v3.sof`. La base usa los nombres `flash_programmer` y `femto_23k256`.
+Los archivos se generan en `femtoRV/build/`. Por ejemplo, V3 genera `flash_programmer_v3/quartus/output_files/flash_programmer_v3.sof` y `fpga_v3/quartus/output_files/fpga_v3.sof`. La base usa los nombres `flash_programmer` y `fpga_base`.
 
 ## Simulaciones
 

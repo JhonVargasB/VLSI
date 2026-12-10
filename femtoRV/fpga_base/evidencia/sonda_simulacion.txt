@@ -1,0 +1,9 @@
+make: Entering directory '/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_base'
+/usr/bin/python3 scripts/run_tests.py --target probe
+PASS: 23K256 configured, 32 KiB patterns A/B, page/end wrap, 16386 writes and reads, UART
+PASS: fault 1 detected, code=01 address=0000
+PASS: fault 2 detected, code=01 address=0000
+PASS: fault 3 detected, code=01 address=0000
+PASS: fault 4 detected, code=03 address=0000
+PASS: fault 5 detected, code=03 address=0030
+make: Leaving directory '/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_base'

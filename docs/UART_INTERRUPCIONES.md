@@ -20,7 +20,7 @@ En la versión actual se conserva ese mapa y se añade una salida irq:
 
 El firmware configura mtvec y habilita MIE mediante mstatus. Al aceptar la interrupción, el CPU guarda la dirección de continuación en mepc. La ISR conserva los temporales que utiliza, atiende RX/TX, actualiza las banderas del buzón y vuelve con mret. El programa principal espera esas banderas de software.
 
-[RTL del periférico actual](../femtoRV/fpga_23k256/rtl/peripheral_uart_rx_tx_irq.v) · [Rutina ISR en ensamblador](../femtoRV/fpga_23k256/firmware/calculator_uart_irq.S).
+[RTL del periférico actual](../femtoRV/fpga_base/rtl/peripheral_uart_rx_tx_irq.v) · [Rutina ISR en ensamblador](../femtoRV/fpga_base/firmware/calculator_uart_irq.S).
 
 ## Detectores de flanco
 

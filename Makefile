@@ -4,7 +4,7 @@ VERSIONES := base v3 v4 v5
 ifeq ($(filter $(VARIANTE),$(VERSIONES)),)
 $(error VARIANTE debe ser base, v3, v4 o v5)
 endif
-CARPETA := femtoRV/fpga_23k256$(if $(filter base,$(VARIANTE)),,_$(VARIANTE))
+CARPETA := femtoRV/fpga_base$(if $(filter base,$(VARIANTE)),,_$(VARIANTE))
 .PHONY: ayuda sim wave programador fpga firmware test sim_anterior test_referencia
 ayuda:
 	@echo 'make sim VARIANTE=v3: simula y genera ondas GTKWave.'

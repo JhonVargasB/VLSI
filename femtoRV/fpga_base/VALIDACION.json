@@ -1,0 +1,35 @@
+{
+  "boot": "WRSR/RDSR only; no array access; no hardware RAM self-test",
+  "hello": "Hola mundo emitted by CPU",
+  "simulation": {
+    "cases": 12,
+    "result": "PASS",
+    "isr_restored": 306,
+    "calc_cycles": 5134692,
+    "signals_verified": 166,
+    "cpu_start_ps": 8538825722
+  },
+  "asm_diagnostic": "PASS 32 words and injected data corruption; hardware firmware tests 8192 words",
+  "physical": "NOT PROGRAMMED",
+  "fpga_base": {
+    "sof_sha256": "b25beebaae6cd503a1d7a72a3f842acca79413d18bdde1b0d0a72e3f3a7b49ae",
+    "minimum_slack_ns": 0.185,
+    "logic_elements": 3617,
+    "registers": 1735,
+    "M9K": 0
+  },
+  "flash_programmer": {
+    "sof_sha256": "89ab68213196a912a4ff2f514e85f52fb45cfed3b5c4df2d66c9b0d4199c43cb",
+    "minimum_slack_ns": 0.186,
+    "logic_elements": 2313,
+    "registers": 996,
+    "M9K": 0
+  },
+  "flash_programmer_ram_test": {
+    "sof_sha256": "edddf6d2ddcdeb0a10ed792973c2f96ae5131fb4d2c77fc95f1f89ac413ccd6c",
+    "minimum_slack_ns": 0.186,
+    "logic_elements": 1878,
+    "registers": 992,
+    "M9K": 0
+  }
+}

@@ -1,0 +1,79 @@
+make: Entering directory '/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_v4'
+/usr/bin/python3 scripts/run_units.py
+/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_v4/rtl/femtorv32_quark_un_irq.v:91: warning: Attributes are not supported on net declaration assignments and will be discarded.
+PERF_OPERANDS: cycles=512 instructions=128 clock_hz=22500000
+PASS: distinct rs1/rs2, equal operands, rd alias, next-instruction dependencies, x0 after ADDI/LUI/ADD/LW, loads, branches, CALL/RET
+PASS: 32x32 stack/variables independent, every word, first/last, reference alias at size boundary, reset disables writes
+/usr/bin/python3 scripts/run_units.py --vendor
+/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_v4/rtl/femtorv32_quark_un_irq.v:91: warning: Attributes are not supported on net declaration assignments and will be discarded.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47807: warning: input port wren_a is coerced to inout.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47808: warning: input port wren_b is coerced to inout.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47809: warning: input port rden_a is coerced to inout.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47810: warning: input port rden_b is coerced to inout.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47815: warning: input port clock0 is coerced to inout.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47817: warning: input port clocken0 is coerced to inout.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47818: warning: input port clocken1 is coerced to inout.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47819: warning: input port clocken2 is coerced to inout.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47820: warning: input port clocken3 is coerced to inout.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47821: warning: input port aclr0 is coerced to inout.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47822: warning: input port aclr1 is coerced to inout.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47825: warning: input port addressstall_a is coerced to inout.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47826: warning: input port addressstall_b is coerced to inout.
+/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_v4/rtl/M9KMacros.v:34: warning: input port wren_a is coerced to inout.
+/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_v4/rtl/M9KMacros.v:34: warning: input port rden_a is coerced to inout.
+/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_v4/rtl/M9KMacros.v:35: warning: input port rden_b is coerced to inout.
+/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_v4/rtl/M9KMacros.v:32: warning: input port clock0 is coerced to inout.
+/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_v4/rtl/RegisterFiles.v:16: warning: input port clk is coerced to inout.
+/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_v4/rtl/RegisterFiles.v:16: warning: input port read_en is coerced to inout.
+/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_v4/rtl/femtorv32_quark_un_irq.v:127: warning: input port clk is coerced to inout.
+/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_v4/rtl/femtorv32_quark_un_irq.v:127: warning: input port read_en is coerced to inout.
+/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_v4/sim/cpu_tb.v:15: warning: input port clk is coerced to inout.
+Warning: read_during_write_mode_mixed_ports is assumed as               OLD_DATA
+Time: 0  Instance: cpu_tb.cpu.bank.storage.storage.m_default.altsyncram_inst
+PERF_OPERANDS: cycles=512 instructions=128 clock_hz=22500000
+PASS: distinct rs1/rs2, equal operands, rd alias, next-instruction dependencies, x0 after ADDI/LUI/ADD/LW, loads, branches, CALL/RET
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47807: warning: input port wren_a is coerced to inout.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47808: warning: input port wren_b is coerced to inout.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47809: warning: input port rden_a is coerced to inout.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47810: warning: input port rden_b is coerced to inout.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47815: warning: input port clock0 is coerced to inout.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47817: warning: input port clocken0 is coerced to inout.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47818: warning: input port clocken1 is coerced to inout.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47819: warning: input port clocken2 is coerced to inout.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47820: warning: input port clocken3 is coerced to inout.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47821: warning: input port aclr0 is coerced to inout.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47822: warning: input port aclr1 is coerced to inout.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47825: warning: input port addressstall_a is coerced to inout.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47826: warning: input port addressstall_b is coerced to inout.
+/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_v4/rtl/M9KMacros.v:12: warning: input port wren_a is coerced to inout.
+/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_v4/rtl/M9KMacros.v:11: warning: input port clock0 is coerced to inout.
+/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_v4/rtl/M9KMacros.v:11: warning: input port clocken0 is coerced to inout.
+/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_v4/rtl/SmallDataMemories.v:5: warning: input port clk is coerced to inout.
+/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_v4/rtl/SmallDataMemories.v:5: warning: input port en is coerced to inout.
+/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_v4/rtl/SmallDataMemories.v:5: warning: input port we is coerced to inout.
+/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_v4/rtl/SmallDataMemories.v:33: warning: input port clk is coerced to inout.
+/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_v4/rtl/SmallDataMemories.v:34: warning: input port we is coerced to inout.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47807: warning: input port wren_a is coerced to inout.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47808: warning: input port wren_b is coerced to inout.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47809: warning: input port rden_a is coerced to inout.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47810: warning: input port rden_b is coerced to inout.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47815: warning: input port clock0 is coerced to inout.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47817: warning: input port clocken0 is coerced to inout.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47818: warning: input port clocken1 is coerced to inout.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47819: warning: input port clocken2 is coerced to inout.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47820: warning: input port clocken3 is coerced to inout.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47821: warning: input port aclr0 is coerced to inout.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47822: warning: input port aclr1 is coerced to inout.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47825: warning: input port addressstall_a is coerced to inout.
+/home/jhon/altera_lite/25.1std/quartus/eda/sim_lib/altera_mf.v:47826: warning: input port addressstall_b is coerced to inout.
+/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_v4/rtl/M9KMacros.v:12: warning: input port wren_a is coerced to inout.
+/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_v4/rtl/M9KMacros.v:11: warning: input port clock0 is coerced to inout.
+/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_v4/rtl/M9KMacros.v:11: warning: input port clocken0 is coerced to inout.
+/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_v4/rtl/SmallDataMemories.v:5: warning: input port clk is coerced to inout.
+/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_v4/rtl/SmallDataMemories.v:5: warning: input port en is coerced to inout.
+/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_v4/rtl/SmallDataMemories.v:5: warning: input port we is coerced to inout.
+/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_v4/rtl/SmallDataMemories.v:35: warning: input port clk is coerced to inout.
+/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_v4/rtl/SmallDataMemories.v:36: warning: input port we is coerced to inout.
+/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_v4/sim/memory_tb.v:13: warning: input port clk is coerced to inout.
+PASS: 32x32 stack/variables independent, every word, first/last, reference alias at size boundary, reset disables writes
+make: Leaving directory '/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_v4'

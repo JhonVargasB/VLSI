@@ -1,8 +1,0 @@
-{
-  "cpu_memory_reference": "JhonVargasB/VLSI@2492689e10ed9c1fd2194a8a8c5644eb11363997/femtoRV/fpga_memoria_v3",
-  "integration": "fpga_23k256, separate programmer/runtime, same pins/clock/UART",
-  "external_ram": "23K256; stack/data for V3, independent extra window for V4/V5",
-  "normal_boot": "SRAM23K256Init performs only mode setup/readback; full autonomous probe removed from runtime",
-  "diagnostic": "firmware/ram_test.S runs on Femto; common FPGA runtime; separate Flash programming image",
-  "greeting": "Hola mundo emitted by each CPU program"
-}

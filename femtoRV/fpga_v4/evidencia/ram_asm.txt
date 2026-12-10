@@ -1,0 +1,10 @@
+make: Entering directory '/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_v4'
+/usr/bin/python3 scripts/test_ram_asm.py
+Firmware: 308 bytes, 20 blocks, SP=00010080, Flash address=0
+/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_v4/rtl/femtorv32_quark_un_irq.v:91: warning: Attributes are not supported on net declaration assignments and will be discarded.
+/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_v4/rtl/femtorv32_quark_un_irq.v:91: warning: Attributes are not supported on net declaration assignments and will be discarded.
+PASS: CPU executes RAM ASM, FAULT=0 reads=64 writes=64
+
+PASS: CPU executes RAM ASM, FAULT=5 reads=13 writes=32
+
+make: Leaving directory '/home/jhon/Projects/ASIC/reference/VLSI/femtoRV/fpga_v4'
