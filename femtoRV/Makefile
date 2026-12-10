@@ -13,7 +13,7 @@ ayuda:
 	@echo 'make test: prueba SPI e integración CPU + IRQ UART/externa.'
 	@echo 'make sim: simula uart_irq_demo y abre GTKWave. make sim_only: sin ventana.'
 	@echo 'make test_work: calcula durante TX. make sim_work: abre sus ondas.'
-	@echo 'make lint: comprueba jerarquía sintetizable. Ver docs/INTEGRACION.md.'
+	@echo 'make lint: comprueba jerarquía sintetizable. Ver ../docs/arquitectura.md.'
 firmware:
 	mkdir -p $(BUILD)
 	$(CROSS)as -march=rv32i_zicsr -mabi=ilp32 firmware/asm/$(PROGRAMA).S -o $(BUILD)/programa.o
