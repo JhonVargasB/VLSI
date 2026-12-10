@@ -2,6 +2,12 @@
 
 Proyecto de VLSI basado en FemtoRV: un procesador RISC-V con programa en Flash SPI, calculadora por UART e interrupciones. Se adapta a una FPGA Cyclone IV EP4CE10E22C8 de la placa RZ301.
 
+## Montaje físico
+
+![Montaje físico del sistema FemtoRV en FPGA](docs/imagenes/montaje_fisico.jpeg)
+
+Vista del montaje completo usado en las pruebas de la calculadora y del enlace UART FPGA–Pico. [Resultados de la prueba física](docs/PRUEBA_UART_ANALIZADOR.md).
+
 ## Implementación actual
 
 La referencia del proyecto reúne **FemtoRV32 con CSR e interrupciones**, **SPI compartido entre Flash y RAM** y **UART mejorada con interrupciones RX/TX**. El CPU y los controladores se implementan en la FPGA. Las variantes V3, V4 y V5 cambian el banco de registros y las memorias de datos, como se indica en la tabla inferior.
