@@ -4,7 +4,7 @@
 
 # Validación
 
-Fecha: 7 de diciembre de 2026. Las pruebas se ejecutaron con Icarus Verilog 11 y binutils RISC-V. La tabla histórica corresponde a simulación; la validación física de la versión principal figura al final.
+Las pruebas se ejecutaron con Icarus Verilog 11 y binutils RISC-V. La tabla histórica corresponde a simulación; la validación física de la versión principal figura al final.
 
 | Variante | Resultado y alcance |
 |---|---|

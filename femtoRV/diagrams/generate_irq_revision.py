@@ -190,7 +190,7 @@ s.text(65, 1453, 'Los nombres de bloques son agrupaciones de lógica del mismo a
 s.text(65, 1496, 'Implementación simplificada de CSR / IRQ. Cruces sin punto: redes distintas.', 20, GRAY)
 s.save('03_ruta_csr')
 
-metadata = {'fecha_revision': '2026-12-07', 'ADDR_WIDTH': 24,
+metadata = {'ADDR_WIDTH': 24,
             'archivos': {name: hashlib.sha256((PROJECT/name).read_bytes()).hexdigest()
                          for name in [CPU, 'OpenLane/src/femto.v', 'OpenLane/src/perip_uart.v']}}
 (OUT / 'fuentes_revision.json').write_text(json.dumps(metadata, indent=2)+'\n')

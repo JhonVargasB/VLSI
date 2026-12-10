@@ -2,7 +2,7 @@
 
 # Prueba física de la calculadora UART
 
-Fecha: 7 de diciembre de 2026. Placa RZ301 con EP4CE10E22C8, reloj interno de 22,5 MHz, Flash W25Q128FV externa y Raspberry Pi Pico H. UART 115200, 8N1, niveles 3,3 V.
+Placa RZ301 con EP4CE10E22C8, reloj interno de 22,5 MHz, Flash W25Q128FV externa y Raspberry Pi Pico H. UART 115200, 8N1, niveles 3,3 V.
 
 La FPGA ejecuta el ensamblador desde la Flash, utiliza RAM interna para pila y buzón RX, y atiende interrupciones RX/TX de UART. La Pico envía los caracteres con control de flujo por eco y muestra los resultados en la consola USB.
 
@@ -38,4 +38,4 @@ Quartus compiló para EP4CE10E22C8 con margen mínimo de 0,174 ns; la configurac
 
 ## Sesión posterior
 
-Ver las [capturas del analizador y las doce operaciones consecutivas del 9 de diciembre](PRUEBA_UART_ANALIZADOR.md). Esta página conserva la prueba inicial del 7 de diciembre.
+Ver las [capturas del analizador y las doce operaciones consecutivas](PRUEBA_UART_ANALIZADOR.md). Esta página conserva la prueba inicial del 

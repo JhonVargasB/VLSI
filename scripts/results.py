@@ -1,9 +1,12 @@
 """Extrae resultados de simulación y Fitter; no usa valores estimados."""
 from pathlib import Path
-import re,json,hashlib,html,datetime
+import re,json,hashlib,html
 r=Path(__file__).resolve().parents[1];out=r/'docs/datos';out.mkdir(parents=True,exist_ok=True)
 plots=r/'docs/imagenes/simulaciones/resultados';plots.mkdir(parents=True,exist_ok=True)
 rows=[]
+def sin_fechas(text):
+ text=re.sub(r' - (?:Mon|Tue|Wed|Thu|Fri|Sat|Sun)\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\s+\d{1,2}\s+\d{2}:\d{2}:\d{2}\s+\d{4}', '', text)
+ return re.sub(r'\b\d{1,2}/\d{1,2}/\d{4}\b\s*', '', text)
 def one(pattern,text):
  m=re.search(pattern,text)
  if not m:raise SystemExit('Falta métrica: '+pattern)
@@ -20,13 +23,13 @@ for v in ['base','v3','v4','v5']:
  # Small reports are versioned; large FST/SOF stay generated.
  evidence=src/'evidencia/actual';evidence.mkdir(exist_ok=True)
  for p in [q/(name+'.fit.summary'),q/(name+'.sta.summary'),b/'sim/calculator.log',b/'unit/cpu.log']:
-  (evidence/p.name).write_text(p.read_text().replace(str(r),'<repo>'))
+  (evidence/p.name).write_text(sin_fechas(p.read_text().replace(str(r),'<repo>')))
  lines=[l for l in rpt.splitlines()if ('; M9Ks 'in l or '|ALTSYNCRAM' in l or '|WordMemoryCE:' in l)]
  (evidence/'memorias_fitter.txt').write_text('\n'.join(lines)+'\n')
  for project in ['flash_programmer'+(''if v=='base'else'_'+v)]:
   qb=r/'femtoRV/build'/project/'quartus/output_files'
   for ext in ['fit.summary','sta.summary']:
-   p=qb/(project+'.'+ext);(evidence/p.name).write_text(p.read_text().replace(str(r),'<repo>'))
+   p=qb/(project+'.'+ext);(evidence/p.name).write_text(sin_fechas(p.read_text().replace(str(r),'<repo>')))
 manifest={'clock_hz':22500000,'origin':'Simulación Icarus + Quartus Prime Lite 25.1std; sin medición física en esta revisión','versions':rows}
 (out/'resultados.json').write_text(json.dumps(manifest,indent=2,ensure_ascii=False)+'\n')
 uart=json.loads((r/'build/benchmark/uart.json').read_text());(out/'uart.json').write_text(json.dumps(uart,indent=2)+'\n')

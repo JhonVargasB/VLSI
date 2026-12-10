@@ -11,6 +11,5 @@
     "Top: OR UART IRQ y petición externa sincronizada con detección de flanco",
     "Nuevo peripheral_uart_irq con pulso al bajar tx_busy",
     "Firmware y bancos verificables para bus SPI compartido e IRQ"
-  ],
-  "validation_date": "2026-12-07"
+  ]
 }

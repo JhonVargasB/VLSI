@@ -1,5 +1,4 @@
 {
-  "fecha_revision": "2026-12-07",
   "ADDR_WIDTH": 24,
   "archivos": {
     "OpenLane/src/femtorv32_quark_un_irq.v": "d26adebf517b13cf06fc876c3e15a03a1bc31c926c654986f4b663a06f6b3fb9",

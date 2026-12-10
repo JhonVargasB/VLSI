@@ -1,5 +1,5 @@
-Fitter Status : Successful - Wed Dec  9 06:45:31 2026
-Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+Fitter Status : Successful
+Quartus Prime Version : 25.1std.0 Build 1129 SC Lite Edition
 Revision Name : sram23k256_probe
 Top-level Entity Name : sram23k256_probe_top
 Family : Cyclone IV E
