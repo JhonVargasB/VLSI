@@ -1,0 +1,31 @@
+make: Entering directory '<copia-limpia>'
+python3 scripts/verify.py --all
+PASS: base_run_units
+PASS: v3_run_units
+PASS: base_run_tests_unit
+PASS: v3_run_tests_unit
+PASS: base_test_init
+PASS: v3_test_init
+PASS: base_test_ram_asm
+PASS: v3_test_ram_asm
+PASS: base_run_tests_system
+PASS: pico_client
+PASS: v3_run_tests_system
+PASS: v4_run_units
+PASS: v4_run_tests_unit
+PASS: v4_test_init
+PASS: v4_test_ram_asm
+PASS: v4_run_tests_system
+PASS: v5_run_units
+PASS: v5_run_tests_unit
+PASS: v5_test_init
+PASS: pico_sequence
+PASS: v5_test_ram_asm
+PASS: v5_run_tests_system
+PASS: v5_repeated
+PASS: firmware_mismatch
+PASS: generic_spi_irq_concurrency
+PASS: probe_full_array
+PASS: uart_polling_irq
+PASS: 27 grupos de pruebas
+make: Leaving directory '<copia-limpia>'

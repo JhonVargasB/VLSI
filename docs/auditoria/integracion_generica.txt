@@ -1,0 +1,33 @@
+make: Entering directory '<repo>/femtoRV'
+mkdir -p build/tests
+PASS: SPI DIV=1, 64 Flash reads and 64 full-word RAM round trips
+PASS: SPI DIV=2, 64 Flash reads and 64 full-word RAM round trips
+PASS: SPI DIV=3, 64 Flash reads and 64 full-word RAM round trips
+mkdir -p build/uart_irq_demo
+riscv64-unknown-elf-as -march=rv32i_zicsr -mabi=ilp32 firmware/asm/uart_irq_demo.S -o build/uart_irq_demo/programa.o
+riscv64-unknown-elf-as -march=rv32i -mabi=ilp32 firmware/asm/putchar.S -o build/uart_irq_demo/putchar.o
+riscv64-unknown-elf-ld -m elf32lriscv -T firmware/asm/bram.ld -o build/uart_irq_demo/programa.elf build/uart_irq_demo/programa.o build/uart_irq_demo/putchar.o
+riscv64-unknown-elf-objcopy -O verilog build/uart_irq_demo/programa.elf build/uart_irq_demo/programa.hex
+riscv64-unknown-elf-objdump -d build/uart_irq_demo/programa.elf > build/uart_irq_demo/programa.lst
+/usr/bin/iverilog -g2012 -s integration_tb -Pintegration_tb.WORK_TEST=0 -o build/uart_irq_demo/sim.vvp OpenLane/src/femto.v OpenLane/src/femtorv32_quark_un_irq.v OpenLane/src/Unified_SPI_Controller.v OpenLane/src/perip_uart_irq.v OpenLane/src/uart.v sim/spi_memory.v sim/integration_tb.v
+OpenLane/src/femtorv32_quark_un_irq.v:87: warning: Attributes are not supported on net declaration assignments and will be discarded.
+cd build/uart_irq_demo && /usr/bin/vvp sim.vvp
+VCD info: dumpfile integration.vcd opened for output.
+PASS: shared SPI Flash/RAM, UART message [HI], 2 TX IRQs, 2 external IRQs, ISR stack and mret
+make sim_only PROGRAMA=uart_irq_work_demo WORK_TEST=1
+make[1]: Entering directory '<repo>/femtoRV'
+mkdir -p build/uart_irq_work_demo
+riscv64-unknown-elf-as -march=rv32i_zicsr -mabi=ilp32 firmware/asm/uart_irq_work_demo.S -o build/uart_irq_work_demo/programa.o
+riscv64-unknown-elf-as -march=rv32i -mabi=ilp32 firmware/asm/putchar.S -o build/uart_irq_work_demo/putchar.o
+riscv64-unknown-elf-ld -m elf32lriscv -T firmware/asm/bram.ld -o build/uart_irq_work_demo/programa.elf build/uart_irq_work_demo/programa.o build/uart_irq_work_demo/putchar.o
+riscv64-unknown-elf-objcopy -O verilog build/uart_irq_work_demo/programa.elf build/uart_irq_work_demo/programa.hex
+riscv64-unknown-elf-objdump -d build/uart_irq_work_demo/programa.elf > build/uart_irq_work_demo/programa.lst
+/usr/bin/iverilog -g2012 -s integration_tb -Pintegration_tb.WORK_TEST=1 -o build/uart_irq_work_demo/sim.vvp OpenLane/src/femto.v OpenLane/src/femtorv32_quark_un_irq.v OpenLane/src/Unified_SPI_Controller.v OpenLane/src/perip_uart_irq.v OpenLane/src/uart.v sim/spi_memory.v sim/integration_tb.v
+OpenLane/src/femtorv32_quark_un_irq.v:87: warning: Attributes are not supported on net declaration assignments and will be discarded.
+cd build/uart_irq_work_demo && /usr/bin/vvp sim.vvp
+VCD info: dumpfile integration.vcd opened for output.
+PASS: sum(1..32)=528; 1 sums during H, 29 after IRQ return; 32 updates and scratch register preserved
+PASS: shared SPI Flash/RAM, UART message [Hola mundo
+], 11 TX IRQs, 2 external IRQs, ISR stack and mret
+make[1]: Leaving directory '<repo>/femtoRV'
+make: Leaving directory '<repo>/femtoRV'

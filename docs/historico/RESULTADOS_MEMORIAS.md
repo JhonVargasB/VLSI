@@ -1,3 +1,5 @@
+> Antecedente conservado. La documentación vigente está en [la portada](../../README.md).
+
 # V3, V4 y V5 integradas con SPI externo
 
 No se ha programado la FPGA. Se mantiene intacto el sistema base fpga_base y las ramas anteriores.

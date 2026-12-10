@@ -1,0 +1,77 @@
+------------------------------------------------------------
+Timing Analyzer Summary
+------------------------------------------------------------
+
+Type  : Slow 1200mV 85C Model Setup 'clock_source|pll|auto_generated|pll1|clk[0]'
+Slack : 25.661
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Hold 'clock_source|pll|auto_generated|pll1|clk[0]'
+Slack : 0.452
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Recovery 'clock_source|pll|auto_generated|pll1|clk[0]'
+Slack : 39.351
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Removal 'clock_source|pll|auto_generated|pll1|clk[0]'
+Slack : 1.854
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'clk_50'
+Slack : 9.858
+TNS   : 0.000
+
+Type  : Slow 1200mV 85C Model Minimum Pulse Width 'clock_source|pll|auto_generated|pll1|clk[0]'
+Slack : 21.941
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Setup 'clock_source|pll|auto_generated|pll1|clk[0]'
+Slack : 26.729
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Hold 'clock_source|pll|auto_generated|pll1|clk[0]'
+Slack : 0.400
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Recovery 'clock_source|pll|auto_generated|pll1|clk[0]'
+Slack : 39.637
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Removal 'clock_source|pll|auto_generated|pll1|clk[0]'
+Slack : 1.662
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'clk_50'
+Slack : 9.855
+TNS   : 0.000
+
+Type  : Slow 1200mV 0C Model Minimum Pulse Width 'clock_source|pll|auto_generated|pll1|clk[0]'
+Slack : 21.938
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Setup 'clock_source|pll|auto_generated|pll1|clk[0]'
+Slack : 35.969
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Hold 'clock_source|pll|auto_generated|pll1|clk[0]'
+Slack : 0.186
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Recovery 'clock_source|pll|auto_generated|pll1|clk[0]'
+Slack : 42.084
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Removal 'clock_source|pll|auto_generated|pll1|clk[0]'
+Slack : 0.773
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'clk_50'
+Slack : 9.423
+TNS   : 0.000
+
+Type  : Fast 1200mV 0C Model Minimum Pulse Width 'clock_source|pll|auto_generated|pll1|clk[0]'
+Slack : 22.017
+TNS   : 0.000
+
+------------------------------------------------------------

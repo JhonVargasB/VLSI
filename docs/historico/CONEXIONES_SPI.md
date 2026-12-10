@@ -1,10 +1,12 @@
+> Antecedente conservado. La documentación vigente está en [la portada](../../README.md).
+
 # Conexiones de la placa RZ301
 
 Cyclone IV EP4CE10E22C8. Todas las señales SPI/UART son de 3,3 V. Mantener GND común.
 
 ## Sistema completo
 
-![Pico, FPGA, Flash y SRAM con bus SPI compartido](imagenes/conexiones_sistema.svg)
+![Pico, FPGA, Flash y SRAM con bus SPI compartido](../imagenes/conexiones/conexiones_sistema.svg)
 
 | Señal | Pin FPGA | Conector |
 |---|---:|---|
@@ -20,11 +22,11 @@ W25Q128: /CS→83, CLK→80, DI→77, DO→75, /WP y /HOLD altos. 23K256: /CS→
 
 ## Conexión Flash W25Q128
 
-![Conexión FPGA con Flash SPI](imagenes/conexiones_flash.svg)
+![Conexión FPGA con Flash SPI](../imagenes/conexiones/conexiones_flash.svg)
 
 ## Conexión SRAM 23K256
 
-![Conexión FPGA con SRAM SPI](imagenes/conexiones_sram.svg)
+![Conexión FPGA con SRAM SPI](../imagenes/conexiones/conexiones_sram.svg)
 
 Los diagramas de las memorias muestran únicamente las señales SPI principales y la alimentación. Las conexiones auxiliares de /WP, /HOLD y NC se especifican arriba. Los números indicados corresponden al encapsulado de la FPGA. Los esquemas individuales ilustran la interfaz, no implican que el firmware pueda arrancar sin la Flash.
 
@@ -38,6 +40,6 @@ Más detalles de la placa y la versión anterior: [CONEXIONES_FPGA.md](CONEXIONE
 
 ## Diagrama funcional del sistema
 
-![CPU, controlador SPI compartido y UART con interrupciones](imagenes/sistema_final.png)
+![CPU, controlador SPI compartido y UART con interrupciones](../imagenes/arquitectura/sistema_final.png)
 
 El diagrama muestra la conexión funcional de referencia. Los pines físicos están en la tabla superior. Las ventanas y memorias internas de V4/V5 se detallan en sus carpetas.

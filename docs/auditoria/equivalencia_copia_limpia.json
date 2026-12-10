@@ -1,0 +1,18 @@
+{
+  "base": {
+    "rtl_firmware_equal_to_clean_test_snapshot": true,
+    "files": 27
+  },
+  "v3": {
+    "rtl_firmware_equal_to_clean_test_snapshot": true,
+    "files": 29
+  },
+  "v4": {
+    "rtl_firmware_equal_to_clean_test_snapshot": true,
+    "files": 30
+  },
+  "v5": {
+    "rtl_firmware_equal_to_clean_test_snapshot": true,
+    "files": 30
+  }
+}

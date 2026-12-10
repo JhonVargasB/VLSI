@@ -1,3 +1,5 @@
+> Antecedente conservado. La documentación vigente está en [la portada](../../README.md).
+
 # Prueba física de la calculadora UART
 
 Fecha: 7 de diciembre de 2026. Placa RZ301 con EP4CE10E22C8, reloj interno de 22,5 MHz, Flash W25Q128FV externa y Raspberry Pi Pico H. UART 115200, 8N1, niveles 3,3 V.
@@ -6,7 +8,7 @@ La FPGA ejecuta el ensamblador desde la Flash, utiliza RAM interna para pila y b
 
 ## Consola recibida
 
-Transcripción aportada desde la consola de la Pico; se conserva también como [texto](../femtoRV/fpga_uart_calculator/evidencia/consola_pico.txt). Los prompts parciales se mantienen tal como fueron copiados.
+Transcripción aportada desde la consola de la Pico; se conserva también como [texto](../../experimental/fpga_uart_calculator/evidencia/consola_pico.txt). Los prompts parciales se mantienen tal como fueron copiados.
 
 ```text
 Operacion: 12+3
@@ -32,7 +34,7 @@ Se confirma el enlace físico bidireccional y la ejecución continuada de suma, 
 
 La simulación integrada comprueba además resta negativa, división por cero, formato incorrecto, límites de operandos, recuperación después de errores, 67 caracteres RX, pila y resultados para display. La consola física suministrada no documenta esos casos adicionales.
 
-Quartus compiló para EP4CE10E22C8 con margen mínimo de 0,174 ns; la configuración JTAG terminó correctamente, checksum 00422DB8. El [manifiesto](../femtoRV/fpga_uart_calculator/VALIDACION.json), [log de simulación](../femtoRV/fpga_uart_calculator/evidencia/simulacion.txt) y [resumen de tiempos](../femtoRV/fpga_uart_calculator/evidencia/quartus_timing.txt) permiten distinguir cada comprobación.
+Quartus compiló para EP4CE10E22C8 con margen mínimo de 0,174 ns; la configuración JTAG terminó correctamente, checksum 00422DB8. El [manifiesto](../../experimental/fpga_uart_calculator/VALIDACION.json), [log de simulación](../../experimental/fpga_uart_calculator/evidencia/simulacion.txt) y [resumen de tiempos](../../experimental/fpga_uart_calculator/evidencia/quartus_timing.txt) permiten distinguir cada comprobación.
 
 ## Sesión posterior
 

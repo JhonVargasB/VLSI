@@ -1,6 +1,6 @@
 # Referencias utilizadas para V3/V4/V5
 
-Revisión: 8 de diciembre de 2026. Las ramas nuevas parten del mismo commit funcional `0fd1554e6b5d7c832c81f12f2c9b65e7e854ad55` de JhonVargasB/VLSI. Los identificadores de commit fijan la revisión, sin depender de cambios posteriores de main.
+La consolidación parte de `main@1505532a93d9d52ccb69158c9edd1baa766dfdbf`. Las ramas originales de memoria partieron de `0fd1554e6b5d7c832c81f12f2c9b65e7e854ad55`; se conservan en el historial. Los commits siguientes fijan las fuentes de referencia.
 
 | Repositorio | Commit / rama revisada | Rutas y uso |
 |---|---|---|
@@ -29,10 +29,12 @@ El banco original de 12 expresiones y el modelo NOR independiente del proyecto s
 
 ## Implementación FPGA y depuración
 
-Las salidas antiguas leían directamente registerFile[...]. Se sustituyen por diez registros sombra de writeback, iguales en las cuatro configuraciones, sin introducir puertos de lectura en SRAM. Esta observación forma parte del área medida; no se interpreta como área ASIC de OpenRAM.
+Base conserva la observación directa de registerFile[...]. V3–V5 utilizan diez registros sombra de writeback sin introducir puertos de lectura en SRAM. Esta observación forma parte del área medida; no se interpreta como área ASIC de OpenRAM.
 
 La primera inferencia duplicaba el banco de V4 en dos M9K. Se descartó para la comparación final. `M9KMacros.v`, con `FPGA_M9K` en Quartus, selecciona explícitamente SINGLE_PORT para V3/V5 y BIDIR_DUAL_PORT para V4, con escritura del puerto B deshabilitada. El banco V4 es una sola memoria lógica de 1024 bits, pero el Fitter necesita dos M9K físicos para su ancho de 32 bits en modo True Dual Port: cuatro M9K en total con pila y variables. No se confunde el número de instancias lógicas con el de bloques físicos. La inferencia inicial guardaba dos copias (2048 bits); el mapeo explícito elimina esa duplicación lógica, aunque el número físico de M9K del banco sigue siendo dos. Las memorias V5 se conservan como registros/CE (544 registros por memoria, incluida salida), sin M9K de pila o variables.
 
-No se genera un GDS OpenRAM ni se incorpora una macro Sky130 físicamente dentro de la FPGA. No se instalan herramientas ni se alteran entornos. La advertencia de la ROM de arranque de 59 bloques frente a su profundidad física redondeada se conserva: las posiciones adicionales no se direccionan. El firmware y su relleno verificados son los 59 bloques válidos.
+## Autoría y alcance
 
-El [manual Cyclone IV, capítulo Memory Blocks, modo True Dual-Port](https://www.mouser.com/pdfDocs/cyclone4-handbook.pdf#page=47) limita ese modo a 16 bits de datos por bloque (18 con paridad). Esto explica la división en dos bloques del banco de 32 bits; la medida publicada procede del Fitter, no de una estimación a partir de capacidad.
+El CPU y sus CSR/IRQ provienen del material del profesor. Las arquitecturas del banco, pila y variables se toman de las referencias indicadas. La adaptación a M9K/CE, el firmware según mapa, la integración con memorias físicas y las pruebas de este repositorio se registran en los commits de sus ramas. El aporte individual UART RX/TX se describe en [UART e interrupciones](uart_interrupciones.md).
+
+Se conservan los avisos de Bruno Levy, Matthias Koch y los proyectos de origen. [Créditos y licencias](../TERCEROS.md). La FPGA reproduce interfaces y latencias; no contiene una macro Sky130 fabricada ni permite inferir su área ASIC.

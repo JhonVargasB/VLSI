@@ -1,6 +1,8 @@
+> Antecedente conservado. La documentación vigente está en [la portada](../../README.md).
+
 # Conexiones de la FPGA y la Raspberry Pi Pico
 
-Configuración utilizada en la prueba física de la calculadora UART. Las asignaciones están en [pins.tcl](../femtoRV/fpga_uart_calculator/quartus/pins.tcl); se verificaron también en el informe `.pin` generado por Quartus.
+Configuración utilizada en la prueba física de la calculadora UART. Las asignaciones están en [pins.tcl](../../experimental/fpga_uart_calculator/quartus/pins.tcl); se verificaron también en el informe `.pin` generado por Quartus.
 
 ## Placa y configuración
 

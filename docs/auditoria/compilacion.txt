@@ -1,0 +1,5 @@
+Quartus Prime Lite 25.1std, EP4CE10E22C8
+PASS: base, programador Flash y ejecución normal, timing restringido sin slack negativo
+PASS: v3, programador Flash y ejecución normal, timing restringido sin slack negativo
+PASS: v4, programador Flash y ejecución normal, timing restringido sin slack negativo
+PASS: v5, programador Flash y ejecución normal, timing restringido sin slack negativo

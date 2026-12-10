@@ -1,0 +1,486 @@
+{
+  "clock_hz": 22500000,
+  "origin": "Simulación Icarus + Quartus Prime Lite 25.1std; sin medición física en esta revisión",
+  "versions": [
+    {
+      "version": "base",
+      "clock_hz": 22500000,
+      "operand_cycles": 384,
+      "instructions": 128,
+      "application_cycles": 5134692,
+      "logic_elements": 3617,
+      "registers": 1735,
+      "m9k": 0,
+      "min_slack_ns": 0.185,
+      "peak_stack_bytes": 32,
+      "sources": {
+        "simulation": "femtoRV/build/fpga_base/sim/calculator.log",
+        "operands": "femtoRV/build/fpga_base/unit/cpu.log",
+        "fitter": "femtoRV/build/fpga_base/quartus/output_files/fpga_base.fit.rpt",
+        "timing": "femtoRV/build/fpga_base/quartus/output_files/fpga_base.sta.summary"
+      },
+      "rtl_sha256": {
+        "rtl/BootReporter.v": "60a6a567bef7605be2ea491ba952bf51faefff37b248bd3503ac62d45e5b5016",
+        "rtl/FemtoFlashSoc.v": "28b5dea22cebda689f86005faf8854feca961887296c474c117a851829a621ac",
+        "rtl/FirmwareImage.v": "66bb10e4963edf76fff3da40422d9464f22de76e8dda200d1de82f482e4fd919",
+        "rtl/FlashFirmwareLoader.v": "8fe55704ae6609a5abff8737c242efd033a098d2f6ba7e3535bb5cb8cf3ef1a3",
+        "rtl/SRAM23K256Init.v": "6a770e3e5c398b28e96bd316d968e88ee051fa6c8456658bcb2bd9e8c558e09e",
+        "rtl/SRAM23K256Probe.v": "24de3772390187e49fd7dea00ecdf6392a6d80f1d294cf9b965f3ba14d532f66",
+        "rtl/SRAM23K256Reporter.v": "dbca38abf429a889a58891169f0a107db3051ea3951f62fa4a8137550d1990f5",
+        "rtl/SRAM23K256SPI.v": "68374d672cb36d3021b3f7c0c3edf40e31530238e01ce53a68208423a17d9965",
+        "rtl/UnifiedSPI23K256.v": "d1e8b79bac9d4d59f8051edad6a666da134cc756879c784ae56a8101696616e6",
+        "rtl/femto_23k256_top.v": "074a6e50188a579cd76addb631b16e0d9b5a4e4372ebd330156dfd0ec07a6c37",
+        "rtl/femtorv32_quark_un_irq.v": "7a33e4b7fe2a906a66e40ab94c99fc4b71f2b7843647cdc749cbbecc0ec03d8c",
+        "rtl/flash_programmer_top.v": "cf609931bb73b776730d7c10ca0678b8640c0bfe8ff6e21b862205cdbe303dec",
+        "rtl/peripheral_uart_rx_tx_irq.v": "4b4f01b7d584c458abc89f162f1f30bb07784f3722663c1e63f5c839c30ce990",
+        "rtl/shared/Clock22m5.v": "bbcba7ea0f4a2faa1bf2eaeb5ffcdfe94d90373e385487b9cf463f36d5134fbf",
+        "rtl/shared/DataRAM.v": "87e03232c5cebebbec747e61ae51a73acdc02acd895c9d5318064a0f34d0b705",
+        "rtl/shared/FlashTestSPI.v": "df42cff0f02bf802c457f1a2f02251b2eee337c9b08bd921eebff0f44dcaea96",
+        "rtl/shared/MappedDataMemory.v": "d646c17f6d5340b652bcbf8720fd102b67aa92896b19419de6f044d470dbe2d2",
+        "rtl/shared/ResetSynchronizer.v": "60d3315af65043caeb7392e6520d8cecad5a287a66943431be8e8986b49a26d3",
+        "rtl/shared/SevenSegmentDisplay.v": "8c4fedb3578779f6c971abc20c202046ec22054282bc38ad90be23efefd835c7",
+        "rtl/shared/UartActivityLED.v": "7ecfa3116c4e2954e3c3eba470bc249229ec1d0551e7d26567e10ef5b7ececc1",
+        "rtl/shared/uart.v": "8da2933c212375a9bbb3a23078a23ee244a0d52da510e2e57c632fd9157f545d",
+        "rtl/sram23k256_probe_top.v": "9954eb3fe019cba09a968c3dc92d600a0f09f2e510b7289e61d9ceaedffc96b3"
+      },
+      "operand_cpi": 3.0,
+      "application_ms": 228.208533,
+      "slack_by_check": [
+        [
+          "Slow 1200mV 85C Model Setup 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "19.352"
+        ],
+        [
+          "Slow 1200mV 85C Model Hold 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "0.451"
+        ],
+        [
+          "Slow 1200mV 85C Model Recovery 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "36.272"
+        ],
+        [
+          "Slow 1200mV 85C Model Removal 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "2.038"
+        ],
+        [
+          "Slow 1200mV 85C Model Minimum Pulse Width 'clk_50'",
+          "9.858"
+        ],
+        [
+          "Slow 1200mV 85C Model Minimum Pulse Width 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "21.940"
+        ],
+        [
+          "Slow 1200mV 0C Model Setup 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "20.820"
+        ],
+        [
+          "Slow 1200mV 0C Model Hold 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "0.400"
+        ],
+        [
+          "Slow 1200mV 0C Model Recovery 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "36.775"
+        ],
+        [
+          "Slow 1200mV 0C Model Removal 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "1.822"
+        ],
+        [
+          "Slow 1200mV 0C Model Minimum Pulse Width 'clk_50'",
+          "9.855"
+        ],
+        [
+          "Slow 1200mV 0C Model Minimum Pulse Width 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "21.938"
+        ],
+        [
+          "Fast 1200mV 0C Model Setup 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "33.021"
+        ],
+        [
+          "Fast 1200mV 0C Model Hold 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "0.185"
+        ],
+        [
+          "Fast 1200mV 0C Model Recovery 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "40.520"
+        ],
+        [
+          "Fast 1200mV 0C Model Removal 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "0.862"
+        ],
+        [
+          "Fast 1200mV 0C Model Minimum Pulse Width 'clk_50'",
+          "9.423"
+        ],
+        [
+          "Fast 1200mV 0C Model Minimum Pulse Width 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "22.017"
+        ]
+      ]
+    },
+    {
+      "version": "v3",
+      "clock_hz": 22500000,
+      "operand_cycles": 640,
+      "instructions": 128,
+      "application_cycles": 5167590,
+      "logic_elements": 2124,
+      "registers": 906,
+      "m9k": 1,
+      "min_slack_ns": 0.186,
+      "peak_stack_bytes": 32,
+      "sources": {
+        "simulation": "femtoRV/build/fpga_v3/sim/calculator.log",
+        "operands": "femtoRV/build/fpga_v3/unit/cpu.log",
+        "fitter": "femtoRV/build/fpga_v3/quartus/output_files/fpga_v3.fit.rpt",
+        "timing": "femtoRV/build/fpga_v3/quartus/output_files/fpga_v3.sta.summary"
+      },
+      "rtl_sha256": {
+        "rtl/BootReporter.v": "60a6a567bef7605be2ea491ba952bf51faefff37b248bd3503ac62d45e5b5016",
+        "rtl/FemtoFlashSoc.v": "cb1bc5a37b079715b12f1999d19ad320123d67dbb5e90c1ffdedf89422cbff80",
+        "rtl/FirmwareImage.v": "66bb10e4963edf76fff3da40422d9464f22de76e8dda200d1de82f482e4fd919",
+        "rtl/FlashFirmwareLoader.v": "8fe55704ae6609a5abff8737c242efd033a098d2f6ba7e3535bb5cb8cf3ef1a3",
+        "rtl/M9KMacros.v": "5d89cc1c6614c8154dd619f76f4dd80417a5efe62511fdcfbf12cf996aacc850",
+        "rtl/RegisterFiles.v": "1deda29c4df91c4341265514930c5ab9c19b3e01e0089390e76faf001ff42d28",
+        "rtl/SRAM23K256Init.v": "6a770e3e5c398b28e96bd316d968e88ee051fa6c8456658bcb2bd9e8c558e09e",
+        "rtl/SRAM23K256Probe.v": "24de3772390187e49fd7dea00ecdf6392a6d80f1d294cf9b965f3ba14d532f66",
+        "rtl/SRAM23K256Reporter.v": "dbca38abf429a889a58891169f0a107db3051ea3951f62fa4a8137550d1990f5",
+        "rtl/SRAM23K256SPI.v": "68374d672cb36d3021b3f7c0c3edf40e31530238e01ce53a68208423a17d9965",
+        "rtl/UnifiedSPI23K256.v": "d1e8b79bac9d4d59f8051edad6a666da134cc756879c784ae56a8101696616e6",
+        "rtl/femto_23k256_top.v": "074a6e50188a579cd76addb631b16e0d9b5a4e4372ebd330156dfd0ec07a6c37",
+        "rtl/femtorv32_quark_un_irq.v": "86502bf9aa6031eb54b3f9a279d2329ffea87150ed0227ec7c89a30ea32801cd",
+        "rtl/flash_programmer_top.v": "cf609931bb73b776730d7c10ca0678b8640c0bfe8ff6e21b862205cdbe303dec",
+        "rtl/peripheral_uart_rx_tx_irq.v": "4b4f01b7d584c458abc89f162f1f30bb07784f3722663c1e63f5c839c30ce990",
+        "rtl/shared/Clock22m5.v": "bbcba7ea0f4a2faa1bf2eaeb5ffcdfe94d90373e385487b9cf463f36d5134fbf",
+        "rtl/shared/DataRAM.v": "87e03232c5cebebbec747e61ae51a73acdc02acd895c9d5318064a0f34d0b705",
+        "rtl/shared/FlashTestSPI.v": "df42cff0f02bf802c457f1a2f02251b2eee337c9b08bd921eebff0f44dcaea96",
+        "rtl/shared/MappedDataMemory.v": "d646c17f6d5340b652bcbf8720fd102b67aa92896b19419de6f044d470dbe2d2",
+        "rtl/shared/ResetSynchronizer.v": "60d3315af65043caeb7392e6520d8cecad5a287a66943431be8e8986b49a26d3",
+        "rtl/shared/SevenSegmentDisplay.v": "8c4fedb3578779f6c971abc20c202046ec22054282bc38ad90be23efefd835c7",
+        "rtl/shared/UartActivityLED.v": "7ecfa3116c4e2954e3c3eba470bc249229ec1d0551e7d26567e10ef5b7ececc1",
+        "rtl/shared/uart.v": "8da2933c212375a9bbb3a23078a23ee244a0d52da510e2e57c632fd9157f545d",
+        "rtl/sram23k256_probe_top.v": "9954eb3fe019cba09a968c3dc92d600a0f09f2e510b7289e61d9ceaedffc96b3"
+      },
+      "operand_cpi": 5.0,
+      "application_ms": 229.670667,
+      "slack_by_check": [
+        [
+          "Slow 1200mV 85C Model Setup 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "20.363"
+        ],
+        [
+          "Slow 1200mV 85C Model Hold 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "0.452"
+        ],
+        [
+          "Slow 1200mV 85C Model Recovery 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "36.650"
+        ],
+        [
+          "Slow 1200mV 85C Model Removal 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "1.777"
+        ],
+        [
+          "Slow 1200mV 85C Model Minimum Pulse Width 'clk_50'",
+          "9.858"
+        ],
+        [
+          "Slow 1200mV 85C Model Minimum Pulse Width 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "21.941"
+        ],
+        [
+          "Slow 1200mV 0C Model Setup 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "21.664"
+        ],
+        [
+          "Slow 1200mV 0C Model Hold 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "0.400"
+        ],
+        [
+          "Slow 1200mV 0C Model Recovery 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "37.274"
+        ],
+        [
+          "Slow 1200mV 0C Model Removal 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "1.592"
+        ],
+        [
+          "Slow 1200mV 0C Model Minimum Pulse Width 'clk_50'",
+          "9.855"
+        ],
+        [
+          "Slow 1200mV 0C Model Minimum Pulse Width 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "21.939"
+        ],
+        [
+          "Fast 1200mV 0C Model Setup 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "33.326"
+        ],
+        [
+          "Fast 1200mV 0C Model Hold 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "0.186"
+        ],
+        [
+          "Fast 1200mV 0C Model Recovery 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "40.863"
+        ],
+        [
+          "Fast 1200mV 0C Model Removal 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "0.741"
+        ],
+        [
+          "Fast 1200mV 0C Model Minimum Pulse Width 'clk_50'",
+          "9.423"
+        ],
+        [
+          "Fast 1200mV 0C Model Minimum Pulse Width 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "21.956"
+        ]
+      ]
+    },
+    {
+      "version": "v4",
+      "clock_hz": 22500000,
+      "operand_cycles": 512,
+      "instructions": 128,
+      "application_cycles": 4428137,
+      "logic_elements": 2177,
+      "registers": 906,
+      "m9k": 4,
+      "min_slack_ns": 0.186,
+      "peak_stack_bytes": 32,
+      "sources": {
+        "simulation": "femtoRV/build/fpga_v4/sim/calculator.log",
+        "operands": "femtoRV/build/fpga_v4/unit/cpu.log",
+        "fitter": "femtoRV/build/fpga_v4/quartus/output_files/fpga_v4.fit.rpt",
+        "timing": "femtoRV/build/fpga_v4/quartus/output_files/fpga_v4.sta.summary"
+      },
+      "rtl_sha256": {
+        "rtl/BootReporter.v": "60a6a567bef7605be2ea491ba952bf51faefff37b248bd3503ac62d45e5b5016",
+        "rtl/FemtoFlashSoc.v": "cb0d988043f39d80c531f1ba3855e4a0feab6d54421c65a42d996d2e03f3ef9f",
+        "rtl/FirmwareImage.v": "66bb10e4963edf76fff3da40422d9464f22de76e8dda200d1de82f482e4fd919",
+        "rtl/FlashFirmwareLoader.v": "8fe55704ae6609a5abff8737c242efd033a098d2f6ba7e3535bb5cb8cf3ef1a3",
+        "rtl/M9KMacros.v": "5d89cc1c6614c8154dd619f76f4dd80417a5efe62511fdcfbf12cf996aacc850",
+        "rtl/RegisterFiles.v": "1deda29c4df91c4341265514930c5ab9c19b3e01e0089390e76faf001ff42d28",
+        "rtl/SRAM23K256Init.v": "6a770e3e5c398b28e96bd316d968e88ee051fa6c8456658bcb2bd9e8c558e09e",
+        "rtl/SRAM23K256Probe.v": "24de3772390187e49fd7dea00ecdf6392a6d80f1d294cf9b965f3ba14d532f66",
+        "rtl/SRAM23K256Reporter.v": "dbca38abf429a889a58891169f0a107db3051ea3951f62fa4a8137550d1990f5",
+        "rtl/SRAM23K256SPI.v": "68374d672cb36d3021b3f7c0c3edf40e31530238e01ce53a68208423a17d9965",
+        "rtl/SmallDataMemories.v": "12141a2ee045af790ddbd9b88bb835e84e2dd9857301e1fc14d5373083199f4b",
+        "rtl/UnifiedSPI23K256.v": "d1e8b79bac9d4d59f8051edad6a666da134cc756879c784ae56a8101696616e6",
+        "rtl/femto_23k256_top.v": "074a6e50188a579cd76addb631b16e0d9b5a4e4372ebd330156dfd0ec07a6c37",
+        "rtl/femtorv32_quark_un_irq.v": "e40b10c49306ab4307e1764a5e0416f69c18fbce8ea2be7a086b2cb27cd82257",
+        "rtl/flash_programmer_top.v": "cf609931bb73b776730d7c10ca0678b8640c0bfe8ff6e21b862205cdbe303dec",
+        "rtl/peripheral_uart_rx_tx_irq.v": "4b4f01b7d584c458abc89f162f1f30bb07784f3722663c1e63f5c839c30ce990",
+        "rtl/shared/Clock22m5.v": "bbcba7ea0f4a2faa1bf2eaeb5ffcdfe94d90373e385487b9cf463f36d5134fbf",
+        "rtl/shared/DataRAM.v": "87e03232c5cebebbec747e61ae51a73acdc02acd895c9d5318064a0f34d0b705",
+        "rtl/shared/FlashTestSPI.v": "df42cff0f02bf802c457f1a2f02251b2eee337c9b08bd921eebff0f44dcaea96",
+        "rtl/shared/MappedDataMemory.v": "d646c17f6d5340b652bcbf8720fd102b67aa92896b19419de6f044d470dbe2d2",
+        "rtl/shared/ResetSynchronizer.v": "60d3315af65043caeb7392e6520d8cecad5a287a66943431be8e8986b49a26d3",
+        "rtl/shared/SevenSegmentDisplay.v": "8c4fedb3578779f6c971abc20c202046ec22054282bc38ad90be23efefd835c7",
+        "rtl/shared/UartActivityLED.v": "7ecfa3116c4e2954e3c3eba470bc249229ec1d0551e7d26567e10ef5b7ececc1",
+        "rtl/shared/uart.v": "8da2933c212375a9bbb3a23078a23ee244a0d52da510e2e57c632fd9157f545d",
+        "rtl/sram23k256_probe_top.v": "9954eb3fe019cba09a968c3dc92d600a0f09f2e510b7289e61d9ceaedffc96b3"
+      },
+      "operand_cpi": 4.0,
+      "application_ms": 196.806089,
+      "slack_by_check": [
+        [
+          "Slow 1200mV 85C Model Setup 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "18.080"
+        ],
+        [
+          "Slow 1200mV 85C Model Hold 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "0.452"
+        ],
+        [
+          "Slow 1200mV 85C Model Recovery 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "36.592"
+        ],
+        [
+          "Slow 1200mV 85C Model Removal 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "1.842"
+        ],
+        [
+          "Slow 1200mV 85C Model Minimum Pulse Width 'clk_50'",
+          "9.858"
+        ],
+        [
+          "Slow 1200mV 85C Model Minimum Pulse Width 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "21.938"
+        ],
+        [
+          "Slow 1200mV 0C Model Setup 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "19.638"
+        ],
+        [
+          "Slow 1200mV 0C Model Hold 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "0.401"
+        ],
+        [
+          "Slow 1200mV 0C Model Recovery 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "37.215"
+        ],
+        [
+          "Slow 1200mV 0C Model Removal 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "1.647"
+        ],
+        [
+          "Slow 1200mV 0C Model Minimum Pulse Width 'clk_50'",
+          "9.855"
+        ],
+        [
+          "Slow 1200mV 0C Model Minimum Pulse Width 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "21.937"
+        ],
+        [
+          "Fast 1200mV 0C Model Setup 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "32.569"
+        ],
+        [
+          "Fast 1200mV 0C Model Hold 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "0.186"
+        ],
+        [
+          "Fast 1200mV 0C Model Recovery 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "40.869"
+        ],
+        [
+          "Fast 1200mV 0C Model Removal 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "0.769"
+        ],
+        [
+          "Fast 1200mV 0C Model Minimum Pulse Width 'clk_50'",
+          "9.423"
+        ],
+        [
+          "Fast 1200mV 0C Model Minimum Pulse Width 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "21.955"
+        ]
+      ]
+    },
+    {
+      "version": "v5",
+      "clock_hz": 22500000,
+      "operand_cycles": 640,
+      "instructions": 128,
+      "application_cycles": 4444848,
+      "logic_elements": 3472,
+      "registers": 1994,
+      "m9k": 1,
+      "min_slack_ns": 0.186,
+      "peak_stack_bytes": 32,
+      "sources": {
+        "simulation": "femtoRV/build/fpga_v5/sim/calculator.log",
+        "operands": "femtoRV/build/fpga_v5/unit/cpu.log",
+        "fitter": "femtoRV/build/fpga_v5/quartus/output_files/fpga_v5.fit.rpt",
+        "timing": "femtoRV/build/fpga_v5/quartus/output_files/fpga_v5.sta.summary"
+      },
+      "rtl_sha256": {
+        "rtl/BootReporter.v": "60a6a567bef7605be2ea491ba952bf51faefff37b248bd3503ac62d45e5b5016",
+        "rtl/FemtoFlashSoc.v": "1d885fb6a2d2d1b36e31f66d9ae486ff7a90fe3c41c2ef07f20d461976debd38",
+        "rtl/FirmwareImage.v": "66bb10e4963edf76fff3da40422d9464f22de76e8dda200d1de82f482e4fd919",
+        "rtl/FlashFirmwareLoader.v": "8fe55704ae6609a5abff8737c242efd033a098d2f6ba7e3535bb5cb8cf3ef1a3",
+        "rtl/M9KMacros.v": "5d89cc1c6614c8154dd619f76f4dd80417a5efe62511fdcfbf12cf996aacc850",
+        "rtl/RegisterFiles.v": "1deda29c4df91c4341265514930c5ab9c19b3e01e0089390e76faf001ff42d28",
+        "rtl/SRAM23K256Init.v": "6a770e3e5c398b28e96bd316d968e88ee051fa6c8456658bcb2bd9e8c558e09e",
+        "rtl/SRAM23K256Probe.v": "24de3772390187e49fd7dea00ecdf6392a6d80f1d294cf9b965f3ba14d532f66",
+        "rtl/SRAM23K256Reporter.v": "dbca38abf429a889a58891169f0a107db3051ea3951f62fa4a8137550d1990f5",
+        "rtl/SRAM23K256SPI.v": "68374d672cb36d3021b3f7c0c3edf40e31530238e01ce53a68208423a17d9965",
+        "rtl/SmallDataMemories.v": "12141a2ee045af790ddbd9b88bb835e84e2dd9857301e1fc14d5373083199f4b",
+        "rtl/UnifiedSPI23K256.v": "d1e8b79bac9d4d59f8051edad6a666da134cc756879c784ae56a8101696616e6",
+        "rtl/femto_23k256_top.v": "074a6e50188a579cd76addb631b16e0d9b5a4e4372ebd330156dfd0ec07a6c37",
+        "rtl/femtorv32_quark_un_irq.v": "86502bf9aa6031eb54b3f9a279d2329ffea87150ed0227ec7c89a30ea32801cd",
+        "rtl/flash_programmer_top.v": "cf609931bb73b776730d7c10ca0678b8640c0bfe8ff6e21b862205cdbe303dec",
+        "rtl/peripheral_uart_rx_tx_irq.v": "4b4f01b7d584c458abc89f162f1f30bb07784f3722663c1e63f5c839c30ce990",
+        "rtl/shared/Clock22m5.v": "bbcba7ea0f4a2faa1bf2eaeb5ffcdfe94d90373e385487b9cf463f36d5134fbf",
+        "rtl/shared/DataRAM.v": "87e03232c5cebebbec747e61ae51a73acdc02acd895c9d5318064a0f34d0b705",
+        "rtl/shared/FlashTestSPI.v": "df42cff0f02bf802c457f1a2f02251b2eee337c9b08bd921eebff0f44dcaea96",
+        "rtl/shared/MappedDataMemory.v": "d646c17f6d5340b652bcbf8720fd102b67aa92896b19419de6f044d470dbe2d2",
+        "rtl/shared/ResetSynchronizer.v": "60d3315af65043caeb7392e6520d8cecad5a287a66943431be8e8986b49a26d3",
+        "rtl/shared/SevenSegmentDisplay.v": "8c4fedb3578779f6c971abc20c202046ec22054282bc38ad90be23efefd835c7",
+        "rtl/shared/UartActivityLED.v": "7ecfa3116c4e2954e3c3eba470bc249229ec1d0551e7d26567e10ef5b7ececc1",
+        "rtl/shared/uart.v": "8da2933c212375a9bbb3a23078a23ee244a0d52da510e2e57c632fd9157f545d",
+        "rtl/sram23k256_probe_top.v": "9954eb3fe019cba09a968c3dc92d600a0f09f2e510b7289e61d9ceaedffc96b3"
+      },
+      "operand_cpi": 5.0,
+      "application_ms": 197.5488,
+      "slack_by_check": [
+        [
+          "Slow 1200mV 85C Model Setup 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "19.129"
+        ],
+        [
+          "Slow 1200mV 85C Model Hold 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "0.452"
+        ],
+        [
+          "Slow 1200mV 85C Model Recovery 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "36.169"
+        ],
+        [
+          "Slow 1200mV 85C Model Removal 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "3.019"
+        ],
+        [
+          "Slow 1200mV 85C Model Minimum Pulse Width 'clk_50'",
+          "9.858"
+        ],
+        [
+          "Slow 1200mV 85C Model Minimum Pulse Width 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "21.942"
+        ],
+        [
+          "Slow 1200mV 0C Model Setup 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "20.501"
+        ],
+        [
+          "Slow 1200mV 0C Model Hold 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "0.401"
+        ],
+        [
+          "Slow 1200mV 0C Model Recovery 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "36.769"
+        ],
+        [
+          "Slow 1200mV 0C Model Removal 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "2.711"
+        ],
+        [
+          "Slow 1200mV 0C Model Minimum Pulse Width 'clk_50'",
+          "9.855"
+        ],
+        [
+          "Slow 1200mV 0C Model Minimum Pulse Width 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "21.938"
+        ],
+        [
+          "Fast 1200mV 0C Model Setup 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "32.969"
+        ],
+        [
+          "Fast 1200mV 0C Model Hold 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "0.186"
+        ],
+        [
+          "Fast 1200mV 0C Model Recovery 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "40.586"
+        ],
+        [
+          "Fast 1200mV 0C Model Removal 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "1.332"
+        ],
+        [
+          "Fast 1200mV 0C Model Minimum Pulse Width 'clk_50'",
+          "9.423"
+        ],
+        [
+          "Fast 1200mV 0C Model Minimum Pulse Width 'clock_source|pll|auto_generated|pll1|clk[0]'",
+          "21.956"
+        ]
+      ]
+    }
+  ]
+}

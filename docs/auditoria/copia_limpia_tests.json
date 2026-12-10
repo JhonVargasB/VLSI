@@ -1,0 +1,170 @@
+{
+  "source_commit": "20488b94a420840d0bb21bc062cf7c3d3588c202",
+  "method": "git archive, sin artefactos previos",
+  "command": "make test-all",
+  "result": "PASS",
+  "groups": [
+    {
+      "test": "base_run_units",
+      "pass": true,
+      "seconds": 0.228,
+      "log": "build/verification/base_run_units.log"
+    },
+    {
+      "test": "v3_run_units",
+      "pass": true,
+      "seconds": 0.232,
+      "log": "build/verification/v3_run_units.log"
+    },
+    {
+      "test": "base_run_tests_unit",
+      "pass": true,
+      "seconds": 0.293,
+      "log": "build/verification/base_run_tests_unit.log"
+    },
+    {
+      "test": "v3_run_tests_unit",
+      "pass": true,
+      "seconds": 0.292,
+      "log": "build/verification/v3_run_tests_unit.log"
+    },
+    {
+      "test": "base_test_init",
+      "pass": true,
+      "seconds": 0.304,
+      "log": "build/verification/base_test_init.log"
+    },
+    {
+      "test": "v3_test_init",
+      "pass": true,
+      "seconds": 0.301,
+      "log": "build/verification/v3_test_init.log"
+    },
+    {
+      "test": "base_test_ram_asm",
+      "pass": true,
+      "seconds": 7.588,
+      "log": "build/verification/base_test_ram_asm.log"
+    },
+    {
+      "test": "v3_test_ram_asm",
+      "pass": true,
+      "seconds": 8.791,
+      "log": "build/verification/v3_test_ram_asm.log"
+    },
+    {
+      "test": "base_run_tests_system",
+      "pass": true,
+      "seconds": 140.016,
+      "log": "build/verification/base_run_tests_system.log"
+    },
+    {
+      "test": "pico_client",
+      "pass": true,
+      "seconds": 0.079,
+      "log": "build/verification/pico_client.log"
+    },
+    {
+      "test": "v3_run_tests_system",
+      "pass": true,
+      "seconds": 154.941,
+      "log": "build/verification/v3_run_tests_system.log"
+    },
+    {
+      "test": "v4_run_units",
+      "pass": true,
+      "seconds": 0.225,
+      "log": "build/verification/v4_run_units.log"
+    },
+    {
+      "test": "v4_run_tests_unit",
+      "pass": true,
+      "seconds": 0.339,
+      "log": "build/verification/v4_run_tests_unit.log"
+    },
+    {
+      "test": "v4_test_init",
+      "pass": true,
+      "seconds": 0.361,
+      "log": "build/verification/v4_test_init.log"
+    },
+    {
+      "test": "v4_test_ram_asm",
+      "pass": true,
+      "seconds": 8.291,
+      "log": "build/verification/v4_test_ram_asm.log"
+    },
+    {
+      "test": "v4_run_tests_system",
+      "pass": true,
+      "seconds": 122.958,
+      "log": "build/verification/v4_run_tests_system.log"
+    },
+    {
+      "test": "v5_run_units",
+      "pass": true,
+      "seconds": 0.213,
+      "log": "build/verification/v5_run_units.log"
+    },
+    {
+      "test": "v5_run_tests_unit",
+      "pass": true,
+      "seconds": 0.286,
+      "log": "build/verification/v5_run_tests_unit.log"
+    },
+    {
+      "test": "v5_test_init",
+      "pass": true,
+      "seconds": 0.278,
+      "log": "build/verification/v5_test_init.log"
+    },
+    {
+      "test": "pico_sequence",
+      "pass": true,
+      "seconds": 152.886,
+      "log": "build/verification/pico_sequence.log"
+    },
+    {
+      "test": "v5_test_ram_asm",
+      "pass": true,
+      "seconds": 11.153,
+      "log": "build/verification/v5_test_ram_asm.log"
+    },
+    {
+      "test": "v5_run_tests_system",
+      "pass": true,
+      "seconds": 149.715,
+      "log": "build/verification/v5_run_tests_system.log"
+    },
+    {
+      "test": "v5_repeated",
+      "pass": true,
+      "seconds": 155.703,
+      "log": "build/verification/v5_repeated.log"
+    },
+    {
+      "test": "firmware_mismatch",
+      "pass": true,
+      "seconds": 36.71,
+      "log": "build/verification/firmware_mismatch.log"
+    },
+    {
+      "test": "generic_spi_irq_concurrency",
+      "pass": true,
+      "seconds": 1.885,
+      "log": "build/verification/generic_spi_irq_concurrency.log"
+    },
+    {
+      "test": "probe_full_array",
+      "pass": true,
+      "seconds": 23.137,
+      "log": "build/verification/probe_full_array.log"
+    },
+    {
+      "test": "uart_polling_irq",
+      "pass": true,
+      "seconds": 7.11,
+      "log": "build/verification/uart_polling_irq.log"
+    }
+  ]
+}

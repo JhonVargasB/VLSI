@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="260" viewBox="0 0 760 260">
+<rect width="760" height="260" fill="white"/>
+<text x="20" y="28" font-size="18" font-family="sans-serif">Elementos lógicos</text>
+<text x="20" y="72" font-family="sans-serif">BASE</text>
+<rect x="90" y="52" width="530.0" height="29" fill="#216b91"/>
+<text x="630.0" y="72" font-family="sans-serif">3617</text>
+<text x="20" y="118" font-family="sans-serif">V3</text>
+<rect x="90" y="98" width="311.23030135471384" height="29" fill="#216b91"/>
+<text x="411.23030135471384" y="118" font-family="sans-serif">2124</text>
+<text x="20" y="164" font-family="sans-serif">V4</text>
+<rect x="90" y="144" width="318.996405861211" height="29" fill="#216b91"/>
+<text x="418.996405861211" y="164" font-family="sans-serif">2177</text>
+<text x="20" y="210" font-family="sans-serif">V5</text>
+<rect x="90" y="190" width="508.7531103124136" height="29" fill="#216b91"/>
+<text x="608.7531103124136" y="210" font-family="sans-serif">3472</text>
+<text x="20" y="250" font-size="11" font-family="sans-serif">Informe Quartus, Cyclone IV EP4CE10E22C8</text>
+</svg>

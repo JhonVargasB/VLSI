@@ -1,6 +1,8 @@
+> Antecedente conservado. La documentación vigente está en [la portada](../../README.md).
+
 # Integración genérica de referencia: IRQ y SPI compartido
 
-La versión principal de placa es ahora la [calculadora RX/TX](../femtoRV/fpga_uart_calculator/README.md), con [cableado propio](CONEXIONES_FPGA.md). Esta guía conserva la integración genérica anterior y sus límites; `make test_referencia` ejecuta sus pruebas.
+La versión principal de placa es ahora la [calculadora RX/TX](../../experimental/fpga_uart_calculator/README.md), con [cableado propio](CONEXIONES_FPGA.md). Esta guía conserva la integración genérica anterior y sus límites; `make test_referencia` ejecuta sus pruebas.
 
 ## Fuentes activas
 

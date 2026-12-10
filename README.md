@@ -1,111 +1,74 @@
-# Repositorio de: Jhon Vargas
+# FemtoRV — Arquitecturas de memoria e interrupciones UART
 
-Proyecto de VLSI basado en FemtoRV: un procesador RISC-V con programa en Flash SPI, calculadora por UART e interrupciones. Se adapta a una FPGA Cyclone IV EP4CE10E22C8 de la placa RZ301.
+**Repositorio de: Jhon Vargas.** Proyecto del curso **Temas Avanzados en Sistemas Digitales**, basado en el procesador RISC-V FemtoRV proporcionado por el profesor. Se integran memorias, un controlador SPI compartido y una UART con interrupciones; las cuatro arquitecturas se adaptan a una FPGA Cyclone IV EP4CE10.
 
-## Montaje físico
+## Arquitectura
 
-![Montaje físico del sistema FemtoRV en FPGA](docs/imagenes/montaje_fisico.jpeg)
+El CPU accede a Flash, SRAM y UART mediante un bus de memoria, un decodificador y un multiplexor de lectura. La Flash contiene las instrucciones; la pila y las variables dependen de la versión. [Arquitectura y mapa](docs/arquitectura.md).
 
-Vista del montaje completo usado en las pruebas de la calculadora y del enlace UART FPGA–Pico. [Resultados de la prueba física](docs/PRUEBA_UART_ANALIZADOR.md).
+![Sistema con SPI compartido e interrupciones](docs/imagenes/arquitectura/sistema_final.png)
 
-## Implementación actual
+## UART con interrupciones
 
-La referencia del proyecto reúne **FemtoRV32 con CSR e interrupciones**, **SPI compartido entre Flash y RAM** y **UART mejorada con interrupciones RX/TX**. El CPU y los controladores se implementan en la FPGA. Las variantes V3, V4 y V5 cambian el banco de registros y las memorias de datos, como se indica en la tabla inferior.
+Mi aporte individual es la mejora del periférico UART: genera una interrupción al recibir un byte y otra al terminar una transmisión. La integración combina estas peticiones con la interrupción externa. Los CSR y el retorno `MRET` ya pertenecían al CPU de referencia.
 
-![Sistema completo: CPU, SPI compartido y UART con interrupciones](docs/imagenes/sistema_final.png)
+![UART mejorada](docs/imagenes/arquitectura/uart_mejorada.png)
 
-Este es el diagrama de referencia de la integración. V4 y V5 adaptan las memorias internas según la tabla de versiones.
+La demostración de concurrencia suma **1…32 = 528** durante la comunicación. Un benchmark separado compara polling e IRQ con el mismo trabajo y reloj. La calculadora es una aplicación de validación integrada y espera banderas de software. [Periférico, ISR y mediciones](docs/uart_interrupciones.md).
 
-### UART mejorada
+## SPI compartido
 
-![Periférico UART con interrupciones RX/TX](docs/imagenes/uart_mejorada.png)
+Flash y SRAM comparten SCK, MOSI y MISO, con un CS por dispositivo. El controlador mantiene detenido el acceso del CPU mediante `busy`. El RTL genérico y la adaptación a la SRAM 23K256 usan cabeceras distintas. [Protocolo y adaptación](docs/controlador_spi.md).
 
-- [CPU actual](femtoRV/fpga_base/rtl/femtorv32_quark_un_irq.v): `mtvec`, `mstatus`, `mepc`, entrada de interrupción y retorno con `mret`.
-- [UART mejorada](femtoRV/fpga_base/rtl/peripheral_uart_rx_tx_irq.v): recepción, transmisión e interrupciones; detectores síncronos de un ciclo.
-- [SPI unificado](femtoRV/fpga_base/rtl/UnifiedSPI23K256.v): un bus y dos selecciones de chip.
+## Versiones
 
-La portada corresponde a la UART mejorada. La [UART original y los cambios](docs/UART_INTERRUPCIONES.md) se conservan como referencia de su evolución.
-
-## Qué contiene
-
-La Raspberry Pi Pico envía operaciones como `12+3` o `24*98` por UART a 115200 baudios. Femto calcula y devuelve el resultado. La UART genera interrupciones al recibir un carácter y al terminar de transmitir; una ISR atiende ambas. El programa principal espera las banderas que actualiza esa rutina.
-
-La Flash W25Q128 guarda las instrucciones. La SRAM 23K256 se configura en modo secuencial y comparte SCK, MOSI y MISO con la Flash; cada chip tiene su propio CS. CPU y UART funcionan a 22,5 MHz mediante una PLL desde el oscilador de 50 MHz.
-
-| Versión | Banco de registros | Pila y variables | Carpeta |
+| Versión | Banco de registros 32 × 32 | Pila y variables | Código |
 |---|---|---|---|
-| Base | Registros internos | SRAM externa 23K256 | [fpga_base](femtoRV/fpga_base) |
-| V3 | SRAM síncrona de un puerto, en M9K | SRAM externa 23K256 | [fpga_v3](femtoRV/fpga_v3) |
-| V4 | SRAM con 1RW + 1R, en M9K | Dos memorias internas de 32 × 32 bits | [fpga_v4](femtoRV/fpga_v4) |
-| V5 | SRAM síncrona de un puerto, en M9K | Dos memorias internas de 16 × 32 bits con habilitación de escritura | [fpga_v5](femtoRV/fpga_v5) |
+| Base | Registros convencionales | SRAM externa | [fpga_base](femtoRV/fpga_base) |
+| V3 | SRAM síncrona 1RW | SRAM externa | [fpga_v3](femtoRV/fpga_v3) |
+| V4 | SRAM síncrona 1RW + 1R | Dos memorias internas 32 × 32 en M9K | [fpga_v4](femtoRV/fpga_v4) |
+| V5 | SRAM síncrona 1RW | Dos memorias internas 16 × 32 con CE | [fpga_v5](femtoRV/fpga_v5) |
 
-Los bancos de registros de todas las versiones están dentro de la FPGA. En V4 y V5 la 23K256 queda como memoria adicional desde 0x00020000. Las macros OpenRAM se adaptan a M9K; no son memorias ASIC fabricadas dentro de la FPGA.
+[Puertos, estados y latencias](docs/arquitecturas_memoria.md). El diseño genérico se conserva en [OpenLane](femtoRV/OpenLane); los antecedentes de FPGA están en [experimental](experimental/README.md).
 
-## Simular y ver las señales
+## Resultados
 
-Se necesitan Python 3, binutils RISC-V, Icarus Verilog y GTKWave. Para compilar la placa se usa Quartus Prime Lite con soporte Cyclone IV.
+La prueba aislada de 128 instrucciones mide **384 / 640 / 512 / 640 ciclos** en Base/V3/V4/V5. V4 usa un ciclo menos por instrucción que V3. La aplicación completa también refleja la ubicación de pila y variables.
+
+[Tabla regenerada, timing y gráficas](docs/resultados.md). Cada resultado identifica si procede de simulación, Quartus o una prueba física.
+
+## Simulación reproducible
 
 ```bash
+make setup
+make test-all
 make sim VARIANTE=v3
 make wave VARIANTE=v3
+make benchmark
+make results
 ```
 
-Cambiar `v3` por `base`, `v4` o `v5`. La simulación genera la captura FST; la vista de GTKWave incluye CPU, registros, interrupciones, UART y SPI. Los registros del banco síncrono se observan desde writeback, sin añadir puertos de lectura.
+Sólo se necesitan Python, Make, Icarus Verilog y binutils RISC-V para las pruebas. GTKWave permite ver las ondas. [Dependencias, pruebas y puntos de medida](docs/simulacion.md).
 
-## Cargar en la FPGA
+## Implementación FPGA
 
 ```bash
+export QUARTUS_ROOT=/ruta/a/quartus
+make firmware VARIANTE=v3
 make programador VARIANTE=v3
 make fpga VARIANTE=v3
 ```
 
-Estos comandos compilan; no programan la placa. En Quartus Programmer:
+Estos comandos compilan; no programan la placa. Primero se carga el programador de Flash correspondiente al firmware y después el diseño de ejecución de la misma versión. [Procedimiento y archivos SOF](docs/implementacion_fpga.md), [pines y cableado](docs/conexiones.md).
 
-1. Cargar el `.sof` del programador de la versión elegida y esperar `FLASH READY`.
-2. Cargar el `.sof` de ejecución de esa misma versión.
-3. Ejecutar el cliente [MicroPython de la Pico](pico/Prueba01/main.py).
+## Validación física
 
-**El `.sof` de ejecución no escribe la Flash. Al cambiar de versión hay que cargar primero su programador**, porque cada firmware utiliza su propio mapa de memoria. Reiniciar sólo el cliente de la Pico no cambia el programa de Femto.
+![Montaje físico del sistema](docs/imagenes/pruebas_fisicas/montaje_fisico.jpeg)
 
-Los archivos se generan en `femtoRV/build/`. Por ejemplo, V3 genera `flash_programmer_v3/quartus/output_files/flash_programmer_v3.sof` y `fpga_v3/quartus/output_files/fpga_v3.sof`. La base usa los nombres `flash_programmer` y `fpga_base`.
+Se conservan las capturas de UART y los resultados de la calculadora recibidos mediante Raspberry Pi Pico. Son evidencias de sesiones físicas concretas; la verificación regenerada de las cuatro versiones es por simulación y Quartus. [Evidencias y analizador lógico](docs/validacion_fisica.md).
 
-## Simulaciones
+## Referencias y créditos
 
-Las tres variantes pasaron doce operaciones, recepción/transmisión por UART, interrupciones y restauración de registros. También se comprobaron operandos distintos, dependencias, x0 y límites de las memorias internas. Quartus compiló las tres y verificó timing. [Resultados](docs/RESULTADOS_MEMORIAS.md).
+El CPU deriva del trabajo de Bruno Levy y Matthias Koch y del material del profesor [cicamargoba/VLSI](https://github.com/cicamargoba/VLSI) y [cicamargoba/femto_UN](https://github.com/cicamargoba/femto_UN). Las arquitecturas V3–V5 parten de [dmejiaho/femto_UN_versiones](https://github.com/dmejiaho/femto_UN_versiones) y [SebastianRodriguez05/femto_UN_Pruebas](https://github.com/SebastianRodriguez05/femto_UN_Pruebas).
 
-### V3
-
-![Simulación V3 en GTKWave](docs/imagenes/simulacion_v3.png)
-
-Banco de un puerto: rs1 y rs2 se leen en ciclos sucesivos. Pila y variables usan la 23K256 externa.
-
-### V4
-
-![Simulación V4 en GTKWave](docs/imagenes/simulacion_v4.png)
-
-El banco lee los dos operandos en paralelo. Pila y variables usan memorias internas independientes.
-
-## Prueba física UART
-
-Las [cuatro capturas de la sesión actual](docs/PRUEBA_UART_ANALIZADOR.md) muestran el envío, el eco, `98*98=9604` y doce operaciones consecutivas correctas en la consola de la Pico. También se comprobó previamente la capacidad completa de la SRAM externa. Las simulaciones y los informes de Quartus documentan por separado las variantes V3/V4/V5.
-
-## Conexiones y archivos
-
-![Sistema FPGA con Flash, SRAM y Raspberry Pi Pico](docs/imagenes/conexiones_sistema.svg)
-
-- [Conexiones de Flash, SRAM y Pico](docs/CONEXIONES_SPI.md).
-- [Interrupciones y UART](docs/UART_INTERRUPCIONES.md).
-- [Cliente Pico](pico/Prueba01/main.py): GP0/TX → FPGA74, FPGA76/TX → GP1/RX y GND común.
-- [Calculadora anterior con RAM interna](femtoRV/fpga_uart_calculator): conserva las pruebas físicas anteriores.
-- [Diseño original e integración anterior](femtoRV/README_ORIGEN.md).
-
-Cada carpeta de versión incluye Verilog, firmware ensamblador, pruebas, proyectos de compilación y vistas GTKWave. Los archivos grandes de ondas y los binarios se generan localmente.
-
-## De dónde se partió
-
-El sistema parte de los repositorios del profesor [cicamargoba/VLSI](https://github.com/cicamargoba/VLSI) y [cicamargoba/femto_UN](https://github.com/cicamargoba/femto_UN).
-
-Para V3, V4 y V5 se partió de las arquitecturas publicadas en [dmejiaho/femto_UN_versiones](https://github.com/dmejiaho/femto_UN_versiones) y [SebastianRodriguez05/femto_UN_Pruebas](https://github.com/SebastianRodriguez05/femto_UN_Pruebas). El RTL de esas variantes coincide entre ambos repositorios. Aquí se adaptaron sus interfaces y latencias a M9K, al reloj de la placa, a la UART con interrupciones y a las memorias SPI externas.
-
-
-Las rutas y commits de las implementaciones de partida se conservan en [referencias de memoria](docs/REFERENCIAS_MEMORIAS.md). [Créditos y licencias](TERCEROS.md).
+[Commits, rutas y autoría](docs/referencias.md) · [Licencias de terceros](TERCEROS.md).

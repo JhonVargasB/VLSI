@@ -1,0 +1,11 @@
+{
+  "variant": "base",
+  "views": {
+    "calculadora.gtkw": 99,
+    "operandos.gtkw": 8,
+    "programador_flash.gtkw": 25,
+    "prueba_ram.gtkw": 42
+  },
+  "result": "PASS",
+  "source": "cabeceras de ondas generadas"
+}

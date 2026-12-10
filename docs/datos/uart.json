@@ -1,0 +1,106 @@
+{
+  "base": {
+    "polling": {
+      "mode": 0,
+      "cycles": 2376,
+      "wait_cycles": 2071,
+      "useful": 96,
+      "useful_busy": 0,
+      "latency": 0,
+      "entry": 0,
+      "exit": 0,
+      "wire_cycles": 1953,
+      "busy_cycles": 2063
+    },
+    "irq": {
+      "mode": 1,
+      "cycles": 2105,
+      "wait_cycles": 1779,
+      "useful": 96,
+      "useful_busy": 96,
+      "latency": 3,
+      "entry": 10,
+      "exit": 7,
+      "wire_cycles": 1953,
+      "busy_cycles": 2063
+    }
+  },
+  "v3": {
+    "polling": {
+      "mode": 0,
+      "cycles": 2476,
+      "wait_cycles": 1969,
+      "useful": 96,
+      "useful_busy": 0,
+      "latency": 0,
+      "entry": 0,
+      "exit": 0,
+      "wire_cycles": 1953,
+      "busy_cycles": 1955
+    },
+    "irq": {
+      "mode": 1,
+      "cycles": 2020,
+      "wait_cycles": 1480,
+      "useful": 96,
+      "useful_busy": 96,
+      "latency": 4,
+      "entry": 16,
+      "exit": 11,
+      "wire_cycles": 1953,
+      "busy_cycles": 1955
+    }
+  },
+  "v4": {
+    "polling": {
+      "mode": 0,
+      "cycles": 2461,
+      "wait_cycles": 2055,
+      "useful": 96,
+      "useful_busy": 0,
+      "latency": 0,
+      "entry": 0,
+      "exit": 0,
+      "wire_cycles": 1953,
+      "busy_cycles": 2039
+    },
+    "irq": {
+      "mode": 1,
+      "cycles": 2093,
+      "wait_cycles": 1660,
+      "useful": 96,
+      "useful_busy": 96,
+      "latency": 4,
+      "entry": 13,
+      "exit": 9,
+      "wire_cycles": 1953,
+      "busy_cycles": 2039
+    }
+  },
+  "v5": {
+    "polling": {
+      "mode": 0,
+      "cycles": 2476,
+      "wait_cycles": 1969,
+      "useful": 96,
+      "useful_busy": 0,
+      "latency": 0,
+      "entry": 0,
+      "exit": 0,
+      "wire_cycles": 1953,
+      "busy_cycles": 1955
+    },
+    "irq": {
+      "mode": 1,
+      "cycles": 2020,
+      "wait_cycles": 1480,
+      "useful": 96,
+      "useful_busy": 96,
+      "latency": 4,
+      "entry": 16,
+      "exit": 11,
+      "wire_cycles": 1953,
+      "busy_cycles": 1955
+    }
+  }
+}

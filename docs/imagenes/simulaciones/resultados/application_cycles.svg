@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="260" viewBox="0 0 760 260">
+<rect width="760" height="260" fill="white"/>
+<text x="20" y="28" font-size="18" font-family="sans-serif">Ciclos: 12 operaciones UART</text>
+<text x="20" y="72" font-family="sans-serif">BASE</text>
+<rect x="90" y="52" width="526.6259049189274" height="29" fill="#216b91"/>
+<text x="626.6259049189274" y="72" font-family="sans-serif">5134692</text>
+<text x="20" y="118" font-family="sans-serif">V3</text>
+<rect x="90" y="98" width="530.0" height="29" fill="#216b91"/>
+<text x="630.0" y="118" font-family="sans-serif">5167590</text>
+<text x="20" y="164" font-family="sans-serif">V4</text>
+<rect x="90" y="144" width="454.159987537711" height="29" fill="#216b91"/>
+<text x="554.159987537711" y="164" font-family="sans-serif">4428137</text>
+<text x="20" y="210" font-family="sans-serif">V5</text>
+<rect x="90" y="190" width="455.8739064051134" height="29" fill="#216b91"/>
+<text x="555.8739064051134" y="210" font-family="sans-serif">4444848</text>
+<text x="20" y="250" font-size="11" font-family="sans-serif">Simulación, 22,5 MHz</text>
+</svg>

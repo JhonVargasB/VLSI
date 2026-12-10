@@ -1,0 +1,3 @@
+VCD info: dumpfile uart.vcd opened for output.
+METRICS: mode=1 cycles=2020 wait_cycles=1480 useful=96 useful_busy=96 latency=4 entry=16 exit=11 wire_cycles=1953 busy_cycles=1955
+PASS: same UART 115200/8N1, sum=528, Hola mundo + H, polling/IRQ workload

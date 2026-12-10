@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="260" viewBox="0 0 760 260">
+<rect width="760" height="260" fill="white"/>
+<text x="20" y="28" font-size="18" font-family="sans-serif">Ciclos: 128 instrucciones, memoria ideal</text>
+<text x="20" y="72" font-family="sans-serif">BASE</text>
+<rect x="90" y="52" width="318.0" height="29" fill="#216b91"/>
+<text x="418.0" y="72" font-family="sans-serif">384</text>
+<text x="20" y="118" font-family="sans-serif">V3</text>
+<rect x="90" y="98" width="530.0" height="29" fill="#216b91"/>
+<text x="630.0" y="118" font-family="sans-serif">640</text>
+<text x="20" y="164" font-family="sans-serif">V4</text>
+<rect x="90" y="144" width="424.0" height="29" fill="#216b91"/>
+<text x="524.0" y="164" font-family="sans-serif">512</text>
+<text x="20" y="210" font-family="sans-serif">V5</text>
+<rect x="90" y="190" width="530.0" height="29" fill="#216b91"/>
+<text x="630.0" y="210" font-family="sans-serif">640</text>
+<text x="20" y="250" font-size="11" font-family="sans-serif">Simulación, 22,5 MHz</text>
+</svg>

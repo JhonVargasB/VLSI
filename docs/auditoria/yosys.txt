@@ -1,0 +1,9 @@
+
+8. Executing CHECK pass (checking for obvious problems).
+checking module $paramod\uart\freq_hz=27000000\baud=115200..
+checking module $paramod\Unified_SPI_Controller\CLK_DIV=2..
+checking module $paramod\peripheral_uart_irq\clk_freq=27000000\baud=115200..
+checking module FemtoRV32..
+checking module femto..
+checking module tt_um_femto..
+found and reported 0 problems.

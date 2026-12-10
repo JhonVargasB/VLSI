@@ -8,4 +8,4 @@
 
 No se incluyen instaladores, PDK, bibliotecas de celdas, libros completos ni herramientas de terceros. Los archivos auxiliares y diagramas de aprendizaje mantienen su contexto de origen.
 
-Las variantes de memoria V3/V4/V5 se basan en dmejiaho/femto_UN_versiones y SebastianRodriguez05/femto_UN_Pruebas. La adaptación FPGA y los commits consultados se documentan en docs/REFERENCIAS_MEMORIAS.md.
+Las variantes de memoria V3/V4/V5 se basan en dmejiaho/femto_UN_versiones y SebastianRodriguez05/femto_UN_Pruebas. La adaptación FPGA y los commits consultados se documentan en docs/referencias.md.

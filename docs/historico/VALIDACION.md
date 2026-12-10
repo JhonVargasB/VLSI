@@ -1,4 +1,6 @@
-> Esta página describe la integración anterior. Para las versiones actuales ver [README](../README.md) y [resultados de memorias](RESULTADOS_MEMORIAS.md).
+> Antecedente conservado. La documentación vigente está en [la portada](../../README.md).
+
+> Esta página describe la integración anterior. Para las versiones actuales ver [README](../../README.md) y [resultados de memorias](RESULTADOS_MEMORIAS.md).
 
 # Validación
 
@@ -26,4 +28,4 @@ Se excluyen de Git los binarios y VCD generados. Cada rama permite regenerar sus
 - JTAG: configuración correcta, checksum 00422DB8.
 - Prueba física comunicada desde la consola de la Pico: PASS para 12+3, 12*34, 81/5, 5+6 y 9999+9999. La división es entera.
 
-La [transcripción](PRUEBA_FISICA_CALCULADORA.md) documenta la evidencia física; el [manifiesto](../femtoRV/fpga_uart_calculator/VALIDACION.json) y las evidencias de la variante registran sus resultados. La UART de esta variante utiliza temporización fraccional a 115200; las limitaciones del motor histórico indicadas arriba corresponden a la integración genérica anterior. No se afirma validación física de RAM SPI, FIFO RX ni tráfico continuo sin control de flujo.
+La [transcripción](PRUEBA_FISICA_CALCULADORA.md) documenta la evidencia física; el [manifiesto](../../experimental/fpga_uart_calculator/VALIDACION.json) y las evidencias de la variante registran sus resultados. La UART de esta variante utiliza temporización fraccional a 115200; las limitaciones del motor histórico indicadas arriba corresponden a la integración genérica anterior. No se afirma validación física de RAM SPI, FIFO RX ni tráfico continuo sin control de flujo.
