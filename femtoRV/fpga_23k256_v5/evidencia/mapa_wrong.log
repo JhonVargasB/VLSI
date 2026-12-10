@@ -1,0 +1,1 @@
+PASS: REPRODUCED phantom 0x35 after '= 15' with base firmware on V5 hardware (64-byte stack alias)

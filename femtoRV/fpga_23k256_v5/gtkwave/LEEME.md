@@ -1,7 +1,7 @@
-# GTKWave V5
+# GTKWave
 
-make sim_gtkwave genera la captura y ejecuta las 12 operaciones. make wave abre CPU, observaciones de registros ABI, banco M9K, IRQ, buses, UART y SRAM. make wave_programmer y make wave_ram muestran otras fases.
+make sim_gtkwave genera calculator.fst. make wave muestra CPU, registros, IRQ y los buses. make wave_programmer muestra el cargador Flash. make wave_ram muestra sólo la configuración inicial de 23K256.
 
-CPU: 1 FETCH, 2 WAIT_INSTR, 4 EXECUTE, 8 WAIT_ALU/MEM, 16 READ_RS2 (V3/V5), 32 READ_DONE. Las observaciones observe_* se actualizan al escribir rd; no son puertos extra de la SRAM del banco. No se vuelca la matriz completa del banco.
+runtime_selected=0: programador separado de Flash. runtime_selected=1 y cpu_resetn=0: configuración 01 40 / 05. cpu_resetn=1: el programa ASM empieza con Hola mundo y ejecuta la calculadora. La configuración no recorre la RAM.
 
-En simulación, el test inicial de SRAM usa 32 palabras; hardware usa la prueba completa. Las vistas guardadas se ajustan a la captura generada, cerca del inicio del CPU. El nombre instr[31:2] refleja los bits almacenados por el núcleo.
+Los estados de CPU y del controlador SPI pertenecen a módulos distintos. En las variantes síncronas, observe_* representa el valor escrito en el banco, sin puertos de lectura adicionales. Los tiempos de las vistas corresponden a esta captura.

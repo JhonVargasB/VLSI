@@ -3,7 +3,7 @@ Timing Analyzer Summary
 ------------------------------------------------------------
 
 Type  : Slow 1200mV 85C Model Setup 'clock_source|pll|auto_generated|pll1|clk[0]'
-Slack : 20.631
+Slack : 19.129
 TNS   : 0.000
 
 Type  : Slow 1200mV 85C Model Hold 'clock_source|pll|auto_generated|pll1|clk[0]'
@@ -11,11 +11,11 @@ Slack : 0.452
 TNS   : 0.000
 
 Type  : Slow 1200mV 85C Model Recovery 'clock_source|pll|auto_generated|pll1|clk[0]'
-Slack : 36.683
+Slack : 36.169
 TNS   : 0.000
 
 Type  : Slow 1200mV 85C Model Removal 'clock_source|pll|auto_generated|pll1|clk[0]'
-Slack : 2.858
+Slack : 3.019
 TNS   : 0.000
 
 Type  : Slow 1200mV 85C Model Minimum Pulse Width 'clk_50'
@@ -27,19 +27,19 @@ Slack : 21.942
 TNS   : 0.000
 
 Type  : Slow 1200mV 0C Model Setup 'clock_source|pll|auto_generated|pll1|clk[0]'
-Slack : 21.898
+Slack : 20.501
 TNS   : 0.000
 
 Type  : Slow 1200mV 0C Model Hold 'clock_source|pll|auto_generated|pll1|clk[0]'
-Slack : 0.400
+Slack : 0.401
 TNS   : 0.000
 
 Type  : Slow 1200mV 0C Model Recovery 'clock_source|pll|auto_generated|pll1|clk[0]'
-Slack : 37.168
+Slack : 36.769
 TNS   : 0.000
 
 Type  : Slow 1200mV 0C Model Removal 'clock_source|pll|auto_generated|pll1|clk[0]'
-Slack : 2.558
+Slack : 2.711
 TNS   : 0.000
 
 Type  : Slow 1200mV 0C Model Minimum Pulse Width 'clk_50'
@@ -51,7 +51,7 @@ Slack : 21.938
 TNS   : 0.000
 
 Type  : Fast 1200mV 0C Model Setup 'clock_source|pll|auto_generated|pll1|clk[0]'
-Slack : 33.744
+Slack : 32.969
 TNS   : 0.000
 
 Type  : Fast 1200mV 0C Model Hold 'clock_source|pll|auto_generated|pll1|clk[0]'
@@ -59,11 +59,11 @@ Slack : 0.186
 TNS   : 0.000
 
 Type  : Fast 1200mV 0C Model Recovery 'clock_source|pll|auto_generated|pll1|clk[0]'
-Slack : 40.814
+Slack : 40.586
 TNS   : 0.000
 
 Type  : Fast 1200mV 0C Model Removal 'clock_source|pll|auto_generated|pll1|clk[0]'
-Slack : 1.226
+Slack : 1.332
 TNS   : 0.000
 
 Type  : Fast 1200mV 0C Model Minimum Pulse Width 'clk_50'

@@ -260,7 +260,7 @@ isr_done:
     addi sp, sp, 16
     mret
 .section .rodata
-banner:        .asciz "CALC 23K256 IRQ\n0..9999: + - * / (entera)\n> "
+banner:        .asciz "Hola mundo\nCALC 23K256 IRQ\n0..9999: + - * / (entera)\n> "
 result_prefix: .asciz "= "
 prompt:        .asciz "\n> "
 bad_format:    .asciz "ERR formato"

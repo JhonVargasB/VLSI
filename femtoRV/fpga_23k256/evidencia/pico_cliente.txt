@@ -1,0 +1,1 @@
+Client framing regression: 8 tests PASS. Pending bytes prevent TX; wrong echoes are not skipped; malformed tail reported; partial input resynchronization; main loop survives echo mismatch. Physical cause not confirmed.

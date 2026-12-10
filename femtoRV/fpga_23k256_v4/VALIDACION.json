@@ -1,26 +1,35 @@
 {
-  "flash_programmer_v4": {
-    "logic_elements": 2302,
-    "registers": 996,
-    "M9K": 0,
-    "minimum_slack_ns": 0.186,
-    "sof_sha256": "8ada3ac40eabe68538e2e6333c74b86128aa1458e9df6d940c84d9c9e239d7eb"
-  },
-  "femto_23k256_v4": {
-    "logic_elements": 3027,
-    "registers": 1258,
-    "M9K": 4,
-    "minimum_slack_ns": 0.186,
-    "sof_sha256": "6a1fa091b6ff5b868bdbb62c0cac67324b2beaa3c67d036ab40f9c04f234ffdf"
-  },
+  "boot": "WRSR/RDSR only; no array access; no hardware RAM self-test",
+  "hello": "Hola mundo emitted by CPU",
   "simulation": {
     "cases": 12,
     "result": "PASS",
-    "operand_cycles": 512,
-    "calc_cycles": 4428308,
-    "isr_restored": 295
+    "isr_restored": 306,
+    "calc_cycles": 4428137,
+    "signals_verified": 172,
+    "cpu_start_ps": 8620780458
   },
+  "asm_diagnostic": "PASS 32 words and injected data corruption; hardware firmware tests 8192 words",
   "physical": "NOT PROGRAMMED",
-  "origin_commit": "19c063dc4343cc279ce06b0f8e3d751dcb936b67",
-  "external_ram_window": "0002xxxx"
+  "femto_23k256_v4": {
+    "sof_sha256": "0fde29bfba16d2513c0c6f01a440c3cc8ae855fba337636982b4ad38da7a8ada",
+    "minimum_slack_ns": 0.186,
+    "logic_elements": 2177,
+    "registers": 906,
+    "M9K": 4
+  },
+  "flash_programmer_v4": {
+    "sof_sha256": "a9b3e9676c677124298d496e2b67be904f03f44d3b8a5d0c2406430a34bb6af9",
+    "minimum_slack_ns": 0.186,
+    "logic_elements": 2312,
+    "registers": 996,
+    "M9K": 0
+  },
+  "flash_programmer_v4_ram_test": {
+    "sof_sha256": "6845afda366ef1b58b2d68fb4a6491cc5d81655c61b0661030c5a884b4a84015",
+    "minimum_slack_ns": 0.186,
+    "logic_elements": 1884,
+    "registers": 992,
+    "M9K": 0
+  }
 }

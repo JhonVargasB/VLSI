@@ -19,7 +19,7 @@ module calculator_tb;
  .clk_50(clk),.reset_n(loader_resetn),.switch_n(switches),.uart_rx(rx),.uart_tx(load_tx),.debug_clk(),
  .segment_n(),.digit_n(),.led_n(),.spi_cs_flash_n(load_cs),.spi_cs_ram_n(load_ram_cs),.spi_sck(load_sck),.spi_mosi(load_mosi),.spi_miso(miso));
  tri1 miso;
- femto_23k256_top #(.SPI_CLK_DIV(SPI_DIV),.RAM_HALF_DIV(1),.RAM_WORDS(32)) dut(
+ femto_23k256_top #(.SPI_CLK_DIV(SPI_DIV),.RAM_HALF_DIV(1)) dut(
   .clk_50(clk),.reset_n(resetn),.switch_n(switches),.uart_rx(rx),.uart_tx(runtime_tx),.debug_clk(),
   .segment_n(),.digit_n(),.led_n(),.spi_cs_flash_n(runtime_cs),.spi_cs_ram_n(runtime_ram_cs),.spi_sck(runtime_sck),.spi_mosi(runtime_mosi),.spi_miso(miso));
  flash_model #(.BLOCKS(BLOCKS)) flash(.clk(dut.clk),.abort_frame(!loader_resetn),.cpu_owner(dut.cpu_resetn),
@@ -32,6 +32,12 @@ module calculator_tb;
  end
  always @(posedge cs_n)if(runtime_selected && loader_resetn && flash.bits>0)
   if(flash.command!=8'h03)$fatal(1,"Runtime sent non-read Flash command %h",flash.command);
+ // Runtime initialization must not touch SRAM-array contents.
+ initial begin #1;ram.memory[16'h1234]=8'ha7;end
+ always @(posedge dut.cpu_resetn)begin
+  if(ram.read_frames!=0 || ram.write_frames!=0 || ram.memory[16'h1234]!==8'ha7)
+   $fatal(1,"Initialization modified SRAM array");
+ end
  reg [7:0] received[0:8191];
  reg [31:0] arch[0:31];
  reg [31:0] saved_t0,saved_t1,saved_t2,saved_t3,saved_sp;
@@ -142,7 +148,7 @@ module calculator_tb;
   wait(programmer.done);
   if(load_ram_cs!==1)$fatal(1,"Programmer selected RAM");
   @(negedge clk);resetn=1;
-  expect_text($sformatf("23K256 START%cMODE 40 OK%cBOUNDARY OK%cPASS A 32768 BYTES%cPASS B 32768 BYTES%c23K256 PASS%c",10,10,10,10,10,10));
+  expect_text($sformatf("Hola mundo%c",10));
   expect_text($sformatf("CALC V4 SPI IRQ%c0..9999: + - * / (entera)%c> ",10,10));
   calculate("7+5","= 12",12,0);
   calculate("3-8","= -5",32'hfffffffb,0);
@@ -160,7 +166,7 @@ module calculator_tb;
   if(tx_irqs<100 || dut.irq_count<rx_irqs+tx_irqs-2)$fatal(1,"TX/CPU IRQ accounting");
   if(flash.erase_count!=1 || flash.program_count!=BLOCKS || flash.cpu_reads<100)
    $fatal(1,"Flash programming/execution mismatch");
-  if(ram.read_frames<67 || ram.write_frames<67)$fatal(1,"External SRAM not exercised by CPU");
+  if(ram.read_frames<1 || ram.write_frames<1)$fatal(1,"External SRAM not exercised by CPU");
   $display("EXTERNAL_RAM_FRAMES: reads=%0d writes=%0d",ram.read_frames,ram.write_frames);
   $display("MEMORY_TRAFFIC: stack_rd=%0d stack_wr=%0d var_rd=%0d var_wr=%0d",stack_reads,stack_writes,variable_reads,variable_writes);
   if(variable_reads==0 || variable_writes==0)$fatal(1,"Internal variables unused");

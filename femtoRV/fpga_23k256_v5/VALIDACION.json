@@ -1,39 +1,35 @@
 {
-  "flash_programmer_v5": {
-    "logic_elements": 2302,
-    "registers": 996,
-    "M9K": 0,
-    "minimum_slack_ns": 0.186,
-    "sof_sha256": "935682385e85fef2e4d43d866ddb2d5311c7ef2067fa45d63e38d90d5de0486d"
-  },
-  "femto_23k256_v5": {
-    "logic_elements": 4242,
-    "registers": 2346,
-    "M9K": 1,
-    "minimum_slack_ns": 0.186,
-    "sof_sha256": "f911b223b29b064d3d00ea1f97eee760331bbf056c987f525bcf743af21be574"
-  },
+  "boot": "WRSR/RDSR only; no array access; no hardware RAM self-test",
+  "hello": "Hola mundo emitted by CPU",
   "simulation": {
     "cases": 12,
     "result": "PASS",
-    "operand_cycles": 640,
-    "calc_cycles": 4444861,
-    "isr_restored": 295
+    "isr_restored": 306,
+    "calc_cycles": 4444848,
+    "signals_verified": 172,
+    "cpu_start_ps": 8620780458
   },
+  "asm_diagnostic": "PASS 32 words and injected data corruption; hardware firmware tests 8192 words",
   "physical": "NOT PROGRAMMED",
-  "origin_commit": "d48ba54b4373f8cfdf119d85e980542935044e24",
-  "external_ram_window": "0002xxxx",
-  "repeated_operations": {
-    "result": "PASS simulation only",
-    "sequence": [
-      "blank line synchronization",
-      "12+3=15",
-      "24*98=2352",
-      "15*78=1170"
-    ],
-    "repetitions": 3,
-    "RX_bytes": 52,
-    "ISR_restores": 236,
-    "physical_fault": "Reported by user; NOT reproduced in behavioral simulation. Cause not confirmed."
+  "femto_23k256_v5": {
+    "sof_sha256": "c3b89939cff0dbef90465d431a0c0e17091f7aaf27cb5f661c9840ae7aeb8213",
+    "minimum_slack_ns": 0.186,
+    "logic_elements": 3472,
+    "registers": 1994,
+    "M9K": 1
+  },
+  "flash_programmer_v5": {
+    "sof_sha256": "125e0d891e8eda80892101c62f12c302e2e4803d7ed52e7004067a149dfcc56c",
+    "minimum_slack_ns": 0.186,
+    "logic_elements": 2312,
+    "registers": 996,
+    "M9K": 0
+  },
+  "flash_programmer_v5_ram_test": {
+    "sof_sha256": "fa9271bf2bdac1e4c54688b148d418c6e968b4fe6e2c8a3a93d777b1380d2198",
+    "minimum_slack_ns": 0.186,
+    "logic_elements": 1884,
+    "registers": 992,
+    "M9K": 0
   }
 }

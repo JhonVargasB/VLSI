@@ -1,6 +1,6 @@
 module femto_23k256_top #(
  parameter SPI_CLK_DIV=2,
- parameter RAM_HALF_DIV=16,parameter RAM_WORDS=8192
+ parameter RAM_HALF_DIV=16
 )(input wire clk_50,input wire reset_n,input wire [3:0] switch_n,
  input wire uart_rx,output wire uart_tx,output wire debug_clk,
  output wire [7:0] segment_n,output wire [3:0] digit_n,output wire [3:0] led_n,
@@ -8,8 +8,7 @@ module femto_23k256_top #(
  output wire spi_sck,output wire spi_mosi,input wire spi_miso);
  wire clk,locked,resetn,cpu_resetn,ram_done,ram_failed;
  wire [7:0] ram_error,ram_state;
- wire [15:0] ram_failure_address;
- wire ram_cs,ram_sck,ram_mosi,ram_tx,cpu_ram_cs;
+ wire ram_cs,ram_sck,ram_mosi,cpu_ram_cs;
  wire cpu_cs,cpu_sck,cpu_mosi,cpu_tx;
  wire [15:0] cpu_debug;
  wire [31:0] sum,irq_count,calculation_done;
@@ -33,11 +32,11 @@ module femto_23k256_top #(
  assign spi_cs_ram_n=ram_done ? cpu_ram_cs:ram_cs;
  assign spi_sck=ram_done ? cpu_sck:ram_sck;
  assign spi_mosi=ram_done ? cpu_mosi:ram_mosi;
- assign uart_tx=ram_done ? cpu_tx:ram_tx;
- SRAM23K256Probe #(.HALF_DIV(RAM_HALF_DIV),.BOOT_CYCLES(1),.WORDS(RAM_WORDS)) ram_probe(
+ assign uart_tx=ram_done ? cpu_tx:1'b1;
+ SRAM23K256Init #(.HALF_DIV(RAM_HALF_DIV)) ram_init(
  .clk(clk),.resetn(resetn),.miso(spi_miso),
- .cs_n(ram_cs),.sck(ram_sck),.mosi(ram_mosi),.tx(ram_tx),.done(ram_done),.failed(ram_failed),
- .error_code(ram_error),.failure_address(ram_failure_address),.debug_state(ram_state));
+ .cs_n(ram_cs),.sck(ram_sck),.mosi(ram_mosi),.done(ram_done),.failed(ram_failed),
+ .error_code(ram_error),.debug_state(ram_state));
  FemtoFlashSoc #(.SPI_CLK_DIV(SPI_CLK_DIV)) soc(.clk(clk),.resetn(cpu_resetn),.external_irq(switch_sync[3]),.uart_rx(uart_rx),
  .spi_miso(spi_miso),.spi_mosi(cpu_mosi),.spi_sck(cpu_sck),.spi_cs_n(cpu_cs),.spi_cs_ram_n(cpu_ram_cs),.uart_tx(cpu_tx),
  .debug_select(switch_sync),.debug_value(cpu_debug),.debug_sum(sum),.debug_irq_count(irq_count),.debug_done(calculation_done),

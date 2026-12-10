@@ -1,10 +1,10 @@
 [*] GTKWave - FemtoRV / Flash / 23K256 / IRQ UART
 [size] 1600 950
-[timestart] 8578160000
+[timestart] 8617240000
 [treeopen] calculator_tb.
 [treeopen] calculator_tb.dut.
 [treeopen] calculator_tb.dut.soc.
-*-21.0 8578160000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+*-14.0 8617240000 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
 [sst_width] 290
 [signals_width] 330
 [sst_expanded] 1
@@ -40,39 +40,35 @@ calculator_tb.dut.cpu_resetn
 [color] 2
 +{MISO / FPGA75} calculator_tb.miso
 @200
--CONFIGURACION / PRUEBA 23K256
+-CONFIGURACION 23K256 / SIN PRUEBA DE RAM
 @22
-calculator_tb.dut.ram_probe.state[7:0]
+calculator_tb.dut.ram_init.state[7:0]
 @22
-calculator_tb.dut.ram_probe.command[7:0]
+calculator_tb.dut.ram_init.command[7:0]
 @22
-calculator_tb.dut.ram_probe.address[15:0]
 @22
-calculator_tb.dut.ram_probe.payload[31:0]
 @22
-calculator_tb.dut.ram_probe.data[31:0]
+calculator_tb.dut.ram_init.data[31:0]
 @28
-calculator_tb.dut.ram_probe.spi_busy
 @28
-calculator_tb.dut.ram_probe.valid
+calculator_tb.dut.ram_init.valid
 @28
-calculator_tb.dut.ram_probe.second_pattern
 @28
-calculator_tb.dut.ram_probe.done
+calculator_tb.dut.ram_init.done
 @28
-calculator_tb.dut.ram_probe.failed
+calculator_tb.dut.ram_init.failed
 @22
-calculator_tb.dut.ram_probe.error_code[7:0]
+calculator_tb.dut.ram_init.error_code[7:0]
 @22
 calculator_tb.ram.mode[7:0]
 @200
 -MOTOR SPI / SRAM
 @28
-calculator_tb.dut.ram_probe.engine.busy
+calculator_tb.dut.ram_init.engine.busy
 @28
-calculator_tb.dut.ram_probe.engine.valid
+calculator_tb.dut.ram_init.engine.valid
 @22
-calculator_tb.dut.ram_probe.engine.data[31:0]
+calculator_tb.dut.ram_init.engine.data[31:0]
 @200
 -MAPPED / SPI UNIFICADO
 @22

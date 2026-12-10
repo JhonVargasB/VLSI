@@ -32,6 +32,12 @@ module calculator_tb;
  end
  always @(posedge cs_n)if(runtime_selected && loader_resetn && flash.bits>0)
   if(flash.command!=8'h03)$fatal(1,"Runtime sent non-read Flash command %h",flash.command);
+ // Runtime initialization must not touch SRAM-array contents.
+ initial begin #1;ram.memory[16'h1234]=8'ha7;end
+ always @(posedge dut.cpu_resetn)begin
+  if(ram.read_frames!=0 || ram.write_frames!=0 || ram.memory[16'h1234]!==8'ha7)
+   $fatal(1,"Initialization modified SRAM array");
+ end
  reg [7:0] received[0:8191];
  reg [31:0] arch[0:31];
  reg [31:0] saved_t0,saved_t1,saved_t2,saved_t3,saved_sp;
@@ -141,7 +147,7 @@ module calculator_tb;
   wait(programmer.done);
   if(load_ram_cs!==1)$fatal(1,"Programmer selected RAM");
   @(negedge clk);resetn=1;
-  expect_text($sformatf("23K256 START%cMODE 40 OK%cBOUNDARY OK%cPASS A 32768 BYTES%cPASS B 32768 BYTES%c23K256 PASS%c",10,10,10,10,10,10));
+  expect_text($sformatf("Hola mundo%c",10));
   expect_text($sformatf("CALC 23K256 IRQ%c0..9999: + - * / (entera)%c> ",10,10));
   calculate("7+5","= 12",12,0);
   calculate("3-8","= -5",32'hfffffffb,0);
@@ -159,7 +165,7 @@ module calculator_tb;
   if(tx_irqs<100 || dut.irq_count<rx_irqs+tx_irqs-2)$fatal(1,"TX/CPU IRQ accounting");
   if(flash.erase_count!=1 || flash.program_count!=BLOCKS || flash.cpu_reads<100)
    $fatal(1,"Flash programming/execution mismatch");
-  if(ram.read_frames<16500 || ram.write_frames<16500)$fatal(1,"External SRAM not exercised by CPU");
+  if(ram.read_frames<100 || ram.write_frames<100)$fatal(1,"External SRAM not exercised by CPU");
   $display("EXTERNAL_RAM_FRAMES: reads=%0d writes=%0d",ram.read_frames,ram.write_frames);
   $display("MEMORY_TRAFFIC: stack_rd=%0d stack_wr=%0d var_rd=%0d var_wr=%0d",stack_reads,stack_writes,variable_reads,variable_writes);
   if(stack_reads==0 || stack_writes==0) $fatal(1,"Stack not exercised");

@@ -1,14 +1,14 @@
-Fitter Status : Successful - Wed Dec  9 07:41:29 2026
+Fitter Status : Successful - Wed Dec  9 14:31:11 2026
 Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
 Revision Name : femto_23k256_v5
 Top-level Entity Name : femto_23k256_top
 Family : Cyclone IV E
 Device : EP4CE10E22C8
 Timing Models : Final
-Total logic elements : 4,242 / 10,320 ( 41 % )
-    Total combinational functions : 3,611 / 10,320 ( 35 % )
-    Dedicated logic registers : 2,346 / 10,320 ( 23 % )
-Total registers : 2346
+Total logic elements : 3,472 / 10,320 ( 34 % )
+    Total combinational functions : 2,842 / 10,320 ( 28 % )
+    Dedicated logic registers : 1,994 / 10,320 ( 19 % )
+Total registers : 1994
 Total pins : 30 / 92 ( 33 % )
 Total virtual pins : 0
 Total memory bits : 1,024 / 423,936 ( < 1 % )

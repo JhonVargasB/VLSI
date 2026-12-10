@@ -3,5 +3,8 @@
   "changes": "SRAM autonomous test, shared SPI RAM16/Flash24 controller with RMW masks; external stack/data, CS FPGA73",
   "device_datasheet": "Microchip DS20002100H",
   "existing_cpu_uart_pll": "Retained unchanged; no changes to memory V3/V4/V5 branches",
-  "separation": "flash_programmer_top programs/verifies Flash; femto_23k256_top has no loader/image instance and only reads Flash"
+  "separation": "flash_programmer_top programs/verifies Flash; femto_23k256_top has no loader/image instance and only reads Flash",
+  "normal_boot": "SRAM23K256Init performs only mode setup/readback; full autonomous probe removed from runtime",
+  "diagnostic": "firmware/ram_test.S runs on Femto; common FPGA runtime; separate Flash programming image",
+  "greeting": "Hola mundo emitted by each CPU program"
 }

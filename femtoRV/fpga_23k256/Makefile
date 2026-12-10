@@ -33,3 +33,22 @@ wave_programmer:
 wave_ram:
 	@test -s $(GTK_SIM)/calculator.fst || { echo "Primero ejecuta make sim_gtkwave"; exit 1; }
 	gtkwave $(GTK_SIM)/calculator.fst gtkwave/prueba_ram.gtkw
+
+.PHONY: compile_ram_test
+compile_ram_test:
+	/usr/bin/python3 scripts/build_firmware.py --source ram_test --output ../build/femto_23k256/ram_test
+	$(CLEAN_ENV) FEMTO23_TARGET=programmer_test "$(QUARTUS_ROOT)/bin/quartus_sh" -t quartus/build.tcl
+
+.PHONY: sim_ram_asm
+sim_ram_asm:
+	/usr/bin/python3 scripts/test_ram_asm.py
+
+.PHONY: sim_init
+sim_init:
+	/usr/bin/python3 scripts/test_init.py
+
+.PHONY: sim_pico test_pico_client
+sim_pico:
+	/usr/bin/python3 scripts/test_pico_sequence.py
+test_pico_client:
+	/usr/bin/python3 sim/test_pico_client.py

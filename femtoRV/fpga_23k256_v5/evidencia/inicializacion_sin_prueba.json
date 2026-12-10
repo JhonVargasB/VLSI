@@ -1,0 +1,19 @@
+{
+  "mode_config": "WRSR 01 40 then RDSR 05",
+  "array_accesses_during_init": 0,
+  "testbench": "sim/init_tb.v",
+  "tested_dividers": [
+    1,
+    2,
+    16
+  ],
+  "faults": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "result": "12 cases PASS; array contents preserved; failed mode read prevents CPU release",
+  "diagnostic": "firmware/ram_test.S, full size hardware, 32 words simulation",
+  "hello": "Hola mundo is emitted by CPU firmware"
+}

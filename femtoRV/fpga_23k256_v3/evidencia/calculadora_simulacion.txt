@@ -1,31 +1,31 @@
 FST info: dumpfile calculator.fst opened for output.
-PERF_CALC: 7+5 cycles=359936
+PERF_CALC: 7+5 cycles=359778
 CASE PASS: 7+5 -> = 12
-PERF_CALC: 3-8 cycles=286182
+PERF_CALC: 3-8 cycles=286181
 CASE PASS: 3-8 -> = -5
-PERF_CALC: 12*34 cycles=516650
+PERF_CALC: 12*34 cycles=516651
 CASE PASS: 12*34 -> = 408
-PERF_CALC: 81/9 cycles=377808
+PERF_CALC: 81/9 cycles=377807
 CASE PASS: 81/9 -> = 9
-PERF_CALC: 7/2 cycles=349536
+PERF_CALC: 7/2 cycles=349524
 CASE PASS: 7/2 -> = 3
-PERF_CALC: 9/0 cycles=418958
+PERF_CALC: 9/0 cycles=418799
 CASE PASS: 9/0 -> ERR division por cero
-PERF_CALC: 12?3 cycles=321496
+PERF_CALC: 12?3 cycles=321655
 CASE PASS: 12?3 -> ERR formato
-PERF_CALC: 10000+1 cycles=403833
+PERF_CALC: 10000+1 cycles=404004
 CASE PASS: 10000+1 -> ERR formato
 PERF_CALC: 9999*9999 cycles=1098401
 CASE PASS: 9999*9999 -> = 99980001
 PERF_CALC: 0+0 cycles=273584
 CASE PASS: 0+0 -> = 0
-PERF_CALC:  12 + 3  cycles=487781
+PERF_CALC:  12 + 3  cycles=487622
 CASE PASS:  12 + 3  -> = 15
 PERF_CALC: 1+1 cycles=273584
 CASE PASS: 1+1 -> = 2
-EXTERNAL_RAM_FRAMES: reads=1704 writes=2071
-MEMORY_TRAFFIC: stack_rd=1638 stack_wr=2005 var_rd=0 var_wr=0
+EXTERNAL_RAM_FRAMES: reads=1693 writes=2071
+MEMORY_TRAFFIC: stack_rd=1693 stack_wr=2071 var_rd=0 var_wr=0
 PEAK_STACK_BYTES: 32
-ISR_RESTORED: 295
-PERF_TOTAL: cycles=5167749
+ISR_RESTORED: 306
+PERF_TOTAL: cycles=5167590
 PASS: calculator, external Flash and 23K256, RX/TX IRQ, 67 echoed bytes, errors/recovery, display result, stack; SPI_DIV=2
